@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2316212A'/%3E%3Ctext x='32' y='43' font-size='28' font-weight='700' text-anchor='middle' fill='%23F0A202' font-family='Arial'%3EAD%3C/text%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>لوحة الطلبات</title>
+<style>
+:root{--bone:#EEF0EA;--ink:#16212A;--petrol:#0E5A6B;--amber:#F0A202;--line:#C9CFC6}
+*{box-sizing:border-box}
+body{margin:0;font-family:Tajawal,system-ui,sans-serif;background:var(--bone);color:var(--ink);line-height:1.7}
+.wrap{max-width:1000px;margin:0 auto;padding:20px}
+h1{margin:0}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+button,.b{font:700 15px Tajawal,sans-serif;background:var(--petrol);color:#fff;border:0;border-radius:6px;padding:8px 14px;cursor:pointer;text-decoration:none;display:inline-block}
+button.g,.b.g{background:#fff;color:var(--ink);border:1px solid #9aa59c}
+button.r{background:#a4261b}
+input,select{font:500 16px Tajawal,sans-serif;padding:8px;border:1px solid #9aa59c;border-radius:6px;max-width:100%}
+.bar{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;background:var(--amber);color:var(--ink);padding:8px 16px;font-weight:700}
+.bar a{color:var(--ink)}
+.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px;margin-bottom:14px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
+.h{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.code{font:900 20px monospace;direction:ltr}
+.meta{color:#53616b;font-size:15px}
+.tag{padding:2px 10px;border-radius:20px;font-weight:700;font-size:14px;background:var(--amber)}
+.tag.working{background:#cfe3e8}.tag.done{background:var(--petrol);color:#fff}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.err{color:#a4261b;font-weight:700}
+</style>
+</head>
+<body><div class="bar"><b>Billel ECU Flash LLC | لوحة المدير</b><a href="/">عرض الموقع</a></div><div class="wrap" id="app"></div>
+<script>
+const app = document.getElementById('app');
+let CUR = '';
+const el = (t, p = {}, ...k) => { const e = document.createElement(t); Object.assign(e, p); e.append(...k); return e; };
+async function api(url, opt = {}) {
+  const r = await fetch(url, { credentials: 'same-origin', ...opt });
+  if (r.status === 401) { loginView(); throw new Error('401'); }
+  const j = await r.json().catch(() => ({})); if (!r.ok) throw new Error(j.error || 'خطأ'); return j;
+}
+function loginView() {
+  const err = el('div', { className: 'err' }), pw = el('input', { type: 'password', placeholder: 'كلمة السر', autocomplete: 'current-password' });
+  const f = el('form', { className: 'card' }, el('h1', {}, 'دخول'), el('div', { className: 'row' }, pw, el('button', { type: 'submit' }, 'دخول')), err);
+  f.onsubmit = async e => { e.preventDefault(); try { await api('/api/admin/login', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ password: pw.value }) }); list(); } catch (x) { if (x.message !== '401') err.textContent = x.message; else err.textContent = 'كلمة السر غير صحيحة'; } };
+  app.replaceChildren(f); pw.focus();
+}
+const LB = { new: 'جديد', working: 'قيد الإصلاح', done: 'تم' };
+const waNum = p => { let d = p.replace(/\D/g, ''); if (d.startsWith('00')) d = d.slice(2); else if (d.startsWith('0')) d = '213' + d.slice(1); return d; };
+async function list() {
+  let orders; try { orders = await api('/api/admin/orders'); } catch { return; }
+  const top = el('div', { className: 'top' }, el('h1', {}, 'الطلبات (' + orders.length + ')'),
+    el('div', {}, el('button', { onclick: newForm }, '+ طلب جديد'), ' ', el('button', { className: 'g', onclick: list }, 'تحديث'), ' ', el('button', { className: 'g', onclick: async () => { await api('/api/admin/logout', { method: 'POST' }); loginView(); } }, 'خروج')));
+  app.replaceChildren(top);
+  if (!orders.length) app.append(el('div', { className: 'card' }, 'لا توجد طلبات بعد.'));
+  orders.forEach(o => app.append(card(o)));
+}
+function card(o) {
+  const sel = el('select', {}, ...Object.entries(LB).map(([v, t]) => el('option', { value: v, selected: v === o.status }, t)));
+  sel.onchange = async () => { await api('/api/admin/orders/' + o.id, { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ status: sel.value }) }); list(); };
+  const note = el('input', { placeholder: 'ملاحظة للزبون (اختياري)', value: o.note || '', size: 28 });
+  const file = el('input', { type: 'file' });
+  const msg = el('span', { className: 'err' });
+  const send = el('button', {}, 'رفع الملف المصلَّح');
+  send.onclick = async () => {
+    if (!file.files[0]) { msg.textContent = 'اختر الملف أولاً'; return; }
+    const fd = new FormData(); fd.append('file', file.files[0]); fd.append('note', note.value);
+    send.disabled = true; msg.textContent = 'جاري الرفع...';
+    try { await api('/api/admin/orders/' + o.id + '/fixed', { method: 'POST', body: fd }); list(); } catch (e) { msg.textContent = e.message; send.disabled = false; }
+  };
+  const saveNote = el('button', { className: 'g' }, 'حفظ الملاحظة');
+  saveNote.onclick = async () => { await api('/api/admin/orders/' + o.id, { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ note: note.value }) }); msg.textContent = 'تم الحفظ'; };
+  const del = el('button', { className: 'r' }, 'حذف');
+  del.onclick = async () => { if (confirm('حذف هذا الطلب وملفاته نهائياً؟')) { await api('/api/admin/orders/' + o.id, { method: 'DELETE' }); list(); } };
+  const price = el('input', { type: 'number', min: 0, step: '0.01', placeholder: 'السعر (' + (CUR || 'USD') + ')', value: o.price || '', style: 'width:150px' });
+  const savePrice = el('button', { className: 'g' }, 'حفظ السعر');
+  savePrice.onclick = async () => { try { await api('/api/admin/orders/' + o.id, { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ price: Number(price.value || 0) }) }); msg.textContent = 'تم حفظ السعر'; } catch (e) { msg.textContent = e.message; } };
+  const payTag = o.paid ? el('span', { className: 'tag done' }, 'مدفوع ✓') : (o.price > 0 ? el('span', { className: 'tag' }, 'بانتظار الدفع') : '');
+  return el('div', { className: 'card' },
+    el('div', { className: 'h' }, el('span', { className: 'code' }, o.code), el('span', { className: 'tag ' + o.status }, LB[o.status])),
+    el('div', {}, el('b', {}, o.name), ' — ', o.car),
+    el('div', { className: 'meta' }, new Date(o.createdAt).toLocaleString('ar-DZ') + ' | ' + o.phone),
+    o.problem ? el('div', {}, 'المشكلة: ' + o.problem) : '',
+    el('div', { className: 'row' },
+      o.hasOriginal ? el('a', { className: 'b g', href: '/api/admin/orders/' + o.id + '/original' }, 'تحميل ملف الزبون (' + o.fileName + ')') : '',
+      o.hasFixed ? el('a', { className: 'b g', href: '/api/admin/orders/' + o.id + '/fixed' }, 'الملف المصلَّح الحالي') : '',
+      el('a', { className: 'b g', target: '_blank', rel: 'noopener', href: 'https://wa.me/' + waNum(o.phone) + '?text=' + encodeURIComponent('بخصوص طلبك ' + o.code) }, 'واتساب'),
+      sel, del),
+    el('div', { className: 'row' }, file, note, send, saveNote, msg),
+    el('div', { className: 'row' }, price, savePrice, payTag));
+}
+function newForm() {
+  const old = document.getElementById('nf'); if (old) { old.remove(); return; }
+  const f = el('form', { className: 'card', id: 'nf' });
+  const inp = (n, ph, extra = {}) => el('input', { name: n, placeholder: ph, ...extra });
+  const msg = el('span', { className: 'err' });
+  f.append(el('b', {}, 'إدخال طلب جديد (مثلاً زبون أرسل لك على واتساب)'),
+    el('div', { className: 'row' }, inp('name', 'اسم الزبون', { required: true }), inp('phone', 'الهاتف', { dir: 'ltr' }), inp('car', 'السيارة', { required: true })),
+    el('div', { className: 'row' }, inp('problem', 'المشكلة (اختياري)', { size: 40 }), el('input', { type: 'file', name: 'file' })),
+    el('div', { className: 'row' }, el('button', { type: 'submit' }, 'حفظ الطلب'), msg));
+  f.onsubmit = async e => { e.preventDefault(); try { await api('/api/admin/orders', { method: 'POST', body: new FormData(f) }); list(); } catch (x) { msg.textContent = x.message; } };
+  app.children[0].after(f);
+}
+fetch('/api/config').then(r => r.json()).then(j => { CUR = j.currency; }).catch(() => {}).finally(list);
+</script></body></html>
