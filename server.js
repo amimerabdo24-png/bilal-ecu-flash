@@ -15,7 +15,7 @@ const PP_BASE = process.env.PAYPAL_ENV === 'live' ? 'https://api-m.paypal.com' :
 const ST_KEY = process.env.STRIPE_SECRET_KEY, ST_WH = process.env.STRIPE_WEBHOOK_SECRET;
 const CUR = (process.env.CURRENCY || process.env.PAYPAL_CURRENCY || 'USD').toUpperCase();
 const SECRET = process.env.SECRET || ADMIN_PASSWORD;
-const SITE_URL = (process.env.SITE_URL || 'http://localhost:' + PORT).replace(/\/$/, '');
+const SITE_URL = (process.env.SITE_URL || process.env.RENDER_EXTERNAL_URL || 'http://localhost:' + PORT).replace(/\/$/, '');
 
 fs.mkdirSync(path.join(DATA, 'uploads'), { recursive: true });
 const DB = path.join(DATA, 'orders.json');
