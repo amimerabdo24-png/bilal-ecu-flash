@@ -5,6 +5,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2316212A'/%3E%3Ctext x='32' y='43' font-size='28' font-weight='700' text-anchor='middle' fill='%23F0A202' font-family='Arial'%3EAD%3C/text%3E%3C/svg%3E">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;900&display=swap" rel="stylesheet">
 <title>لوحة الطلبات</title>
 <style>
 :root{--bone:#EEF0EA;--ink:#16212A;--petrol:#0E5A6B;--amber:#F0A202;--line:#C9CFC6}
@@ -28,9 +29,16 @@ input,select{font:500 16px Tajawal,sans-serif;padding:8px;border:1px solid #9aa5
 .tag.working{background:#cfe3e8}.tag.done{background:var(--petrol);color:#fff}
 :focus-visible{outline:3px solid var(--amber);outline-offset:2px}
 .err{color:#a4261b;font-weight:700}
+.ahead{position:relative;background:#050F15;color:#fff;overflow:hidden;min-height:calc(min(100vw,560px)/2 + 96px)}
+.ahead .ain{position:relative;z-index:1;max-width:1000px;margin:0 auto;padding:22px 20px}
+.ab{direction:ltr;text-align:start;font-weight:900;letter-spacing:.08em;color:var(--amber);font-size:20px}
+.ahead h2{margin:4px 0 0;font-size:30px;font-weight:900}
+.aimg{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:min(100%,560px);aspect-ratio:2/1;background:url(/hero.jpg?v=2) center bottom/cover no-repeat}
+.aimg::after{content:"";position:absolute;inset:0;background:linear-gradient(to right,#050F15 0,rgba(5,15,21,0) 5%,rgba(5,15,21,0) 95%,#050F15 100%),linear-gradient(to bottom,#050F15 0,rgba(5,15,21,0) 12%)}
 </style>
 </head>
-<body><div class="bar"><b>Billel ECU Flash LLC | لوحة المدير</b><a href="/">عرض الموقع</a></div><div class="wrap" id="app"></div>
+<body><div class="bar"><b>Billel ECU Flash LLC | لوحة المدير</b><a href="/">عرض الموقع</a></div><div class="ahead"><div class="aimg" aria-hidden="true"></div><div class="ain"><div class="ab">Billel ECU Flash LLC</div><h2>لوحة المدير</h2></div></div>
+<div class="wrap" id="app"></div>
 <script>
 const app = document.getElementById('app');
 let CUR = '';
@@ -72,7 +80,7 @@ function card(o) {
   const saveNote = el('button', { className: 'g' }, 'حفظ الملاحظة');
   saveNote.onclick = async () => { await api('/api/admin/orders/' + o.id, { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ note: note.value }) }); msg.textContent = 'تم الحفظ'; };
   const del = el('button', { className: 'r' }, 'حذف');
-  del.onclick = async () => { if (confirm('حذف هذا الطلب وملفاته نهائياً؟')) { await api('/api/admin/orders/' + o.id, { method: 'DELETE' }); list(); } };
+  del.onclick = async () => { if (confirm('حذف هذا الطلب وملفاته نهائياً؟')) { try { await api('/api/admin/orders/' + o.id, { method: 'DELETE' }); list(); } catch (e) { msg.textContent = e.message; } } };
   const price = el('input', { type: 'number', min: 0, step: '0.01', placeholder: 'السعر (' + (CUR || 'USD') + ')', value: o.price || '', style: 'width:150px' });
   const savePrice = el('button', { className: 'g' }, 'حفظ السعر');
   savePrice.onclick = async () => { try { await api('/api/admin/orders/' + o.id, { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ price: Number(price.value || 0) }) }); msg.textContent = 'تم حفظ السعر'; } catch (e) { msg.textContent = e.message; } };

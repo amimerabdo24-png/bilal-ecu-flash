@@ -4,175 +4,332 @@
 <meta charset="utf-8">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2316212A'/%3E%3Ctext x='32' y='43' font-size='28' font-weight='700' text-anchor='middle' fill='%23F0A202' font-family='Arial'%3EAD%3C/text%3E%3C/svg%3E">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Billel ECU Flash LLC | إصلاح وبرمجة ملفات ECU للسيارات</title>
-<meta name="description" content="أرسل ملف ECU الذي لا يعمل، نصلحه ونستبدله بملف سليم. تتبّع طلبك وحمّل الملف الجاهز أونلاين.">
-<meta property="og:title" content="Billel ECU Flash LLC | إصلاح وبرمجة ملفات ECU">
-<meta property="og:description" content="أرسل ملف ECU الذي لا يعمل واستلم ملفاً سليماً جاهزاً.">
+<title>Billel ECU Flash LLC | ECU file repair and tuning</title>
+<meta name="description" content="Send the ECU file that is not working. We repair it, and you track your order and download the ready file online.">
+<meta property="og:title" content="Billel ECU Flash LLC | ECU file repair and tuning">
+<meta property="og:description" content="Send your faulty ECU file and get a working one back.">
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;900&display=swap" rel="stylesheet">
-<style>
-:root{--bone:#EEF0EA;--ink:#16212A;--petrol:#0E5A6B;--amber:#F0A202;--line:#C9CFC6;--paper:#fff;--muted:#53616b}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Tajawal,system-ui,sans-serif;background:var(--bone);color:var(--ink);line-height:1.8;font-size:17px}a{color:inherit}:focus-visible{outline:3px solid var(--amber);outline-offset:2px}.wrap{max-width:1080px;margin:0 auto;padding:0 20px}header{border-bottom:1px solid var(--line)}header .wrap{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:14px 20px}.brand{display:flex;align-items:center;gap:10px;direction:ltr;font-weight:900;font-size:clamp(18px,5.2vw,26px);letter-spacing:.03em;text-decoration:none}
-.brand svg{width:40px;height:40px;color:var(--petrol)}
-.eyebrow{direction:ltr;text-align:start;font-weight:900;font-size:22px;letter-spacing:.08em;color:var(--petrol);margin-bottom:6px}.btn{display:inline-block;background:var(--petrol);color:#fff;border:0;border-radius:6px;padding:12px 22px;font:700 17px Tajawal,sans-serif;text-decoration:none;cursor:pointer}.btn:hover{background:#0a4552}.btn.alt{background:transparent;color:var(--ink);border:2px solid var(--ink)}.btn.alt:hover{background:var(--ink);color:#fff}.hero{padding:56px 0 230px;position:relative;overflow:hidden}.truck{position:absolute;bottom:0;left:0;width:100%;height:auto;color:var(--petrol);opacity:1;pointer-events:none}.hdr{display:flex;gap:12px;align-items:center}.lang button{font:700 15px Tajawal,sans-serif;background:transparent;border:0;padding:6px 8px;cursor:pointer;color:var(--muted)}.lang button[aria-pressed=true]{color:var(--ink);border-bottom:3px solid var(--amber)}.hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center}h1{font-size:clamp(34px,5.5vw,58px);line-height:1.2;margin:0 0 18px;font-weight:900}.hero p{font-size:20px;max-width:34ch;color:var(--muted);margin:0 0 26px}.cta{display:flex;gap:12px;flex-wrap:wrap}.lamp{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:30px;text-align:center}.lamp svg{width:150px;height:150px;color:var(--amber);transition:color .9s}.lamp.ok svg{color:var(--petrol)}.lamp b{display:block;font-size:20px;margin-top:6px}.lamp small{color:var(--muted);font-size:15px}.lamp .t2{display:none}.lamp.ok .t1{display:none}.lamp.ok .t2{display:block}section{padding:44px 0;border-top:1px solid var(--line)}h2{font-size:30px;margin:0 0 22px;font-weight:900}.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}.cols h3{margin:0 0 6px;font-size:20px}.cols p{margin:0;color:var(--muted)}
-.hot{border-top:4px solid #B3261E;padding-top:10px}.hot h3{color:#B3261E}.all{margin:26px 0 0;font-size:20px;font-weight:900;color:var(--petrol)}.steps{counter-reset:s;list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,1fr);gap:28px}.steps li{counter-increment:s;border-top:4px solid var(--petrol);padding-top:12px}.steps li::before{content:counter(s);display:block;font-size:34px;font-weight:900;color:var(--petrol);line-height:1.2}.steps b{display:block;font-size:19px}.steps span{color:var(--muted)}form.card,.card{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:26px}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}label{display:block;font-weight:700;margin-bottom:14px}input,textarea{display:block;width:100%;margin-top:4px;padding:11px 12px;border:1px solid #9aa59c;border-radius:6px;font:500 17px Tajawal,sans-serif;background:#fff;color:var(--ink)}textarea{min-height:90px;resize:vertical}.msg{margin-top:14px;font-weight:700}.err{color:#a4261b}.done{background:#e3f1f3;border:2px solid var(--petrol);border-radius:8px;padding:16px;margin-top:14px}.code{font:900 30px monospace;direction:ltr;display:inline-block;letter-spacing:2px;color:var(--petrol)}.track-row{display:flex;gap:12px;flex-wrap:wrap}.track-row input{flex:1;min-width:200px;margin:0;direction:ltr;text-transform:uppercase}.stages{display:flex;gap:8px;margin:18px 0}.stages div{flex:1;text-align:center;padding:8px;border-radius:6px;background:var(--bone);color:var(--muted);font-weight:700}.stages .on{background:var(--petrol);color:#fff}footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted)}footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}.soc{display:flex;gap:12px;flex-wrap:wrap}.soc a{display:flex;align-items:center;gap:10px;background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:12px 22px;font-weight:700;text-decoration:none}.soc a:hover{border-color:var(--petrol)}.soc svg{width:26px;height:26px;color:var(--petrol)}footer a{margin-inline-start:18px;font-weight:700}@media(max-width:760px){.hero .wrap,.cols,.steps,.grid2{grid-template-columns:1fr}.lamp svg{width:110px;height:110px}}@media(prefers-reduced-motion:reduce){.lamp svg{transition:none}}
-
-:root{--bone:#EEF0EA;--ink:#16212A;--petrol:#0E5A6B;--amber:#F0A202;--line:#C9CFC6}
-[hidden]{display:none!important}
-.admbtn{position:fixed;left:16px;bottom:16px;z-index:50;background:var(--ink);color:#fff;text-decoration:none;font-weight:900;padding:12px 18px;border-radius:8px;display:flex;gap:8px;align-items:center;border:2px solid var(--amber)}
-.admbtn b{background:var(--amber);color:var(--ink);border-radius:20px;padding:0 8px;min-width:24px;text-align:center}
-.admbox{position:fixed;inset:0;background:rgba(22,33,42,.55);display:flex;align-items:center;justify-content:center;z-index:60;padding:20px;direction:rtl}
-.admbox form{background:#fff;border-radius:10px;padding:22px;width:min(340px,100%)}
-.admbox .row{display:flex;gap:8px;margin-top:10px}
-.num{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--amber);color:var(--ink);font-weight:900;font-size:14px;margin-inline-end:8px}
-select{display:block;width:100%;margin-top:4px;padding:11px 12px;border:1px solid #9aa59c;border-radius:6px;font:500 17px Tajawal,sans-serif;background:#fff;color:var(--ink)}
-select:disabled{background:#e4e8e0;color:#7b867d}
-fieldset.probs{border:0;padding:0;margin:0 0 6px}
-fieldset.probs legend{font-weight:700;padding:0}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 14px}
-.chip{display:inline-flex;align-items:center;gap:6px;border:1px solid #9aa59c;background:#fff;border-radius:20px;padding:6px 14px;font-weight:500;cursor:pointer;margin:0}
-.chip input{display:inline-block;width:auto;margin:0}
-.chip:has(input:checked){background:var(--petrol);color:#fff;border-color:var(--petrol)}
-.cols.two{grid-template-columns:1fr 1fr}
-.sg{margin:26px 0 10px;font-size:18px;font-weight:900}
-.tiles{display:flex;flex-wrap:wrap;gap:10px}
-.tiles span{direction:ltr;background:#fff;border:1px solid #B3261E;border-top-width:4px;border-radius:6px;padding:8px 16px;font-weight:700}
-@media(max-width:760px){.cols.two{grid-template-columns:1fr}}
-.chip{position:relative;padding:8px 16px;font-weight:700;border-radius:8px}
-.chip input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
-.chip:has(input:checked)::before{content:"\2713";font-weight:900}
-.chip:has(input:focus-visible){outline:3px solid var(--amber);outline-offset:2px}
-.cg{font-weight:900;margin:14px 0 2px;font-size:15px;color:var(--muted)}
-#probChips{display:block}
-#vEcuOther{margin-top:4px}
-#ecuChips{max-height:260px;overflow:auto}
-.fleet{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:10px;overflow:hidden}
-.fleet svg{display:block;width:100%;height:auto;border-radius:6px}
-.hero{background:#050F15;color:#fff;padding:64px 0 250px}
-.scene{position:absolute;inset:0;width:100%;height:100%;display:block}
-.hero .wrap{grid-template-columns:1fr}
-.hero h1{color:#fff}
-.hero p{color:#cfe0e6}
-.hero .eyebrow{color:var(--amber)}
-.hero .btn{background:var(--amber);color:var(--ink)}
-.hero .btn:hover{background:#d99100}
-.hero .btn.alt{background:transparent;color:#fff;border:2px solid #fff}
-.hero .btn.alt:hover{background:#fff;color:var(--ink)}
+<style>body{margin:0;background:#EEF0EA}[hidden]{display:none!important}
+:root{--bone:#EEF0EA;--ink:#16212A;--petrol:#0E5A6B;--amber:#F0A202;--line:#C9CFC6;--paper:#fff;--muted:#53616b}#site *{box-sizing:border-box}html{scroll-behavior:smooth}#site{margin:0;font-family:Tajawal,system-ui,sans-serif;background:var(--bone);color:var(--ink);line-height:1.8;font-size:17px}#site a{color:inherit}#site :focus-visible{outline:3px solid var(--amber);outline-offset:2px}#site .wrap{max-width:1080px;margin:0 auto;padding:0 20px}#site header{border-bottom:1px solid var(--line)}#site header .wrap{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:14px 20px}#site .brand{display:flex;align-items:center;gap:10px;direction:ltr;font-weight:900;font-size:clamp(18px,5.2vw,26px);letter-spacing:.03em;text-decoration:none}
+#site .brand svg{width:40px;height:40px;color:var(--petrol)}
+#site .eyebrow{direction:ltr;text-align:start;font-weight:900;font-size:22px;letter-spacing:.08em;color:var(--petrol);margin-bottom:6px}#site .btn{display:inline-block;background:var(--petrol);color:#fff;border:0;border-radius:6px;padding:12px 22px;font:700 17px Tajawal,sans-serif;text-decoration:none;cursor:pointer}#site .btn:hover{background:#0a4552}#site .btn.alt{background:transparent;color:var(--ink);border:2px solid var(--ink)}#site .btn.alt:hover{background:var(--ink);color:#fff}#site .hero{padding:56px 0 230px;position:relative;overflow:hidden}#site .truck{position:absolute;bottom:0;left:0;width:100%;height:auto;color:var(--petrol);opacity:1;pointer-events:none}#site .hdr{display:flex;gap:12px;align-items:center}#site .lang button{font:700 15px Tajawal,sans-serif;background:transparent;border:0;padding:6px 8px;cursor:pointer;color:var(--muted)}#site .lang button[aria-pressed=true]{color:var(--ink);border-bottom:3px solid var(--amber)}#site .hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center}#site h1{font-size:clamp(34px,5.5vw,58px);line-height:1.2;margin:0 0 18px;font-weight:900}#site .hero p{font-size:20px;max-width:34ch;color:var(--muted);margin:0 0 26px}#site .cta{display:flex;gap:12px;flex-wrap:wrap}#site .lamp{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:30px;text-align:center}#site .lamp svg{width:150px;height:150px;color:var(--amber);transition:color .9s}#site .lamp.ok svg{color:var(--petrol)}#site .lamp b{display:block;font-size:20px;margin-top:6px}#site .lamp small{color:var(--muted);font-size:15px}#site .lamp .t2{display:none}#site .lamp.ok .t1{display:none}#site .lamp.ok .t2{display:block}#site section{padding:44px 0;border-top:1px solid var(--line)}#site h2{font-size:30px;margin:0 0 22px;font-weight:900}#site .cols{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}#site .cols h3{margin:0 0 6px;font-size:20px}#site .cols p{margin:0;color:var(--muted)}
+#site .hot{border-top:4px solid #B3261E;padding-top:10px}#site .hot h3{color:#B3261E}#site .all{margin:26px 0 0;font-size:20px;font-weight:900;color:var(--petrol)}#site .steps{counter-reset:s;list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,1fr);gap:28px}#site .steps li{counter-increment:s;border-top:4px solid var(--petrol);padding-top:12px}#site .steps li::before{content:counter(s);display:block;font-size:34px;font-weight:900;color:var(--petrol);line-height:1.2}#site .steps b{display:block;font-size:19px}#site .steps span{color:var(--muted)}#site form.card,#site .card{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:26px}#site .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}#site label{display:block;font-weight:700;margin-bottom:14px}#site input,#site textarea{display:block;width:100%;margin-top:4px;padding:11px 12px;border:1px solid #9aa59c;border-radius:6px;font:500 17px Tajawal,sans-serif;background:#fff;color:var(--ink)}#site textarea{min-height:90px;resize:vertical}#site .msg{margin-top:14px;font-weight:700}#site .err{color:#a4261b}#site .done{background:#e3f1f3;border:2px solid var(--petrol);border-radius:8px;padding:16px;margin-top:14px}#site .code{font:900 30px monospace;direction:ltr;display:inline-block;letter-spacing:2px;color:var(--petrol)}#site .track-row{display:flex;gap:12px;flex-wrap:wrap}#site .track-row input{flex:1;min-width:200px;margin:0;direction:ltr;text-transform:uppercase}#site .stages{display:flex;gap:8px;margin:18px 0}#site .stages div{flex:1;text-align:center;padding:8px;border-radius:6px;background:var(--bone);color:var(--muted);font-weight:700}#site .stages .on{background:var(--petrol);color:#fff}#site footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted)}#site footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}#site .soc{display:flex;gap:12px;flex-wrap:wrap}#site .soc a{display:flex;align-items:center;gap:10px;background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:12px 22px;font-weight:700;text-decoration:none}#site .soc a:hover{border-color:var(--petrol)}#site .soc svg{width:26px;height:26px;color:var(--petrol)}#site footer a{margin-inline-start:18px;font-weight:700}@media(max-width:760px){#site .hero .wrap,#site .cols,#site .steps,#site .grid2{grid-template-columns:1fr}#site .lamp svg{width:110px;height:110px}}@media(prefers-reduced-motion:reduce){#site .lamp svg{transition:none}}
+#site .admbtn{background:var(--amber);color:var(--ink);text-decoration:none;font-weight:900;padding:6px 18px;border-radius:6px;display:inline-flex;gap:8px;align-items:center}
+#site .admbtn b{background:var(--amber);color:var(--ink);border-radius:20px;padding:0 8px;min-width:24px;text-align:center}
+#site .admbox{position:fixed;inset:0;background:rgba(22,33,42,.55);display:flex;align-items:center;justify-content:center;z-index:60;padding:20px;direction:rtl}
+#site .admbox form{background:#fff;border-radius:10px;padding:22px;width:min(340px,100%)}
+#site .admbox .row{display:flex;gap:8px;margin-top:10px}
+#site .num{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--amber);color:var(--ink);font-weight:900;font-size:14px;margin-inline-end:8px}
+#site select{display:block;width:100%;margin-top:4px;padding:11px 12px;border:1px solid #9aa59c;border-radius:6px;font:500 17px Tajawal,sans-serif;background:#fff;color:var(--ink)}
+#site select:disabled{background:#e4e8e0;color:#7b867d}
+#site fieldset.probs{border:0;padding:0;margin:0 0 6px}
+#site fieldset.probs legend{font-weight:700;padding:0}
+#site .chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 14px}
+#site .chip{display:inline-flex;align-items:center;gap:6px;border:1px solid #9aa59c;background:#fff;border-radius:20px;padding:6px 14px;font-weight:500;cursor:pointer;margin:0}
+#site .chip input{display:inline-block;width:auto;margin:0}
+#site .chip:has(input:checked){background:var(--petrol);color:#fff;border-color:var(--petrol)}
+#site .cols.two{grid-template-columns:1fr 1fr}
+#site .sg{margin:26px 0 10px;font-size:18px;font-weight:900}
+#site .tiles{display:flex;flex-wrap:wrap;gap:10px}
+#site .tiles span{direction:ltr;background:#fff;border:1px solid #B3261E;border-top-width:4px;border-radius:6px;padding:8px 16px;font-weight:700}
+@media(max-width:760px){#site .cols.two{grid-template-columns:1fr}}
+#site .chip{position:relative;padding:8px 16px;font-weight:700;border-radius:8px}
+#site .chip input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+#site .chip:has(input:checked)::before{content:"\2713";font-weight:900}
+#site .chip:has(input:focus-visible){outline:3px solid var(--amber);outline-offset:2px}
+#site .cg{font-weight:900;margin:14px 0 2px;font-size:15px;color:var(--muted)}
+#site #probChips{display:block}
+#site #vEcuOther{margin-top:4px}
+#site #ecuChips{max-height:260px;overflow:auto}
+#site .fleet{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:10px;overflow:hidden}
+#site .fleet svg{display:block;width:100%;height:auto;border-radius:6px}
+#site .hero{background:#050F15;color:#fff;padding:64px 0 250px}
+#site .scene{position:absolute;inset:0;width:100%;height:100%;display:block}
+#site .hero .wrap{grid-template-columns:1fr}
+#site .hero h1{color:#fff}
+#site .hero p{color:#cfe0e6}
+#site .hero .eyebrow{color:var(--amber)}
+#site .hero .btn{background:var(--amber);color:var(--ink)}
+#site .hero .btn:hover{background:#d99100}
+#site .hero .btn.alt{background:transparent;color:#fff;border:2px solid #fff}
+#site .hero .btn.alt:hover{background:#fff;color:var(--ink)}
+#site .hero{padding:64px 0 300px}
+#site .heroimg{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:min(100%,1000px);aspect-ratio:2/1;background:url(hero.jpg?v=3) center/cover no-repeat}
+#site .heroimg::after{content:"";position:absolute;inset:0;background:linear-gradient(to right,#050F15 0,rgba(5,15,21,0) 4%,rgba(5,15,21,0) 96%,#050F15 100%),linear-gradient(to bottom,#050F15 0,rgba(5,15,21,0) 10%)}
+#site .hero{padding-bottom:calc(min(100vw,1000px)/2 + 24px)}
+#site .main2>div{background:var(--petrol);color:#fff;border-radius:10px;padding:24px}
+#site .main2 h3{font-size:23px;font-weight:900}
+#site .main2 p{color:#dcebee;font-size:17px;line-height:1.7}
+#site .svc{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media(max-width:600px){#site .svc{grid-template-columns:1fr 1fr}}
+html[dir=rtl] #site .svc b{text-align:right}
+#site .svc li{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+#site .svc b{display:block;width:fit-content;font-size:18px;font-weight:900;color:var(--petrol);margin-bottom:6px}
+#site .svc span{display:block;color:var(--muted);font-size:16px;line-height:1.7}
+#site .pd{margin:0;max-width:75ch;font-size:18px;line-height:1.8}
+#site .srv{margin-top:30px;width:fit-content;margin-right:auto;text-align:left;font-family:"Segoe UI",system-ui,sans-serif}
+html[dir=ltr] #site .srv{margin-left:auto;margin-right:0}
+#site .hero .srv p{margin:0 0 22px;max-width:none;color:#8b9298;font-size:16px;line-height:1.6}
+#site .online{display:inline-flex;align-items:center;gap:9px;padding:7px 16px;border:1px solid #14653a;border-radius:999px;background:#062416;color:#2fe07f;font-weight:700;font-size:15px;line-height:1.4}
+#site .online i{width:8px;height:8px;border-radius:50%;background:#2fe07f;animation:onl 2s ease-in-out infinite}
+@keyframes onl{50%{opacity:.35}}
+@media(prefers-reduced-motion:reduce){#site .online i{animation:none}}
+#site .admbar{background:#050F15;padding:6px 16px;text-align:end}
+#site .admbar:has(.admbtn[hidden]){display:none}
+#site .heroimg{overflow:hidden}
+#site .heroimg::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(112deg,transparent 0 39%,rgba(18,173,255,.03) 44%,rgba(18,173,255,.38) 49%,rgba(127,224,255,.12) 51%,transparent 57% 100%);background-size:240% 100%;animation:ecu-scan 7s linear infinite;mix-blend-mode:screen}
+#site .heroimg::after{animation:ecu-glow 4.8s ease-in-out infinite alternate}
+@keyframes ecu-scan{from{background-position:100% 0}to{background-position:-140% 0}}
+@keyframes ecu-glow{from{opacity:.76}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){#site .heroimg::before,#site .heroimg::after{animation:none}}
+#site .hero{padding:46px 0 40px}
+#site .hero .wrap{display:block;max-width:1080px}
+#site .hero .wrap>div{max-width:880px;margin:0 auto}
+#site .heroimg{position:relative;left:auto;bottom:auto;transform:none;width:min(calc(100% - 40px),1080px);aspect-ratio:1484/740;margin:30px auto 0;background-position:center;background-size:cover;border:1px solid rgba(88,186,255,.38);border-radius:16px;box-shadow:0 12px 34px rgba(0,170,255,.16)}
+#site .heroimg::after{background:linear-gradient(90deg,rgba(5,15,21,.12),transparent 14% 86%,rgba(5,15,21,.12));border-radius:inherit}
+@media(max-width:760px){#site .hero{padding:34px 0 28px}#site .heroimg{width:calc(100% - 28px);margin-top:22px;border-radius:12px}}#site .heroimg::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(112deg,transparent 0 39%,rgba(18,173,255,.04) 44%,rgba(18,173,255,.42) 49%,rgba(127,224,255,.16) 51%,transparent 57% 100%);background-size:240% 100%;animation:ecu-scan 7s linear infinite;mix-blend-mode:screen;border-radius:inherit}
+@keyframes ecu-scan{from{background-position:100% 0}to{background-position:-140% 0}}
+@media(prefers-reduced-motion:reduce){#site .heroimg::before{animation:none}}
+#site .hero .srv{margin:22px 0 0;text-align:left}
+html[dir=rtl] #site .hero .srv{text-align:right}
+#site .main-nav{position:relative;z-index:5;background:#090b0f;border-block:1px solid #1b1d20}
+#site .main-nav .nav-wrap{max-width:1080px;margin:0 auto;padding:0 20px;min-height:54px;display:flex;align-items:center;justify-content:center;gap:clamp(22px,4vw,42px);overflow-x:auto;scrollbar-width:none}
+#site .main-nav .nav-wrap::-webkit-scrollbar{display:none}
+#site .main-nav a{position:relative;flex:none;padding:17px 0;color:#b8b9bc;text-decoration:none;font:700 15px/1.2 system-ui,sans-serif;white-space:nowrap;transition:color .18s ease}
+#site .main-nav a::after{content:"";position:absolute;inset:auto 0 8px;height:2px;background:var(--amber);transform:scaleX(0);transform-origin:center;transition:transform .18s ease}
+#site .main-nav a:hover,#site .main-nav a:focus-visible{color:#fff}
+#site .main-nav a:hover::after,#site .main-nav a:focus-visible::after{transform:scaleX(1)}
+@media(max-width:760px){#site .main-nav .nav-wrap{justify-content:flex-start;gap:26px;padding-inline:18px;min-height:50px}#site .main-nav a{font-size:14px;padding:16px 0}}
+#site .contact-section{background:#fff;color:var(--ink);padding:64px 0 52px;border-top:0}
+#site .contact-section .contact-mark{width:50px;height:3px;background:var(--amber);margin:0 auto 18px}
+#site .contact-section h2{text-align:center;margin:0 0 8px;font-size:clamp(28px,4vw,36px)}
+#site .contact-sub{text-align:center;color:#89909b;margin:0;font-size:16px}
+#site .contact-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin:48px auto 0;max-width:1080px}
+#site .contact-card{min-height:238px;display:flex;flex-direction:column;align-items:center;text-align:center;padding:34px 28px 28px;background:#1b1d22;border:1px solid #2c2e34;border-radius:10px;color:#f7f7f8;text-decoration:none;transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease}
+#site .contact-card:hover{transform:translateY(-3px);border-color:var(--amber);box-shadow:0 10px 28px rgba(22,33,42,.1)}#site .contact-card-pending{cursor:default;opacity:.84}
+#site .contact-card svg{width:34px;height:34px;fill:none;stroke:var(--amber);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;margin-bottom:20px}
+#site .contact-card h3{font-size:20px;line-height:1.3;margin:0 0 10px;color:#fff}
+#site .contact-card p{font-size:15px;line-height:1.65;color:#969ba5;margin:0;max-width:34ch}
+#site .contact-card .contact-action{margin-top:auto;padding-top:18px;color:var(--amber);font-size:15px;font-weight:700}
+@media(max-width:760px){#site .contact-section{padding:48px 0 40px}#site .contact-cards{grid-template-columns:1fr;gap:14px;margin-top:30px}#site .contact-card{min-height:205px;padding:26px 22px}}
+@media(prefers-reduced-motion:reduce){#site .contact-card{transition:none}#site .contact-card:hover{transform:none}}
+#site .faq-section{background:var(--bone);padding:52px 0;border-top:1px solid var(--line)}
+#site .faq-section h2{margin-bottom:4px}
+#site .faq-intro{color:var(--muted);margin:0 0 24px;font-size:17px}
+#site .faq-list{display:grid;gap:10px;max-width:880px}
+#site .faq-item{background:#fff;border:1px solid var(--line);border-radius:8px;padding:0 18px}
+#site .faq-item summary{position:relative;cursor:pointer;list-style:none;padding:16px 28px 16px 0;font-weight:900;font-size:18px}
+#site .faq-item summary::-webkit-details-marker{display:none}
+#site .faq-item summary::after{content:"+";position:absolute;inset-inline-end:0;top:13px;color:var(--petrol);font-size:24px;line-height:1}
+#site .faq-item[open] summary::after{content:"−"}
+#site .faq-item p{margin:0;padding:0 0 18px;color:var(--muted);line-height:1.8}
+@media(max-width:760px){#site .faq-section{padding:38px 0}#site .faq-item summary{font-size:17px}}
+body{background:var(--bone)}
+#site{position:relative;z-index:1;background:transparent}
+.scroll-scenes{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;background:#08131b}
+.scroll-scenes::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,rgba(238,240,234,.72),rgba(238,240,234,.62) 55%,rgba(238,240,234,.72)),radial-gradient(ellipse at 50% 42%,rgba(55,155,218,.12),transparent 55%)}
+.scroll-scene{position:absolute;inset:-2%;opacity:0;background-repeat:no-repeat;background-size:min(92vw, 900px) auto;background-position:center;filter:saturate(1.08) contrast(1.08);transform:scale(1.02);transition:opacity 1s ease,transform 8s ease,background-position 8s ease,filter 1.2s ease;overflow:hidden}
+.scroll-scene::before{content:"";position:absolute;inset:-20%;background:linear-gradient(112deg,transparent 0 42%,rgba(18,173,255,.04) 46%,rgba(18,173,255,.34) 49%,rgba(127,224,255,.10) 51%,transparent 56% 100%);background-size:240% 100%;animation:scene-scan 10s linear infinite;mix-blend-mode:screen;opacity:.7}
+.scroll-scene::after{content:"";position:absolute;inset:0;background:linear-gradient(120deg,transparent 35%,rgba(246,151,45,.06) 50%,transparent 63%);background-size:220% 100%;animation:scene-amber 13s ease-in-out infinite alternate}
+.scroll-scene .scene-code{position:absolute;right:5%;top:68%;font:900 clamp(2rem,5vw,4.5rem)/1 Arial,sans-serif;letter-spacing:.13em;color:rgba(132,222,255,.19);text-shadow:0 0 22px rgba(34,160,255,.5);animation:ecu-drift 6.5s ease-in-out infinite alternate;white-space:nowrap}
+@keyframes scene-scan{from{background-position:100% 0}to{background-position:-140% 0}}
+@keyframes scene-amber{from{background-position:110% 0}to{background-position:-120% 0}}
+@keyframes ecu-drift{from{transform:translate3d(0,-8px,0);opacity:.66}to{transform:translate3d(0,12px,0);opacity:1}}
+body[data-scroll-scene="functions"] .scroll-scene[data-for="functions"],body[data-scroll-scene="how"] .scroll-scene[data-for="how"],body[data-scroll-scene="order"] .scroll-scene[data-for="order"],body[data-scroll-scene="track"] .scroll-scene[data-for="track"],body[data-scroll-scene="why"] .scroll-scene[data-for="why"],body[data-scroll-scene="faq"] .scroll-scene[data-for="faq"],body[data-scroll-scene="contact"] .scroll-scene[data-for="contact"]{opacity:1;transform:none}
+.scroll-scene[data-for="functions"]{background-image:url(scenes/scene-space.jpg);background-position:center 55%}
+.scroll-scene[data-for="how"]{background-image:url(scenes/scene-workshop.jpg);background-position:center 53%}
+.scroll-scene[data-for="order"]{background-image:url(scenes/scene-ecu.jpg);background-position:center 52%}
+.scroll-scene[data-for="track"]{background-image:url(scenes/scene-road.jpg);background-position:center 50%}
+.scroll-scene[data-for="why"]{background-image:url(scenes/scene-machinery.jpg);background-position:center 50%}
+.scroll-scene[data-for="faq"]{background-image:url(scenes/scene-space.jpg);background-position:center 56%}
+.scroll-scene[data-for="contact"]{background-image:url(scenes/scene-machinery.jpg);background-position:center 53%}#site .hero{position:relative;z-index:1}
+#site .faq-section{background:rgba(238,240,234,.78)}
+#site .contact-section{background:rgba(255,255,255,.86)}
+@media(prefers-reduced-motion:reduce){.scroll-scene,.scroll-scene::before,.scroll-scene::after,.scroll-scene .scene-code{transition:none;animation:none;transform:none!important}}
+#how li span{color:#22303a!important;opacity:1!important}
+/* Section backgrounds remain visible when the scene observer is unavailable. */
+.scroll-scenes{display:none}
+#site main > section:not(.hero){background-color:#eef0ea;background-image:linear-gradient(rgba(238,240,234,.32),rgba(238,240,234,.42)),var(--section-image);background-repeat:no-repeat;background-position:center center;background-size:100% 100%,min(92vw,900px) auto;background-attachment:scroll,fixed}
+#site #functions,#site #faq{--section-image:url(scenes/scene-space.jpg)}
+#site #how{--section-image:url(scenes/scene-workshop.jpg)}
+#site #order{--section-image:url(scenes/scene-ecu.jpg)}
+#site #track{--section-image:url(scenes/scene-road.jpg)}
+#site #why,#site #contact{--section-image:url(scenes/scene-machinery.jpg)}
+@media(max-width:760px){#site main > section:not(.hero){background-attachment:scroll,scroll;background-size:100% 100%,100% auto}}
+/* Readable text and softly blended section scenes. */
+#site main > section:not(.hero){background-image:radial-gradient(ellipse min(46vw,450px) min(26vw,254px) at center,transparent 32%,#eef0ea 100%),linear-gradient(rgba(238,240,234,.48),rgba(238,240,234,.58)),var(--section-image);background-size:100% 100%,100% 100%,min(92vw,900px) auto;background-attachment:fixed,fixed,fixed}
+#site main > section:not(.hero) h2{line-height:1.3;letter-spacing:normal;text-shadow:0 1px 3px rgba(255,255,255,.9)}
+#site main > section:not(.hero) .pd,#site .faq-intro{max-width:72ch;background:rgba(255,255,255,.88);color:#25343d;border-radius:10px;padding:12px 16px;line-height:1.8}
+#site .faq-item p{line-height:1.8;color:#25343d}
+html[dir="rtl"] #site main{text-align:right}html[dir="ltr"] #site main{text-align:left}
+@media(max-width:760px){#site main > section:not(.hero){background-attachment:scroll,scroll,scroll;background-size:100% 100%,100% 100%,100% auto}}
+/* Continuous scenes with soft edges across section boundaries. */
+.scroll-scenes{display:block;background:#eef0ea}
+.scroll-scenes::after{background:rgba(238,240,234,.43)}
+.scroll-scene{background-size:min(100vw,1600px) auto;transform:none;mask-image:radial-gradient(ellipse min(50vw,800px) min(28.125vw,450px) at center,#000 58%,transparent 100%);transition:opacity .8s ease;filter:none}
+.scroll-scene[data-for]{background-position:center center}
+.scroll-scene::before{opacity:.2}
+#site main > section:not(.hero){background:transparent;border-top:0}
+@media(max-width:760px){.scroll-scene{background-size:110vw auto;mask-image:radial-gradient(ellipse 55vw 31vw at center,#000 52%,transparent 100%)}}
+@media(prefers-reduced-motion:reduce){.scroll-scene{transition:none}}
+body[data-scroll-scene] .scroll-scene{filter:brightness(1.12)}body[data-scroll-scene="functions"] .scroll-scene[data-for="functions"],body[data-scroll-scene="how"] .scroll-scene[data-for="how"],body[data-scroll-scene="order"] .scroll-scene[data-for="order"],body[data-scroll-scene="track"] .scroll-scene[data-for="track"],body[data-scroll-scene="why"] .scroll-scene[data-for="why"],body[data-scroll-scene="faq"] .scroll-scene[data-for="faq"],body[data-scroll-scene="contact"] .scroll-scene[data-for="contact"]{opacity:.82}.scroll-scenes::after{background:rgba(238,240,234,.36)}
+#site #how li b{color:#0b1419;font-weight:800;text-shadow:0 0 6px #fff,0 0 12px rgba(255,255,255,.9)}#site #how li span{color:#111c22;font-weight:600;text-shadow:0 0 5px #fff,0 0 10px rgba(255,255,255,.95),0 0 16px rgba(255,255,255,.8)}
 </style>
 </head>
-<body>
-<header><div class="wrap"><a class="brand" href="/" id="brand"><svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M14 40h10l6-8h22v-8h12v8h6l6 8h8v28h-8l-6 8H36l-6-8h-8v-8h-8V48h8z"/><path d="M70 40v-8M46 48v20"/></svg><span class="bn">Billel ECU Flash LLC</span></a><div class="hdr"><div class="lang"><button data-l="ar" aria-label="العربية">ع</button><button data-l="fr" aria-label="Français">FR</button><button data-l="en" aria-label="English">EN</button></div><a class="btn alt" id="wa1" href="#" data-t="wa">واتساب</a></div></div></header>
+<body><div class="scroll-scenes" aria-hidden="true">
+  <div class="scroll-scene" data-for="functions"><span class="scene-code">ECU</span></div><div class="scroll-scene" data-for="how"><span class="scene-code">ECU</span></div><div class="scroll-scene" data-for="order"><span class="scene-code">ECU</span></div><div class="scroll-scene" data-for="track"><span class="scene-code">ECU</span></div><div class="scroll-scene" data-for="why"><span class="scene-code">ECU</span></div><div class="scroll-scene" data-for="faq"><span class="scene-code">ECU</span></div><div class="scroll-scene" data-for="contact"><span class="scene-code">ECU</span></div>
+</div>
+<div id="site">
 
+<header><div class="wrap"><a class="brand" href="#home" id="brand"><svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M14 40h10l6-8h22v-8h12v8h6l6 8h8v28h-8l-6 8H36l-6-8h-8v-8h-8V48h8z"/><path d="M70 40v-8M46 48v20"/></svg><span class="bn">Billel ECU Flash LLC</span></a><div class="hdr"><div class="lang"><button data-l="ar" aria-label="العربية">ع</button><button data-l="fr" aria-label="Français">FR</button><button data-l="en" aria-label="English">EN</button></div><a class="btn alt" id="wa1" href="#" data-t="wa">WhatsApp</a></div></div></header>
+
+<nav class="main-nav" aria-label="Main navigation"><div class="nav-wrap"><a href="#supported" data-t="nav_supported">المركبات المدعومة</a><a href="#functions" data-t="nav_functions">الخدمات</a><a href="#contact" data-t="nav_contact">تواصل معنا</a><a href="#how" data-t="nav_how">طريقة الطلب</a></div></nav>
 <main>
-<section class="hero" style="border:0"><svg class="scene" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-<defs>
-<linearGradient id="sc-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#040C11"/><stop offset=".45" stop-color="#0A2B38"/><stop offset=".7" stop-color="#14566A"/><stop offset=".8" stop-color="#E7A03A"/><stop offset="1" stop-color="#F6C46B"/></linearGradient>
-<radialGradient id="sc-sun" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#FFE3A3" stop-opacity=".95"/><stop offset=".35" stop-color="#F7B94F" stop-opacity=".55"/><stop offset="1" stop-color="#F0A202" stop-opacity="0"/></radialGradient>
-<linearGradient id="sc-road" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1B2A31"/><stop offset="1" stop-color="#05090C"/></linearGradient>
-<linearGradient id="sc-body" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0C222C"/><stop offset="1" stop-color="#03090C"/></linearGradient>
-<linearGradient id="sc-beam" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FFE9A8" stop-opacity=".5"/><stop offset="1" stop-color="#FFE9A8" stop-opacity="0"/></linearGradient>
-<radialGradient id="sc-glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#FFF1B8" stop-opacity=".9"/><stop offset="1" stop-color="#FFF1B8" stop-opacity="0"/></radialGradient>
-<linearGradient id="sc-haze" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6C46B" stop-opacity="0"/><stop offset="1" stop-color="#F6C46B" stop-opacity=".35"/></linearGradient>
-</defs>
-<rect width="1200" height="560" fill="url(#sc-sky)"/>
-<circle cx="880" cy="400" r="260" fill="url(#sc-sun)"/>
-<g fill="#F7E9C8" opacity=".7"><circle cx="120" cy="60" r="1.3"/><circle cx="260" cy="110" r="1"/><circle cx="420" cy="48" r="1.4"/><circle cx="560" cy="130" r="1"/><circle cx="700" cy="70" r="1.2"/><circle cx="980" cy="52" r="1.3"/><circle cx="1090" cy="120" r="1"/><circle cx="60" cy="170" r="1"/><circle cx="340" cy="190" r="1.1"/></g>
-<path d="M0 400L90 372L190 392L300 352L420 386L540 360L660 392L780 366L900 396L1020 370L1120 390L1200 372V420H0Z" fill="#0F4352" opacity=".9"/>
-<path d="M0 420L120 396L260 414L400 392L560 416L720 398L880 418L1040 398L1200 414V440H0Z" fill="#082630"/>
-<rect x="0" y="380" width="1200" height="60" fill="url(#sc-haze)"/>
-<rect x="0" y="425" width="1200" height="135" fill="url(#sc-road)"/>
-<rect x="0" y="425" width="1200" height="3" fill="#F0A202" opacity=".25"/>
-<path d="M0 470H1200" stroke="#F0A202" stroke-width="2" stroke-dasharray="46 34" opacity=".35"/>
-<path d="M0 520H1200" stroke="#F0A202" stroke-width="3" stroke-dasharray="70 46" opacity=".3"/>
-<g transform="translate(895,464) scale(0.4)"><rect x="0" y="-60" width="540" height="8" fill="#06141B"/><rect x="8" y="-150" width="250" height="90" fill="url(#sc-body)" stroke="#F0A202" stroke-opacity=".5" stroke-width="1.4"/><rect x="268" y="-150" width="250" height="90" fill="url(#sc-body)" stroke="#F0A202" stroke-opacity=".5" stroke-width="1.4"/><rect x="20" y="-146" width="2" height="82" fill="#102933"/><rect x="34" y="-146" width="2" height="82" fill="#102933"/><rect x="48" y="-146" width="2" height="82" fill="#102933"/><rect x="62" y="-146" width="2" height="82" fill="#102933"/><rect x="76" y="-146" width="2" height="82" fill="#102933"/><rect x="90" y="-146" width="2" height="82" fill="#102933"/><rect x="104" y="-146" width="2" height="82" fill="#102933"/><rect x="118" y="-146" width="2" height="82" fill="#102933"/><rect x="132" y="-146" width="2" height="82" fill="#102933"/><rect x="146" y="-146" width="2" height="82" fill="#102933"/><rect x="160" y="-146" width="2" height="82" fill="#102933"/><rect x="174" y="-146" width="2" height="82" fill="#102933"/><rect x="188" y="-146" width="2" height="82" fill="#102933"/><rect x="202" y="-146" width="2" height="82" fill="#102933"/><rect x="216" y="-146" width="2" height="82" fill="#102933"/><rect x="230" y="-146" width="2" height="82" fill="#102933"/><rect x="244" y="-146" width="2" height="82" fill="#102933"/><rect x="280" y="-146" width="2" height="82" fill="#102933"/><rect x="294" y="-146" width="2" height="82" fill="#102933"/><rect x="308" y="-146" width="2" height="82" fill="#102933"/><rect x="322" y="-146" width="2" height="82" fill="#102933"/><rect x="336" y="-146" width="2" height="82" fill="#102933"/><rect x="350" y="-146" width="2" height="82" fill="#102933"/><rect x="364" y="-146" width="2" height="82" fill="#102933"/><rect x="378" y="-146" width="2" height="82" fill="#102933"/><rect x="392" y="-146" width="2" height="82" fill="#102933"/><rect x="406" y="-146" width="2" height="82" fill="#102933"/><rect x="420" y="-146" width="2" height="82" fill="#102933"/><rect x="434" y="-146" width="2" height="82" fill="#102933"/><rect x="448" y="-146" width="2" height="82" fill="#102933"/><rect x="462" y="-146" width="2" height="82" fill="#102933"/><rect x="476" y="-146" width="2" height="82" fill="#102933"/><rect x="490" y="-146" width="2" height="82" fill="#102933"/><rect x="504" y="-146" width="2" height="82" fill="#102933"/><rect x="0" y="-52" width="560" height="9" fill="#04101A"/><circle cx="70" cy="-21" r="21" fill="#03090C" stroke="#21404B" stroke-width="2"/><circle cx="70" cy="-21" r="8.8" fill="#16303A"/><circle cx="70" cy="-21" r="2.9" fill="#4B6C77"/><circle cx="115" cy="-21" r="21" fill="#03090C" stroke="#21404B" stroke-width="2"/><circle cx="115" cy="-21" r="8.8" fill="#16303A"/><circle cx="115" cy="-21" r="2.9" fill="#4B6C77"/><circle cx="160" cy="-21" r="21" fill="#03090C" stroke="#21404B" stroke-width="2"/><circle cx="160" cy="-21" r="8.8" fill="#16303A"/><circle cx="160" cy="-21" r="2.9" fill="#4B6C77"/><rect x="440" y="-44" width="4" height="30" fill="#06141B"/><path d="M566 -48V-150Q566 -154 572 -154H612L626 -114H708Q718 -114 720 -104L724 -62Q724 -52 716 -48Z" fill="url(#sc-body)" stroke="#F0A202" stroke-opacity=".6" stroke-width="1.6"/><path d="M578 -142H608L620 -116H578Z" fill="#1D4A5A"/><rect x="632" y="-196" width="5" height="84" fill="#0A1C24" stroke="#F0A202" stroke-opacity=".6"/><rect x="642" y="-196" width="5" height="84" fill="#0A1C24" stroke="#F0A202" stroke-opacity=".6"/><rect x="548" y="-60" width="170" height="12" fill="#04101A"/><circle cx="590" cy="-22" r="22" fill="#03090C" stroke="#21404B" stroke-width="2"/><circle cx="590" cy="-22" r="9.2" fill="#16303A"/><circle cx="590" cy="-22" r="3.1" fill="#4B6C77"/><circle cx="680" cy="-21" r="21" fill="#03090C" stroke="#21404B" stroke-width="2"/><circle cx="680" cy="-21" r="8.8" fill="#16303A"/><circle cx="680" cy="-21" r="2.9" fill="#4B6C77"/><polygon points="722,-84 924,-56 924,-120" fill="url(#sc-beam)"/><circle cx="721" cy="-86" r="26" fill="url(#sc-glow)"/><ellipse cx="721" cy="-86" rx="3.5" ry="6" fill="#FFF3C7"/></g>
-<g transform="translate(474,502) scale(0.56)"><rect x="6" y="-150" width="520" height="98" rx="49" fill="url(#sc-body)" stroke="#F0A202" stroke-opacity=".55" stroke-width="1.6"/><rect x="130" y="-148" width="3" height="94" fill="#102933"/><rect x="260" y="-148" width="3" height="94" fill="#102933"/><rect x="390" y="-148" width="3" height="94" fill="#102933"/><rect x="250" y="-162" width="34" height="14" rx="4" fill="#06141B"/><rect x="0" y="-52" width="560" height="9" fill="#04101A"/><circle cx="70" cy="-21" r="21" fill="#03090C" stroke="#21404B" stroke-width="2"/><circle cx="70" cy="-21" r="8.8" fill="#16303A"/><circle cx="70" cy="-21" r="2.9" fill="#4B6C77"/><circle cx="115" cy="-21" r="21" fill="#03090C" stroke="#21404B" stroke-width="2"/><circle cx="115" cy="-21" r="8.8" fill="#16303A"/><circle cx="115" cy="-21" r="2.9" fill="#4B6C77"/><circle cx="160" cy="-21" r="21" fill="#03090C" stroke="#21404B" stroke-width="2"/><circle cx="160" cy="-21" r="8.8" fill="#16303A"/><circle cx="160" cy="-21" r="2.9" fill="#4B6C77"/><rect x="440" y="-44" width="4" height="30" fill="#06141B"/><path d="M566 -48V-150H664Q676 -150 680 -138L693 -78Q695 -64 688 -56V-48Z" fill="url(#sc-body)" stroke="#F0A202" stroke-opacity=".6" stroke-width="1.6"/><path d="M560 -150L568 -178H640L664 -152Z" fill="#050E13" stroke="#F0A202" stroke-opacity=".5" stroke-width="1.4"/><path d="M580 -140H662L676 -104H580Z" fill="#1D4A5A"/><path d="M580 -140H616L600 -104H580Z" fill="#2B6577" opacity=".6"/><rect x="548" y="-60" width="170" height="12" fill="#04101A"/><circle cx="590" cy="-22" r="22" fill="#03090C" stroke="#21404B" stroke-width="2"/><circle cx="590" cy="-22" r="9.2" fill="#16303A"/><circle cx="590" cy="-22" r="3.1" fill="#4B6C77"/><circle cx="650" cy="-21" r="21" fill="#03090C" stroke="#21404B" stroke-width="2"/><circle cx="650" cy="-21" r="8.8" fill="#16303A"/><circle cx="650" cy="-21" r="2.9" fill="#4B6C77"/><polygon points="692,-84 894,-56 894,-120" fill="url(#sc-beam)"/><circle cx="691" cy="-86" r="26" fill="url(#sc-glow)"/><ellipse cx="691" cy="-86" rx="3.5" ry="6" fill="#FFF3C7"/></g>
-<g transform="translate(-330,552) scale(1.0)"><rect x="0" y="-156" width="540" height="104" rx="4" fill="url(#sc-body)" stroke="#F0A202" stroke-opacity=".55" stroke-width="1.6"/><rect x="36" y="-152" width="2" height="96" fill="#102933"/><rect x="90" y="-152" width="2" height="96" fill="#102933"/><rect x="144" y="-152" width="2" height="96" fill="#102933"/><rect x="198" y="-152" width="2" height="96" fill="#102933"/><rect x="252" y="-152" width="2" height="96" fill="#102933"/><rect x="306" y="-152" width="2" height="96" fill="#102933"/><rect x="360" y="-152" width="2" height="96" fill="#102933"/><rect x="414" y="-152" width="2" height="96" fill="#102933"/><rect x="468" y="-152" width="2" height="96" fill="#102933"/><rect x="522" y="-152" width="2" height="96" fill="#102933"/><rect x="0" y="-92" width="540" height="3" fill="#0F2A34"/><rect x="0" y="-52" width="560" height="9" fill="#04101A"/><circle cx="70" cy="-21" r="21" fill="#03090C" stroke="#21404B" stroke-width="2"/><circle cx="70" cy="-21" r="8.8" fill="#16303A"/><circle cx="70" cy="-21" r="2.9" fill="#4B6C77"/><circle cx="115" cy="-21" r="21" fill="#03090C" stroke="#21404B" stroke-width="2"/><circle cx="115" cy="-21" r="8.8" fill="#16303A"/><circle cx="115" cy="-21" r="2.9" fill="#4B6C77"/><circle cx="160" cy="-21" r="21" fill="#03090C" stroke="#21404B" stroke-width="2"/><circle cx="160" cy="-21" r="8.8" fill="#16303A"/><circle cx="160" cy="-21" r="2.9" fill="#4B6C77"/><rect x="440" y="-44" width="4" height="30" fill="#06141B"/><text id="sceneName" x="270" y="-90" text-anchor="middle" font-family="Tajawal,Arial,sans-serif" font-weight="900" font-size="38" textLength="420" lengthAdjust="spacingAndGlyphs" fill="#F0A202" fill-opacity=".9">Billel ECU Flash LLC</text><path d="M566 -48V-146Q566 -150 572 -150H660Q672 -150 677 -138L695 -78Q698 -64 690 -56V-48Z" fill="url(#sc-body)" stroke="#F0A202" stroke-opacity=".6" stroke-width="1.6"/><path d="M562 -150L572 -172H634L652 -152Z" fill="#050E13" stroke="#F0A202" stroke-opacity=".5" stroke-width="1.4"/><path d="M580 -140H657L672 -102H580Z" fill="#1D4A5A"/><path d="M580 -140H614L598 -102H580Z" fill="#2B6577" opacity=".6"/><rect x="548" y="-60" width="170" height="12" fill="#04101A"/><circle cx="590" cy="-22" r="22" fill="#03090C" stroke="#21404B" stroke-width="2"/><circle cx="590" cy="-22" r="9.2" fill="#16303A"/><circle cx="590" cy="-22" r="3.1" fill="#4B6C77"/><circle cx="652" cy="-21" r="21" fill="#03090C" stroke="#21404B" stroke-width="2"/><circle cx="652" cy="-21" r="8.8" fill="#16303A"/><circle cx="652" cy="-21" r="2.9" fill="#4B6C77"/><polygon points="694,-84 896,-56 896,-120" fill="url(#sc-beam)"/><circle cx="693" cy="-86" r="26" fill="url(#sc-glow)"/><ellipse cx="693" cy="-86" rx="3.5" ry="6" fill="#FFF3C7"/></g>
-<rect x="0" y="545" width="1200" height="15" fill="#03090C" opacity=".6"/>
-</svg><div class="wrap">
+<section class="hero" style="border:0"><div class="wrap">
   <div>
     <div class="eyebrow">Billel ECU Flash LLC</div>
-    <h1 data-t="h1">ملف الـ ECU لا يعمل؟ نصلحه ونرجعه لك سليماً.</h1>
-    <p data-t="hp">ارفع ملف سيارتك من هنا، نفحصه ونصلحه، وتحمّل الملف الجاهز من نفس الموقع.</p>
-    <div class="cta"><a class="btn" href="#order" data-t="cta1">أرسل ملفك الآن</a><a class="btn alt" href="#track" data-t="cta2">تتبّع طلبك</a></div>
+    <h1 data-t="h1">ECU file not working? We fix it and send it back.</h1>
+    <p data-t="hp">Upload your car file here. We check and fix it, then you download the ready file from this same site.</p>
+    <div class="cta"><a class="btn" href="#order" data-t="cta1">Send your file now</a><a class="btn alt" href="#track" data-t="cta2">Track your order</a></div>
+    <div class="srv"><p><span data-t="srv_t1">برمجة احترافية لملفات ECU</span><br><span data-t="srv_t2">سيارات · شاحنات · زراعة · صناعي</span></p><div class="online"><i aria-hidden="true"></i><span data-t="srv_online">الخادم متصل 24/7</span></div></div>
   </div>
   
-</div></section>
+<div class="heroimg" aria-hidden="true"></div></div></section>
 
-<section><div class="wrap">
-  <h2 data-t="s_h">ماذا نقدّم</h2>
-  <div class="cols two">
-    <div><h3 data-t="s2h">ملفات السيارات</h3><p data-t="s2p">برمجة وتعديل ملفات السيارات حسب طلبك ونوع سيارتك.</p></div>
-    <div><h3 data-t="s1h">إصلاح ملفات ECU</h3><p data-t="s1p">الملف لا يعمل أو تالف؟ نفحصه ونصلحه.</p></div>
+<section id="functions"><div class="wrap">
+  <h2 data-t="s_h">What we offer</h2>
+  <div class="cols two main2">
+    <div><h3 data-t="s2h">Car files</h3><p data-t="s2p">We tune your car file to your needs.</p></div>
+    <div><h3 data-t="s1h">ECU file repair</h3><p data-t="s1p">Broken file? We repair it and send it back.</p></div>
   </div>
-  <h3 class="sg" data-t="g1">الانبعاثات والأعطال</h3>
-  <div class="tiles"><span>DPF Off</span><span>EGR Off</span><span>AdBlue / SCR Off</span><span>NOx Off</span><span>Lambda Off</span><span>DTC Remove</span></div>
-  <h3 class="sg" data-t="g2">الأداء والحدود والتصحيح</h3>
-  <div class="tiles"><span>Stage 1 — Power Upgrade</span><span>Speed Limit Off</span><span>Torque Limit Off</span><span>Start / Stop Off</span><span>Checksum Correction</span></div>
-  <p class="all" data-t="all_t">نصلح جميع أنواع السيارات والشاحنات والآليات الثقيلة</p>
+  <h3 class="sg" data-t="g1">Emissions &amp; faults</h3>
+  <ul class="svc">
+    <li><b dir="ltr">DPF Off</b><span data-t="x_dpf">Soot filter off</span></li>
+    <li><b dir="ltr">EGR Off</b><span data-t="x_egr">Exhaust return valve off</span></li>
+    <li><b dir="ltr">AdBlue / SCR Off</b><span data-t="x_scr">AdBlue system off</span></li>
+    <li><b dir="ltr">NOx Off</b><span data-t="x_nox">Nitrogen oxide sensor off</span></li>
+    <li><b dir="ltr">Lambda Off</b><span data-t="x_lam">Oxygen sensor off</span></li>
+    <li><b dir="ltr">DTC Remove</b><span data-t="x_dtc">Fault codes removed</span></li>
+  </ul>
+  <h3 class="sg" data-t="g2">Performance, limits &amp; correction</h3>
+  <ul class="svc">
+    <li><b dir="ltr">Stage 1 — Power Upgrade</b><span data-t="x_st1">More engine power</span></li>
+    <li><b dir="ltr">Speed Limit Off</b><span data-t="x_spd">Speed limit removed</span></li>
+    <li><b dir="ltr">Torque Limit Off</b><span data-t="x_trq">Torque limit removed</span></li>
+    <li><b dir="ltr">Start / Stop Off</b><span data-t="x_ss">Automatic engine stop off</span></li>
+    <li><b dir="ltr">Checksum Correction</b><span data-t="x_chk">File corrected so the ECU accepts it</span></li>
+  </ul>
+  <p id="supported" class="all" data-t="all_t">We repair all types of cars, trucks and heavy machinery</p>
 </div></section>
 
-<section><div class="wrap">
-  <h2 data-t="h_h">كيف يتم الطلب</h2>
+<section id="how"><div class="wrap">
+  <h2 data-t="h_h">How ordering works</h2>
   <ol class="steps">
-    <li><b data-t="h1b">ترسل الملف</b><span data-t="h1s">تعبّي النموذج وترفع الملف الذي لا يعمل.</span></li>
-    <li><b data-t="h2b">نصلحه</b><span data-t="h2s">نفحص الملف ونجهّز لك ملفاً سليماً.</span></li>
-    <li><b data-t="h3b">تحمّل الملف الجاهز</b><span data-t="h3s">تدخل برقم طلبك وتنزّل الملف الجديد.</span></li>
+    <li><b data-t="h1b">Send the file</b><span data-t="h1s">Fill in the form and upload the faulty file.</span></li>
+    <li><b data-t="h2b">We fix it</b><span data-t="h2s">We inspect the file and prepare a working one.</span></li>
+    <li><b data-t="h3b">Download the ready file</b><span data-t="h3s">Enter your order number and download the new file.</span></li>
   </ol>
 </div></section>
 
 <section id="order"><div class="wrap">
-  <h2 data-t="o_h">أرسل طلبك</h2>
+  <h2 data-t="o_h">Place your order</h2>
   <form class="card" id="orderForm">
     <div class="grid2">
-      <label><span data-t="f_name">الاسم</span><input name="name" required maxlength="80" autocomplete="name"></label>
-      <label><span data-t="f_phone">رقم الهاتف (واتساب)</span><input name="phone" type="tel" required maxlength="20" dir="ltr" autocomplete="tel"></label>
+      <label><span data-t="f_name">Name</span><input name="name" required maxlength="80" autocomplete="name"></label>
+      <label><span data-t="f_phone">Phone number (WhatsApp)</span><input name="phone" type="tel" required maxlength="20" dir="ltr" autocomplete="tel"></label>
     </div>
     <div class="grid2">
-      <label><span class="num">1</span><span data-t="vt_l">نوع المركبة</span><select id="vType" required></select></label>
-      <label><span class="num">2</span><span data-t="br_l">الماركة</span><select id="vBrand" required disabled></select></label>
+      <label><span class="num">1</span><span data-t="vt_l">Vehicle type</span><select id="vType" required></select></label>
+      <label><span class="num">2</span><span data-t="br_l">Brand</span><select id="vBrand" required disabled></select></label>
     </div>
     <div id="vPanel" hidden>
       <fieldset class="probs"><legend><span class="num">3</span><span id="prLegend"></span></legend><div class="chips" id="probChips"></div></fieldset>
-      <fieldset class="probs"><legend><span id="ecuLegend"></span></legend><div class="chips" id="ecuChips"></div><input id="vEcuOther" maxlength="60" data-ph="ecu_ph" placeholder="لم تجد نوع الـ ECU في القائمة؟ اكتبه هنا"></fieldset>
+      <fieldset class="probs"><legend><span id="ecuLegend"></span></legend><div class="chips" id="ecuChips"></div><input id="vEcuOther" maxlength="60" data-ph="ecu_ph" placeholder="Can't find your ECU type? Type it here"></fieldset>
     </div>
-    <label><span data-t="f_prob">ما هي المشكلة؟</span><textarea name="problem" maxlength="1000"></textarea></label>
-    <label><span data-t="f_file">الملف (حتى 50 ميغابايت)</span><input name="file" type="file" required></label>
-    <button class="btn" type="submit" id="sendBtn" data-t="send">أرسل الطلب</button>
+    <label><span data-t="f_prob">Note</span><textarea name="problem" maxlength="1000"></textarea></label>
+    <label><span data-t="f_file">File (up to 50 MB)</span><input name="file" type="file" required></label>
+    <button class="btn" type="submit" id="sendBtn" data-t="send">Send order</button>
     <div id="orderMsg" role="status"></div>
   </form>
 </div></section>
 
 <section id="track"><div class="wrap">
-  <h2 data-t="t_h">تتبّع طلبك</h2>
+  <h2 data-t="t_h">Track your order</h2>
   <div class="card">
     <form class="track-row" id="trackForm">
-      <input id="trackCode" placeholder="AW-XXXXXX" required maxlength="20" aria-label="رقم الطلب">
-      <button class="btn" type="submit" data-t="t_btn">عرض الحالة</button>
+      <input id="trackCode" placeholder="AW-XXXXXX" required maxlength="20" aria-label="Order number">
+      <button class="btn" type="submit" data-t="t_btn">Show status</button>
     </form>
     <div id="trackOut" role="status"></div>
   </div>
 </div></section>
-<section><div class="wrap"><h2 data-t="soc_h">تابعنا</h2><div class="soc"><a id="wa2" href="#" rel="noopener" target="_blank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21l1.7-5A9 9 0 1 1 8 19.4z"/><path d="M9 9.5c.5 2.5 2.5 4.5 5.5 5.5l1.2-1.4-2-1-1 .8c-1-.5-1.9-1.4-2.4-2.4l.8-1-1-2z"/></svg><span data-t="wa">واتساب</span></a><a id="tt" href="#" rel="noopener" target="_blank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3c.3 2.5 2 4.2 5 4.5"/></svg><span data-t="tt_t">تيك توك</span></a></div></div></section>
+<section id="why"><div class="wrap">
+  <h2 data-t="pd_h">الدفع والتسليم</h2>
+  <p class="pd" data-t="pd_p">ادفع عبر Stripe بعد ظهور السعر في صفحة التتبّع. بعد تأكيد الدفع، يمكنك تنزيل الملف الجاهز من الصفحة نفسها.</p>
+</div></section>
+<section id="faq" class="faq-section"><div class="wrap">
+  <h2 data-t="faq_title">الأسئلة الشائعة</h2>
+  <p class="faq-intro" data-t="faq_intro">إجابات سريعة عن الطلب والدفع والتتبّع.</p>
+  <div class="faq-list">
+    <details class="faq-item"><summary data-t="faq_time_q">كم يأخذ الطلب؟</summary><p data-t="faq_time_a">تختلف مدة تجهيز الملف حسب نوع وحدة ECU وتفاصيل الطلب وعدد الطلبات. تابع الحالة برقم طلبك، وسيظهر لك عندما يصبح الملف جاهزًا.</p></details>
+    <details class="faq-item"><summary data-t="faq_order_q">كيف أعمل طلب؟</summary><p data-t="faq_order_a">اضغط «أرسل ملفك الآن»، عبّئ الاسم ورقم واتساب، واختر نوع المركبة والماركة والخدمة المطلوبة. أضف التفاصيل وارفع الملف (حتى 50 ميغابايت)، ثم أرسل الطلب واحتفظ برقمه.</p></details>
+    <details class="faq-item"><summary data-t="faq_pay_q">كيف يتم الدفع؟</summary><p data-t="faq_pay_a">بعد تجهيز الملف يظهر السعر في صفحة تتبّع الطلب. ادفع بالبطاقة عبر Stripe، وبعد تأكيد الدفع حمّل الملف من صفحة التتبّع نفسها.</p></details>
+    <details class="faq-item"><summary data-t="faq_code_q">ماذا أفعل إذا نسيت رقم الطلب؟</summary><p data-t="faq_code_a">راسلنا عبر واتساب واكتب اسمك ورقم الهاتف الذي استخدمته عند إرسال الطلب، وسنساعدك في العثور على رقم الطلب.</p></details>
+  </div>
+</div></section>
+<section id="contact" class="contact-section"><div class="wrap">
+  <div class="contact-mark" aria-hidden="true"></div>
+  <h2 data-t="soc_h">الدعم والتواصل</h2>
+  <p class="contact-sub" data-t="contact_sub">فريقنا جاهز لمساعدتك</p>
+  <div class="contact-cards">
+    <a class="contact-card" id="wa2" href="#" rel="noopener" target="_blank">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 11.7a8.2 8.2 0 0 1-12.1 7.2L4 20l1.1-4a8.2 8.2 0 1 1 15.1-4.3Z"/><path d="M9 8.5c.4 2.7 2 4.5 4.9 5.9l1.2-1.4-1.9-1-.9.8c-.9-.4-1.7-1.2-2.1-2.1l.7-.9-1-1.8L9 8.5Z"/></svg>
+      <h3 data-t="contact_whatsapp">واتساب</h3>
+      <p data-t="contact_whatsapp_desc">تواصل معنا مباشرة عبر واتساب.</p>
+      <span class="contact-action" dir="ltr">+213 550 47 74 31</span>
+    </a>
+    <a class="contact-card" id="tt" href="#" rel="noopener" target="_blank">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4v10.2a3.4 3.4 0 1 1-2.4-3.3"/><path d="M14 4c.3 2.4 1.9 4 4.5 4.4"/></svg>
+      <h3 data-t="contact_tiktok">تيك توك</h3>
+      <p data-t="contact_tiktok_desc">شاهد جديدنا وتابع حسابنا.</p>
+      <span class="contact-action" dir="ltr">@arabdiag2</span>
+    </a>
+    <a class="contact-card" id="fb" href="#" rel="noopener" target="_blank">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 21v-7h2.4l.4-3H14V9c0-.9.3-1.5 1.5-1.5H17V4.8c-.8-.1-1.6-.2-2.4-.2-2.4 0-4.1 1.5-4.1 4.2V11H8v3h2.5v7"/></svg>
+      <h3 data-t="contact_facebook">فيسبوك</h3>
+      <p data-t="contact_facebook_desc">تابع صفحة Arabdiag file service على فيسبوك.</p>
+      <span class="contact-action" data-t="contact_facebook_action">زيارة الصفحة</span>
+    </a>
+  </div>
+</div></section>
 </main>
 
-<footer><div class="wrap"><span><span id="foot"></span><a id="phoneLink" dir="ltr" style="margin-inline-start:18px;font-weight:700"></a></span></div></footer>
+<footer><div class="wrap"><span><span id="foot"></span><a id="phoneLink" dir="ltr" style="margin-inline-start:18px;font-weight:700"></a></span></div><div class="admbar"><a id="admBtn" class="admbtn" href="/admin" hidden><span data-t="adm_b">Orders</span><b id="admCount" hidden></b></a></div></footer>
 
-
-<a id="admBtn" class="admbtn" href="/admin" hidden><span data-t="adm_b">الطلبات</span><b id="admCount" hidden></b></a>
 <div id="admLogin" class="admbox" hidden><form id="admForm"><b>دخول المدير</b><input id="admPw" type="password" placeholder="كلمة السر" autocomplete="current-password" required><div class="row"><button class="btn" type="submit">دخول</button><button class="btn alt" type="button" id="admCancel">إلغاء</button></div><div id="admErr" class="err" role="alert"></div></form></div>
-<script src="/config.js"></script>
-<script>
+</div>
+<script src="./config.js"></script>
+<script>(function(){
 const S = window.SITE, $ = id => document.getElementById(id);
-const T = {"ar": {"title": "Billel ECU Flash LLC | إصلاح وبرمجة ملفات ECU للسيارات", "wa": "واتساب", "h1": "ملف الـ ECU لا يعمل؟ نصلحه ونرجعه لك سليماً.", "hp": "ارفع ملف سيارتك من هنا، نفحصه ونصلحه، وتحمّل الملف الجاهز من نفس الموقع.", "cta1": "أرسل ملفك الآن", "cta2": "تتبّع طلبك", "l1": "ملف لا يعمل", "l1s": "السيارة لا تقلع أو تظهر عليها أعطال", "l2": "ملف سليم", "l2s": "جاهز للتركيب على السيارة", "s_h": "ماذا نقدّم", "s1h": "إصلاح ملفات ECU", "s1p": "الملف لا يعمل أو تالف؟ نفحصه ونصلحه.", "s2h": "ملفات السيارات", "s2p": "برمجة وتعديل ملفات السيارات حسب طلبك ونوع سيارتك.", "s3h": "استبدال بملف سليم", "s3p": "نستبدل الملف المعطوب بملف يعمل ونسلّمه لك مباشرة.", "h_h": "كيف يتم الطلب", "h1b": "ترسل الملف", "h1s": "تعبّي النموذج وترفع الملف الذي لا يعمل.", "h2b": "نصلحه", "h2s": "نفحص الملف ونجهّز لك ملفاً سليماً.", "h3b": "تحمّل الملف الجاهز", "h3s": "تدخل برقم طلبك وتنزّل الملف الجديد.", "o_h": "أرسل طلبك", "f_name": "الاسم", "f_phone": "رقم الهاتف (واتساب)", "f_car": "نوع السيارة وسنتها", "f_car_ph": "مثال: Golf 7 TDI 2016", "f_prob": "ما هي المشكلة؟", "f_file": "الملف (حتى 50 ميغابايت)", "send": "أرسل الطلب", "t_h": "تتبّع طلبك", "t_btn": "عرض الحالة", "ig_t": "إنستغرام", "tt_t": "تيك توك", "up": "جاري الرفع...", "done": "تم استلام طلبك. احتفظ برقم الطلب، تحتاجه لتحميل الملف الجاهز:", "wa_send": "أرسل رقم الطلب على واتساب", "wa_text": "السلام عليكم، أرسلت طلباً رقمه ", "car_l": "السيارة: ", "note_l": "ملاحظة: ", "dl": "تحميل الملف الجاهز", "st0": "تم الاستلام", "st1": "قيد الإصلاح", "st2": "الملف جاهز", "err_fields": "أكمل الاسم والهاتف والسيارة وأرفق الملف", "err_rate": "محاولات كثيرة، حاول لاحقاً", "err_nf": "لا يوجد طلب بهذا الرقم", "err_size": "الملف أكبر من 50 ميغابايت", "adm_t": "المدير", "soc_h": "تابعنا", "aw_p": "نتكفّل بـ AW ونصلحه.", "dpf_p": "نعالج ونصلح مشاكل DPF.", "egr_p": "نعالج ونصلح مشاكل EGR.", "dtc_p": "نعالج ونصلح أكواد الأعطال DTC.", "all_t": "نصلح جميع أنواع السيارات والشاحنات الكبيرة", "adm_b": "الطلبات", "price_l": "السعر: ", "pay_note": "ادفع عبر PayPal وبعدها يُفتح لك تحميل الملف", "paid_l": "تم الدفع", "pay_err": "تعذّر الدفع، حاول مرة أخرى", "locked": "الملف جاهز. ادفع لتحميله.", "err_gen": "حدث خطأ، حاول مرة أخرى"}, "en": {"title": "Billel ECU Flash LLC | ECU file repair and tuning", "wa": "WhatsApp", "h1": "ECU file not working? We fix it and send it back.", "hp": "Upload your car file here. We check and fix it, then you download the ready file from this same site.", "cta1": "Send your file now", "cta2": "Track your order", "l1": "File not working", "l1s": "The car won't start or shows faults", "l2": "Working file", "l2s": "Ready to install on the car", "s_h": "What we offer", "s1h": "ECU file repair", "s1p": "Broken or corrupted file? We inspect and repair it.", "s2h": "Car files", "s2p": "Programming and tuning of car files for your vehicle and needs.", "s3h": "Replacement with a working file", "s3p": "We replace the faulty file with a working one and deliver it directly.", "h_h": "How ordering works", "h1b": "Send the file", "h1s": "Fill in the form and upload the faulty file.", "h2b": "We fix it", "h2s": "We inspect the file and prepare a working one.", "h3b": "Download the ready file", "h3s": "Enter your order number and download the new file.", "o_h": "Place your order", "f_name": "Name", "f_phone": "Phone number (WhatsApp)", "f_car": "Car model and year", "f_car_ph": "e.g. Golf 7 TDI 2016", "f_prob": "What is the problem?", "f_file": "File (up to 50 MB)", "send": "Send order", "t_h": "Track your order", "t_btn": "Show status", "ig_t": "Instagram", "tt_t": "TikTok", "up": "Uploading...", "done": "Order received. Keep your order number, you need it to download the ready file:", "wa_send": "Send the order number on WhatsApp", "wa_text": "Hello, I placed an order, number ", "car_l": "Car: ", "note_l": "Note: ", "dl": "Download the ready file", "st0": "Received", "st1": "In repair", "st2": "File ready", "err_fields": "Fill in name, phone and car, and attach the file", "err_rate": "Too many attempts, try again later", "err_nf": "No order with this number", "err_size": "File is larger than 50 MB", "adm_t": "Admin", "soc_h": "Follow us", "aw_p": "We take care of AW and fix it.", "dpf_p": "We handle and fix DPF issues.", "egr_p": "We handle and fix EGR issues.", "dtc_p": "We handle and fix DTC fault codes.", "all_t": "We repair all types of cars and heavy trucks", "adm_b": "Orders", "price_l": "Price: ", "pay_note": "Pay with PayPal to unlock the download", "paid_l": "Paid", "pay_err": "Payment failed, please try again", "locked": "Your file is ready. Pay to download it.", "err_gen": "Something went wrong, please try again"}, "fr": {"title": "Billel ECU Flash LLC | Réparation et programmation de fichiers ECU", "wa": "WhatsApp", "h1": "Fichier ECU défectueux ? Nous le réparons et vous le renvoyons.", "hp": "Envoyez le fichier de votre voiture ici. Nous le vérifions et le réparons, puis vous téléchargez le fichier prêt sur ce même site.", "cta1": "Envoyer mon fichier", "cta2": "Suivre ma commande", "l1": "Fichier défectueux", "l1s": "La voiture ne démarre pas ou affiche des défauts", "l2": "Fichier fonctionnel", "l2s": "Prêt à être installé sur la voiture", "s_h": "Nos services", "s1h": "Réparation de fichiers ECU", "s1p": "Fichier corrompu ou qui ne fonctionne pas ? Nous le vérifions et le réparons.", "s2h": "Fichiers automobiles", "s2p": "Programmation et modification de fichiers selon votre véhicule et votre demande.", "s3h": "Remplacement par un fichier fonctionnel", "s3p": "Nous remplaçons le fichier défectueux par un fichier fonctionnel et vous le livrons directement.", "h_h": "Comment commander", "h1b": "Envoyez le fichier", "h1s": "Remplissez le formulaire et téléversez le fichier défectueux.", "h2b": "Nous le réparons", "h2s": "Nous vérifions le fichier et préparons un fichier fonctionnel.", "h3b": "Téléchargez le fichier prêt", "h3s": "Saisissez votre numéro de commande et téléchargez le nouveau fichier.", "o_h": "Passez votre commande", "f_name": "Nom", "f_phone": "Numéro de téléphone (WhatsApp)", "f_car": "Modèle et année de la voiture", "f_car_ph": "ex. : Golf 7 TDI 2016", "f_prob": "Quel est le problème ?", "f_file": "Fichier (jusqu'à 50 Mo)", "send": "Envoyer la commande", "t_h": "Suivre votre commande", "t_btn": "Voir le statut", "ig_t": "Instagram", "tt_t": "TikTok", "up": "Envoi en cours...", "done": "Commande reçue. Gardez votre numéro de commande, il sert à télécharger le fichier prêt :", "wa_send": "Envoyer le numéro sur WhatsApp", "wa_text": "Bonjour, j'ai passé la commande numéro ", "car_l": "Voiture : ", "note_l": "Remarque : ", "dl": "Télécharger le fichier prêt", "st0": "Reçu", "st1": "En réparation", "st2": "Fichier prêt", "err_fields": "Complétez le nom, le téléphone, la voiture et joignez le fichier", "err_rate": "Trop de tentatives, réessayez plus tard", "err_nf": "Aucune commande avec ce numéro", "err_size": "Le fichier dépasse 50 Mo", "adm_t": "Admin", "soc_h": "Suivez-nous", "aw_p": "Nous prenons en charge AW et le réparons.", "dpf_p": "Nous traitons et réparons les problèmes de DPF.", "egr_p": "Nous traitons et réparons les problèmes de EGR.", "dtc_p": "Nous traitons et réparons les codes défaut DTC.", "all_t": "Nous réparons tous types de voitures et de poids lourds", "adm_b": "Commandes", "price_l": "Prix : ", "pay_note": "Payez avec PayPal pour débloquer le téléchargement", "paid_l": "Payé", "pay_err": "Le paiement a échoué, veuillez réessayer", "locked": "Votre fichier est prêt. Payez pour le télécharger.", "err_gen": "Une erreur est survenue, veuillez réessayer"}};
+const T = {"ar": {"title": "Billel ECU Flash LLC | إصلاح وبرمجة ملفات ECU للسيارات", "wa": "واتساب", "h1": "ملف الـ ECU لا يعمل؟ نصلحه ونرجعه لك سليماً.", "hp": "ارفع ملف سيارتك من هنا، نفحصه ونصلحه، وتحمّل الملف الجاهز من نفس الموقع.", "cta1": "أرسل ملفك الآن", "cta2": "تتبّع طلبك", "l1": "ملف لا يعمل", "l1s": "السيارة لا تقلع أو تظهر عليها أعطال", "l2": "ملف سليم", "l2s": "جاهز للتركيب على السيارة", "s_h": "ماذا نقدّم", "s1h": "إصلاح ملفات ECU", "s1p": "الملف لا يعمل أو تالف؟ نفحصه ونصلحه.", "s2h": "ملفات السيارات", "s2p": "برمجة وتعديل ملفات السيارات حسب طلبك ونوع سيارتك.", "s3h": "استبدال بملف سليم", "s3p": "نستبدل الملف المعطوب بملف يعمل ونسلّمه لك مباشرة.", "h_h": "كيف يتم الطلب", "h1b": "ترسل الملف", "h1s": "تعبّي النموذج وترفع الملف الذي لا يعمل.", "h2b": "نصلحه", "h2s": "نفحص الملف ونجهّز لك ملفاً سليماً.", "h3b": "تحمّل الملف الجاهز", "h3s": "تدخل برقم طلبك وتنزّل الملف الجديد.", "o_h": "أرسل طلبك", "f_name": "الاسم", "f_phone": "رقم الهاتف (واتساب)", "f_car": "نوع السيارة وسنتها", "f_car_ph": "مثال: Golf 7 TDI 2016", "f_prob": "ما هي المشكلة؟", "f_file": "الملف (حتى 50 ميغابايت)", "send": "أرسل الطلب", "t_h": "تتبّع طلبك", "t_btn": "عرض الحالة", "ig_t": "إنستغرام", "tt_t": "تيك توك", "up": "جاري الرفع...", "done": "تم استلام طلبك. احتفظ برقم الطلب، تحتاجه لتحميل الملف الجاهز:", "wa_send": "أرسل رقم الطلب على واتساب", "wa_text": "السلام عليكم، أرسلت طلباً رقمه ", "car_l": "السيارة: ", "note_l": "ملاحظة: ", "dl": "تحميل الملف الجاهز", "st0": "تم الاستلام", "st1": "قيد الإصلاح", "st2": "الملف جاهز", "err_fields": "أكمل الاسم والهاتف والسيارة وأرفق الملف", "err_rate": "محاولات كثيرة، حاول لاحقاً", "err_nf": "لا يوجد طلب بهذا الرقم", "err_size": "الملف أكبر من 50 ميغابايت", "adm_t": "المدير", "soc_h": "تابعنا", "aw_p": "نتكفّل بـ AW ونصلحه.", "dpf_p": "نعالج ونصلح مشاكل DPF.", "egr_p": "نعالج ونصلح مشاكل EGR.", "dtc_p": "نعالج ونصلح أكواد الأعطال DTC.", "all_t": "نصلح جميع أنواع السيارات والشاحنات الكبيرة", "adm_b": "الطلبات", "price_l": "السعر: ", "paid_l": "تم الدفع", "pay_err": "تعذّر الدفع، حاول مرة أخرى", "locked": "الملف جاهز. ادفع لتحميله.", "err_gen": "حدث خطأ، حاول مرة أخرى", "pay_card": "ادفع بالبطاقة (آمن)"}, "en": {"title": "Billel ECU Flash LLC | ECU file repair and tuning", "wa": "WhatsApp", "h1": "ECU file not working? We fix it and send it back.", "hp": "Upload your car file here. We check and fix it, then you download the ready file from this same site.", "cta1": "Send your file now", "cta2": "Track your order", "l1": "File not working", "l1s": "The car won't start or shows faults", "l2": "Working file", "l2s": "Ready to install on the car", "s_h": "What we offer", "s1h": "ECU file repair", "s1p": "Broken or corrupted file? We inspect and repair it.", "s2h": "Car files", "s2p": "Programming and tuning of car files for your vehicle and needs.", "s3h": "Replacement with a working file", "s3p": "We replace the faulty file with a working one and deliver it directly.", "h_h": "How ordering works", "h1b": "Send the file", "h1s": "Fill in the form and upload the faulty file.", "h2b": "We fix it", "h2s": "We inspect the file and prepare a working one.", "h3b": "Download the ready file", "h3s": "Enter your order number and download the new file.", "o_h": "Place your order", "f_name": "Name", "f_phone": "Phone number (WhatsApp)", "f_car": "Car model and year", "f_car_ph": "e.g. Golf 7 TDI 2016", "f_prob": "What is the problem?", "f_file": "File (up to 50 MB)", "send": "Send order", "t_h": "Track your order", "t_btn": "Show status", "ig_t": "Instagram", "tt_t": "TikTok", "up": "Uploading...", "done": "Order received. Keep your order number, you need it to download the ready file:", "wa_send": "Send the order number on WhatsApp", "wa_text": "Hello, I placed an order, number ", "car_l": "Car: ", "note_l": "Note: ", "dl": "Download the ready file", "st0": "Received", "st1": "In repair", "st2": "File ready", "err_fields": "Fill in name, phone and car, and attach the file", "err_rate": "Too many attempts, try again later", "err_nf": "No order with this number", "err_size": "File is larger than 50 MB", "adm_t": "Admin", "soc_h": "Follow us", "aw_p": "We take care of AW and fix it.", "dpf_p": "We handle and fix DPF issues.", "egr_p": "We handle and fix EGR issues.", "dtc_p": "We handle and fix DTC fault codes.", "all_t": "We repair all types of cars and heavy trucks", "adm_b": "Orders", "price_l": "Price: ", "paid_l": "Paid", "pay_err": "Payment failed, please try again", "locked": "Your file is ready. Pay to download it.", "err_gen": "Something went wrong, please try again", "pay_card": "Pay by card (secure)"}, "fr": {"title": "Billel ECU Flash LLC | Réparation et programmation de fichiers ECU", "wa": "WhatsApp", "h1": "Fichier ECU défectueux ? Nous le réparons et vous le renvoyons.", "hp": "Envoyez le fichier de votre voiture ici. Nous le vérifions et le réparons, puis vous téléchargez le fichier prêt sur ce même site.", "cta1": "Envoyer mon fichier", "cta2": "Suivre ma commande", "l1": "Fichier défectueux", "l1s": "La voiture ne démarre pas ou affiche des défauts", "l2": "Fichier fonctionnel", "l2s": "Prêt à être installé sur la voiture", "s_h": "Nos services", "s1h": "Réparation de fichiers ECU", "s1p": "Fichier corrompu ou qui ne fonctionne pas ? Nous le vérifions et le réparons.", "s2h": "Fichiers automobiles", "s2p": "Programmation et modification de fichiers selon votre véhicule et votre demande.", "s3h": "Remplacement par un fichier fonctionnel", "s3p": "Nous remplaçons le fichier défectueux par un fichier fonctionnel et vous le livrons directement.", "h_h": "Comment commander", "h1b": "Envoyez le fichier", "h1s": "Remplissez le formulaire et téléversez le fichier défectueux.", "h2b": "Nous le réparons", "h2s": "Nous vérifions le fichier et préparons un fichier fonctionnel.", "h3b": "Téléchargez le fichier prêt", "h3s": "Saisissez votre numéro de commande et téléchargez le nouveau fichier.", "o_h": "Passez votre commande", "f_name": "Nom", "f_phone": "Numéro de téléphone (WhatsApp)", "f_car": "Modèle et année de la voiture", "f_car_ph": "ex. : Golf 7 TDI 2016", "f_prob": "Quel est le problème ?", "f_file": "Fichier (jusqu'à 50 Mo)", "send": "Envoyer la commande", "t_h": "Suivre votre commande", "t_btn": "Voir le statut", "ig_t": "Instagram", "tt_t": "TikTok", "up": "Envoi en cours...", "done": "Commande reçue. Gardez votre numéro de commande, il sert à télécharger le fichier prêt :", "wa_send": "Envoyer le numéro sur WhatsApp", "wa_text": "Bonjour, j'ai passé la commande numéro ", "car_l": "Voiture : ", "note_l": "Remarque : ", "dl": "Télécharger le fichier prêt", "st0": "Reçu", "st1": "En réparation", "st2": "Fichier prêt", "err_fields": "Complétez le nom, le téléphone, la voiture et joignez le fichier", "err_rate": "Trop de tentatives, réessayez plus tard", "err_nf": "Aucune commande avec ce numéro", "err_size": "Le fichier dépasse 50 Mo", "adm_t": "Admin", "soc_h": "Suivez-nous", "aw_p": "Nous prenons en charge AW et le réparons.", "dpf_p": "Nous traitons et réparons les problèmes de DPF.", "egr_p": "Nous traitons et réparons les problèmes de EGR.", "dtc_p": "Nous traitons et réparons les codes défaut DTC.", "all_t": "Nous réparons tous types de voitures et de poids lourds", "adm_b": "Commandes", "price_l": "Prix : ", "paid_l": "Payé", "pay_err": "Le paiement a échoué, veuillez réessayer", "locked": "Votre fichier est prêt. Payez pour le télécharger.", "err_gen": "Une erreur est survenue, veuillez réessayer", "pay_card": "Payer par carte (sécurisé)"}};
+Object.assign(T.ar, { nav_supported: 'المركبات المدعومة', nav_functions: 'الخدمات', nav_why: 'لماذا نحن', nav_contact: 'تواصل معنا', nav_how: 'طريقة الطلب', srv_t1: 'برمجة احترافية لملفات ECU', srv_t2: 'سيارات · شاحنات · زراعة · صناعي', srv_online: 'الخادم متصل 24/7', soc_h: 'الدعم والتواصل', contact_sub: 'فريقنا جاهز لمساعدتك', contact_order: 'إرسال طلب', contact_order_desc: 'أرسل ملف المركبة وسنتولى فحصه وإصلاحه.', contact_order_action: 'ابدأ الطلب', contact_whatsapp: 'واتساب', contact_whatsapp_desc: 'تواصل معنا مباشرة عبر واتساب.', contact_tiktok: 'تيك توك', contact_tiktok_desc: 'شاهد جديدنا وتابع حسابنا.', contact_facebook: 'فيسبوك', contact_facebook_desc: 'تابع صفحة Arabdiag file service على فيسبوك.', contact_facebook_action: 'زيارة الصفحة', faq_title: 'الأسئلة الشائعة', faq_intro: 'إجابات سريعة عن الطلب والدفع والتتبّع.', faq_time_q: 'كم يأخذ الطلب؟', faq_time_a: 'تختلف مدة تجهيز الملف حسب نوع وحدة ECU وتفاصيل الطلب وعدد الطلبات. تابع الحالة برقم طلبك، وسيظهر لك عندما يصبح الملف جاهزًا.', faq_order_q: 'كيف أعمل طلب؟', faq_order_a: 'اضغط «أرسل ملفك الآن»، عبّئ الاسم ورقم واتساب، واختر نوع المركبة والماركة والخدمة المطلوبة. أضف التفاصيل وارفع الملف (حتى 50 ميغابايت)، ثم أرسل الطلب واحتفظ برقمه.', faq_pay_q: 'كيف يتم الدفع؟', faq_pay_a: 'بعد تجهيز الملف يظهر السعر في صفحة تتبّع الطلب. ادفع بالبطاقة عبر Stripe، وبعد تأكيد الدفع حمّل الملف من صفحة التتبّع نفسها.', faq_code_q: 'ماذا أفعل إذا نسيت رقم الطلب؟', faq_code_a: 'راسلنا عبر واتساب واكتب اسمك ورقم الهاتف الذي استخدمته عند إرسال الطلب، وسنساعدك في العثور على رقم الطلب.' });
+Object.assign(T.en, { nav_supported: 'Supported', nav_functions: 'Functions', nav_why: 'Why Us', nav_contact: 'Contact', nav_how: 'How to Use', srv_t1: 'Professional ECU Tuning Software', srv_t2: 'Cars · Trucks · Agriculture · Industrial', srv_online: 'Server Online 24/7', soc_h: 'Support & Contact', contact_sub: 'Our team is ready to help you', contact_order: 'Send an order', contact_order_desc: 'Send your vehicle file and we will inspect and repair it.', contact_order_action: 'Start your order', contact_whatsapp: 'WhatsApp', contact_whatsapp_desc: 'Message us directly on WhatsApp.', contact_tiktok: 'TikTok', contact_tiktok_desc: 'See our latest updates and follow us.', contact_facebook: 'Facebook', contact_facebook_desc: 'Follow Arabdiag file service on Facebook.', contact_facebook_action: 'Visit page', faq_title: 'Frequently asked questions', faq_intro: 'Quick answers about orders, payment and tracking.', faq_time_q: 'How long does an order take?', faq_time_a: 'File preparation time depends on the ECU, the request details and the current workload. Track your order with its number; the page will show when the file is ready.', faq_order_q: 'How do I place an order?', faq_order_a: 'Select Send your file, enter your name and WhatsApp number, choose the vehicle type, brand and requested service, add details, upload your file (up to 50 MB), then submit and keep the order number.', faq_pay_q: 'How do I pay?', faq_pay_a: 'When the file is ready, its price appears on the order tracking page. Pay by card through Stripe, then download the file from the same tracking page after payment is confirmed.', faq_code_q: 'What if I forget my order number?', faq_code_a: 'Message us on WhatsApp with the name and phone number you used for the order, and we will help find the order number.' });
+Object.assign(T.fr, { nav_supported: 'Véhicules compatibles', nav_functions: 'Services', nav_why: 'Pourquoi nous', nav_contact: 'Contact', nav_how: 'Comment commander', srv_t1: 'Programmation ECU professionnelle', srv_t2: 'Voitures · Camions · Agriculture · Industrie', srv_online: 'Serveur en ligne 24/7', soc_h: 'Assistance et contact', contact_sub: 'Notre équipe est là pour vous aider', contact_order: 'Envoyer une demande', contact_order_desc: 'Envoyez le fichier du véhicule pour inspection et réparation.', contact_order_action: 'Commencer', contact_whatsapp: 'WhatsApp', contact_whatsapp_desc: 'Écrivez-nous directement sur WhatsApp.', contact_tiktok: 'TikTok', contact_tiktok_desc: 'Découvrez nos nouveautés et suivez notre compte.', contact_facebook: 'Facebook', contact_facebook_desc: 'Suivez Arabdiag file service sur Facebook.', contact_facebook_action: 'Visiter la page', faq_title: 'Questions fréquentes', faq_intro: 'Réponses rapides sur les commandes, le paiement et le suivi.', faq_time_q: 'Combien de temps prend une commande ?', faq_time_a: 'Le délai dépend du calculateur ECU, des détails de la demande et de la charge de travail. Suivez la commande avec son numéro ; la page indiquera quand le fichier sera prêt.', faq_order_q: 'Comment passer une commande ?', faq_order_a: 'Choisissez Envoyer votre fichier, indiquez votre nom et votre numéro WhatsApp, sélectionnez le type de véhicule, la marque et le service, ajoutez les détails, téléversez le fichier (jusqu’à 50 Mo), puis envoyez la demande et gardez son numéro.', faq_pay_q: 'Comment payer ?', faq_pay_a: 'Quand le fichier est prêt, le prix apparaît sur la page de suivi. Payez par carte via Stripe, puis téléchargez le fichier depuis cette même page après confirmation du paiement.', faq_code_q: 'Que faire si j’oublie mon numéro de commande ?', faq_code_a: 'Écrivez-nous sur WhatsApp avec le nom et le numéro de téléphone utilisés pour la commande ; nous vous aiderons à retrouver son numéro.' });
+Object.assign(T.ar,{pd_h:"الدفع والتسليم",pd_p:"بعد تجهيز الملف، يظهر السعر في صفحة تتبّع الطلب. ادفع بالبطاقة عبر Stripe، ثم نزّل الملف من الصفحة نفسها بعد تأكيد الدفع.",faq_time_q:"كم يستغرق تجهيز الطلب؟",faq_order_q:"كيف أرسل طلبًا؟",faq_pay_q:"كيف أدفع؟",faq_code_q:"نسيت رقم الطلب، ماذا أفعل؟"});
+Object.assign(T.en,{pd_h:"Payment and delivery",pd_p:"Once the file is ready, the price appears on your order tracking page. Pay by card through Stripe, then download the file from the same page after payment is confirmed.",faq_time_q:"How long will my order take?",faq_order_q:"How do I send an order?",faq_pay_q:"How do I pay?",faq_code_q:"What if I forget my order number?"});
+Object.assign(T.fr,{pd_h:"Paiement et livraison",pd_p:"Lorsque le fichier est prêt, son prix apparaît sur la page de suivi. Payez par carte via Stripe, puis téléchargez le fichier depuis cette page après confirmation du paiement.",faq_time_q:"Combien de temps prend ma commande ?",faq_order_q:"Comment envoyer une commande ?",faq_pay_q:"Comment payer ?",faq_code_q:"Que faire si j’oublie mon numéro de commande ?"});
 let L = '';
-try { L = localStorage.getItem('lang') || ''; } catch (e) {}
-if (!T[L]) { const n = (navigator.language || 'ar').slice(0, 2); L = T[n] ? n : 'ar'; }
+try { L = localStorage.getItem('site_lang') || ''; } catch (e) {}
+if (!T[L]) L = 'ar'; // Arabic is the first language; visitors can switch
 const t = k => T[L][k];
 const wa = 'https://wa.me/' + S.whatsapp;
 ['wa1','wa2'].forEach(i => { $(i).href = wa; $(i).target = '_blank'; $(i).rel = 'noopener'; });
 $('tt').href = S.tiktok;
-$('brand').querySelector('.bn').textContent = S.name; $('sceneName').textContent = S.name;
+document.getElementById('fb').href = S.facebook;
+$('brand').querySelector('.bn').textContent = S.name;
 $('foot').textContent = '\u00a9 ' + new Date().getFullYear() + ' ' + S.name;
 $('phoneLink').textContent = S.phone; $('phoneLink').href = 'tel:' + S.phone.replace(/[^\d+]/g, '');
 
@@ -183,17 +340,24 @@ const CATALOG = {
   trucks: ['Anadolu Isuzu', 'Ashok Leyland', 'Asia Motors', 'Auman', 'Avia', 'Beiben', 'BharatBenz', 'BMC', 'Camc', 'Chenglong', 'Chevrolet Trucks', 'DAF', 'Daewoo Trucks', 'Dennis', 'Dongfeng Trucks', 'Eicher', 'ERF', 'FAP', 'FAW Trucks', 'Foden', 'Force Motors', 'Ford Trucks', 'Foton Trucks', 'Freightliner', 'GAZ', 'GMC Trucks', 'Golden Dragon', 'Higer', 'Hino', 'Hongyan', 'Howo (Sinotruk)', 'Hualing', 'Hyundai Trucks', 'International', 'Irizar', 'Isuzu Trucks', 'Iveco', 'JAC Trucks', 'JMC', 'Kamaz', 'Karsan', 'Kenworth', 'Kia Trucks', 'King Long', 'Leyland', 'Mack', 'MAN', 'Magirus', 'Mahindra Trucks', 'MAZ', 'Mercedes-Benz Actros', 'Mercedes-Benz Arocs', 'Mercedes-Benz Atego', 'Mercedes-Benz Axor', 'Mercedes-Benz Trucks', 'Mercedes-Benz Unimog', 'Mitsubishi Fuso', 'Navistar', 'Neoplan', 'Nissan Diesel', 'Oshkosh', 'Otokar', 'Peterbilt', 'Praga', 'Renault Trucks', 'Scania', 'Setra', 'Shacman', 'Sinotruk', 'Sitrak', 'Sterling', 'Steyr Trucks', 'Tata Trucks', 'Tatra', 'Temsa', 'UD Trucks', 'Ural', 'Volkswagen Trucks', 'Volvo Trucks', 'Western Star', 'XCMG Trucks', 'Yutong'],
   mach: ['Ammann', 'Atlas', 'Belarus', 'Bell Equipment', 'Benford', 'Bobcat', 'Bomag', 'Case', 'Case IH', 'Caterpillar', 'Changlin', 'Claas', 'Cummins', 'Demag', 'Detroit Diesel', 'Deutz', 'Deutz-Fahr', 'Dingli', 'Doosan', 'Dynapac', 'Farmtrac', 'Fendt', 'Fuchs', 'Gehl', 'Genie', 'Grove', 'Hamm', 'Haulotte', 'Hidromek', 'Hitachi', 'Hyster', 'Hyundai Construction', 'Isuzu Engines', 'JCB', 'JLG', 'John Deere', 'Jungheinrich', 'Kato', 'Kobelco', 'Komatsu', 'Kramer', 'Kubota', 'Landini', 'Liebherr', 'Linde', 'Liugong', 'Lonking', 'Lovol', 'Manitou', 'Manitowoc', 'Marooka', 'Massey Ferguson', 'McCormick', 'Mecalac', 'Merlo', 'Mitsubishi Forklift', 'MTU', 'New Holland', 'Palfinger', 'Perkins', 'Ponsse', 'Putzmeister', 'Same', 'Sany', 'Schwing', 'SDLG', 'Sennebogen', 'Shantui', 'Sonalika', 'Steyr', 'Still', 'Sumitomo', 'Sunward', 'Tadano', 'Takeuchi', 'Terex', 'Thwaites', 'Valtra', 'Vermeer', 'Volvo CE', 'Wacker Neuson', 'Weidemann', 'Wirtgen', 'XCMG', 'Yale', 'Yanmar', 'YTO', 'Zetor', 'Zoomlion']
 };
+CATALOG.cars.push(...["AC", "Alpina", "Aro", "Ariel", "Artega", "Austin", "Autobianchi", "Avatr", "BAC", "Bajaj", "Beijing", "Bestune", "Borgward", "Brabus", "Bristol", "Carlsson", "Caterham", "Changhe", "Dayun", "De Tomaso", "DeLorean", "Donkervoort", "DR", "Eagle", "Fisker", "Forthing", "Gonow", "Hafei", "Hawtai", "Holden", "HSV", "Huanghai", "Hozon", "Ineos", "Innocenti", "Jinbei", "JMC", "Kaiyi", "Koenigsegg", "KTM", "Landwind", "Leapmotor", "Ligier", "Lucid", "Luxgen", "Marcos", "Maruti", "Mercury", "Microcar", "Mitsuoka", "Morgan", "Moskvich", "Neta", "Nio", "Noble", "Oldsmobile", "Ora", "Pagani", "Pars Khodro", "Plymouth", "Premier", "Qoros", "Radical", "Reliant", "Rimac", "Rivian", "Roewe", "Samsung", "Santana", "Scion", "Shelby", "Soueast", "Spyker", "Tesla", "Think", "TVR", "Triumph", "Ultima", "Venturi", "Venucia", "VinFast", "Voyah", "Wartburg", "Westfield", "Wiesmann", "Xpeng", "Yema", "Yugo", "Zastava", "Zeekr", "Zenvo", "Casalini", "Chatenet", "Bellier", "JDM", "Togg", "Anadol", "Tofas", "GAC Aion", "Dongfeng Fengshen", "Dongfeng Fengxing", "Baojun", "Arcfox", "Karry", "Omoda", "Jaecoo", "Wey", "Skywell", "Hycan"]);
+CATALOG.trucks.push(...["Agrale", "Astra", "Autocar", "Belaz", "Bedford", "Berliet", "Changan Trucks", "DFAC", "DFM", "Dodge Trucks", "FAW Jiefang", "GAZelle", "Hyundai Xcient", "Hyundai Mighty", "Isuzu Giga", "Kraz", "Liaz", "Paccar", "Sany Trucks", "Sisu", "Terberg", "Tata Prima", "Tata Ultra", "Ashok Leyland Boss", "Eicher Pro", "White", "Yuejin", "Zil", "Ankai", "Zhongtong", "Shaanxi", "Foton Ollin", "Foton Auman", "Dongfeng Kinland", "Dongfeng Captain", "Volvo FH", "Volvo FM", "Volvo FMX", "Scania R", "Scania S", "Scania G", "Scania P", "MAN TGX", "MAN TGS", "MAN TGM", "MAN TGL", "DAF XF", "DAF XG", "DAF CF", "DAF LF", "Iveco Stralis", "Iveco S-Way", "Iveco Trakker", "Iveco Eurocargo", "Renault T", "Renault Premium", "Renault Magnum", "Renault D", "Mercedes-Benz Antos", "Mercedes-Benz Econic", "Mercedes-Benz Zetros", "Mercedes-Benz Vario", "Mercedes-Benz LK", "Mercedes-Benz SK", "Mercedes-Benz NG", "Ford Cargo", "Ford F-MAX", "Kenworth T680", "Kenworth W900", "Peterbilt 579", "Peterbilt 389", "Freightliner Cascadia", "Freightliner Columbia", "Mack Anthem", "Mack Granite", "International LT", "International ProStar", "Western Star 4900", "Hino 500", "Hino 700", "Isuzu Forward", "Isuzu NPR", "Isuzu NQR", "Fuso Canter", "Fuso Fighter", "Fuso Super Great", "UD Quon", "UD Condor", "Tata Daewoo", "Shacman X3000", "Shacman F3000", "Howo A7", "Howo T7H", "Sitrak C7H", "FAW J6", "FAW J7", "Dongfeng Tianlong", "JAC Gallop", "Foton Aumark", "Hyundai HD", "Kia Granbird"]);
+CATALOG.mach.push(...["Aebi", "Alamo", "Bergmann", "Bucyrus", "Crown", "Dressta", "Dresser", "Eurocomach", "Furukawa", "Gradall", "Ingersoll Rand", "Kawasaki", "Kioti", "Kalmar", "Komatsu Forest", "Konecranes", "Lamborghini Trattori", "Lindner", "Mahindra Tractors", "Mustang", "Nissan Forklift", "Paus", "Pettibone", "Rammax", "Sakai", "Sandvik", "Soosan", "Tennant", "Caterpillar Forestry", "Hyundai Heavy", "Mitsubishi Heavy", "Fiat Kobelco"]);
+CATALOG.vans = ["Mercedes-Benz Sprinter", "Mercedes-Benz Vito", "Mercedes-Benz Citan", "Mercedes-Benz V-Class", "Ford Transit", "Ford Transit Custom", "Ford Transit Connect", "Ford Ranger", "Fiat Ducato", "Fiat Doblo", "Fiat Fiorino", "Fiat Scudo", "Fiat Talento", "Fiat Fullback", "Opel Movano", "Opel Vivaro", "Opel Combo", "Peugeot Boxer", "Peugeot Partner", "Peugeot Expert", "Peugeot Bipper", "Citroën Jumper", "Citroën Berlingo", "Citroën Jumpy", "Citroën Nemo", "Renault Master", "Renault Trafic", "Renault Kangoo", "Renault Express", "Dacia Dokker", "Volkswagen Crafter", "Volkswagen Transporter", "Volkswagen Caddy", "Volkswagen Amarok", "Iveco Daily", "Nissan Navara", "Nissan NV200", "Nissan NV300", "Nissan Cabstar", "Toyota Hilux", "Toyota Hiace", "Toyota Land Cruiser Pick-up", "Toyota Proace", "Isuzu D-Max", "Mitsubishi L200", "Mazda BT-50", "Hyundai H350", "Hyundai H-1", "Hyundai Porter", "Kia K2500", "Kia Bongo", "SsangYong Musso", "SsangYong Actyon Sports", "Maxus V80", "Maxus T60", "Foton Tunland", "JAC T6", "JAC T8", "Great Wall Wingle", "Great Wall Poer", "Dongfeng Rich", "Changan Hunter", "JMC Vigus", "Mahindra Scorpio Pick-up", "Mahindra Bolero", "Tata Xenon", "Tata Ace", "Chevrolet Silverado", "Chevrolet Colorado", "GMC Sierra", "Ram 1500", "Dodge Ram"];
 for (const k in CATALOG) CATALOG[k] = [...new Set(CATALOG[k])].sort((a, b) => a.localeCompare(b));
 const V = {
-  ar: { vt_l: 'نوع المركبة', vt_ph: 'اختر', br_l: 'الماركة', br_ph: 'اختر الماركة', br_first: 'اختر نوع المركبة أولاً', f_prob: 'ملاحظة',
+  ar: { x_dpf: "إيقاف فلتر السواد", x_egr: "إيقاف صمّام إرجاع العادم", x_scr: "إيقاف نظام AdBlue", x_nox: "إيقاف حسّاس النيتروجين", x_lam: "إيقاف حسّاس الأكسجين", x_dtc: "إزالة رموز الأعطال", x_st1: "زيادة قوة المحرك", x_spd: "إزالة حدّ السرعة", x_trq: "إزالة حدّ العزم", x_ss: "إيقاف الإطفاء التلقائي", x_chk: "تصحيح الملف ليقبله الـ ECU", s2p: "نعدّل ملف سيارتك حسب طلبك.", s1p: "ملف تالف؟ نصلحه ونرجعه لك.",
+    pd_h: 'الدفع والتسليم', pd_p: 'تتم جميع المدفوعات عبر Stripe. ويُوثَّق كل طلب بفاتورة تبيّن الخدمة والمبلغ ورقم معاملة Stripe. خدماتنا رقمية: لا نشحن أي شيء، وليس لدينا مخزون مادي.', vt_l: 'نوع المركبة', vt_ph: 'اختر', br_l: 'الماركة', br_ph: 'اختر الماركة', br_first: 'اختر نوع المركبة أولاً', f_prob: 'ملاحظة',
     pr_for: 'المشكلة أو الخدمة المطلوبة لـ {b} (اختر ما ينطبق)', ecu_for: 'نوع الـ ECU (اختياري)', g1: 'الانبعاثات والأعطال', g2: 'الأداء والحدود والتصحيح',
-    vt_cars: 'السيارات', vt_trucks: 'الشاحنات', vt_mach: 'الآليات والحفّارات', all_t: 'نصلح جميع أنواع السيارات والشاحنات والآليات الثقيلة' },
-  en: { vt_l: 'Vehicle type', vt_ph: 'Select', br_l: 'Brand', br_ph: 'Select brand', br_first: 'Select vehicle type first', f_prob: 'Note',
+    vt_cars: 'السيارات', vt_trucks: 'الشاحنات', vt_mach: 'الآليات والحفّارات', vt_vans: 'الفانات والبيك آب', all_t: 'نصلح جميع أنواع السيارات والشاحنات والآليات الثقيلة' },
+  en: { x_dpf: "Soot filter off", x_egr: "Exhaust return valve off", x_scr: "AdBlue system off", x_nox: "Nitrogen oxide sensor off", x_lam: "Oxygen sensor off", x_dtc: "Fault codes removed", x_st1: "More engine power", x_spd: "Speed limit removed", x_trq: "Torque limit removed", x_ss: "Automatic engine stop off", x_chk: "File corrected so the ECU accepts it", s2p: "We tune your car file to your needs.", s1p: "Broken file? We repair it and send it back.",
+    pd_h: 'Payment and delivery', pd_p: 'All payments are made through Stripe. Every order is documented with an invoice that shows the service, the amount and the Stripe transaction ID. Our services are digital: nothing is shipped, and there is no physical stock.', vt_l: 'Vehicle type', vt_ph: 'Select', br_l: 'Brand', br_ph: 'Select brand', br_first: 'Select vehicle type first', f_prob: 'Note',
     pr_for: 'Problem or service needed for {b} (select all that apply)', ecu_for: 'ECU type (optional)', g1: 'Emissions & faults', g2: 'Performance, limits & correction',
-    vt_cars: 'Cars', vt_trucks: 'Trucks', vt_mach: 'Machinery & excavators', all_t: 'We repair all types of cars, trucks and heavy machinery' },
-  fr: { vt_l: 'Type de véhicule', vt_ph: 'Choisir', br_l: 'Marque', br_ph: 'Choisir la marque', br_first: "Choisissez d'abord le type", f_prob: 'Remarque',
+    vt_cars: 'Cars', vt_trucks: 'Trucks', vt_mach: 'Machinery & excavators', vt_vans: 'Vans & pickups', all_t: 'We repair all types of cars, trucks and heavy machinery' },
+  fr: { x_dpf: "Filtre à suie désactivé", x_egr: "Vanne de recirculation désactivée", x_scr: "Système AdBlue désactivé", x_nox: "Capteur NOx désactivé", x_lam: "Sonde à oxygène désactivée", x_dtc: "Codes défaut supprimés", x_st1: "Plus de puissance moteur", x_spd: "Limite de vitesse retirée", x_trq: "Limite de couple retirée", x_ss: "Arrêt automatique désactivé", x_chk: "Fichier corrigé pour l’ECU", s2p: "Nous adaptons votre fichier à votre demande.", s1p: "Fichier corrompu ? Nous le réparons.",
+    pd_h: 'Paiement et livraison', pd_p: 'Tous les paiements sont effectués via Stripe. Chaque commande est accompagnée d’une facture indiquant le service, le montant et l’identifiant de transaction Stripe. Nos services sont numériques : rien n’est expédié et il n’y a pas de stock physique.', vt_l: 'Type de véhicule', vt_ph: 'Choisir', br_l: 'Marque', br_ph: 'Choisir la marque', br_first: "Choisissez d'abord le type", f_prob: 'Remarque',
     pr_for: 'Problème ou service demandé pour {b} (cochez)', ecu_for: "Type d'ECU (facultatif)", g1: 'Émissions et défauts', g2: 'Performance, limites et correction',
-    vt_cars: 'Voitures', vt_trucks: 'Camions', vt_mach: 'Engins et pelleteuses', all_t: 'Nous réparons tous types de voitures, camions et engins lourds' }
+    vt_cars: 'Voitures', vt_trucks: 'Camions', vt_mach: 'Engins et pelleteuses', vt_vans: 'Utilitaires et pick-up', all_t: 'Nous réparons tous types de voitures, camions et engins lourds' }
 };
 for (const l in V) Object.assign(T[l], V[l]);
 Object.assign(T.ar, { ecu_ph: 'لم تجد نوع الـ ECU في القائمة؟ اكتبه هنا' }); Object.assign(T.en, { ecu_ph: "Can't find your ECU type? Type it here" }); Object.assign(T.fr, { ecu_ph: "Type d'ECU introuvable ? Saisissez-le ici" });
@@ -244,9 +408,30 @@ const ECU_OF = {
   t_jp: ['Isuzu Trucks', 'Hino', 'Mitsubishi Fuso', 'Nissan Diesel', 'Anadolu Isuzu'],
   m_cat: ['Caterpillar', 'Perkins'], m_cum: ['Cummins', 'Deutz', 'MTU', 'Detroit Diesel'], m_ammann: ['Ammann'], m_vce: ['Volvo CE']
 };
+const _add = (g, l) => ECU_OF[g].push(...l);
+_add('merc', ['Mercedes-Benz Sprinter', 'Mercedes-Benz Vito', 'Mercedes-Benz Citan', 'Mercedes-Benz V-Class']);
+_add('ford', ['Ford Transit', 'Ford Transit Custom', 'Ford Transit Connect', 'Ford Ranger']);
+_add('fiat', ['Fiat Ducato', 'Fiat Doblo', 'Fiat Fiorino', 'Fiat Scudo', 'Fiat Talento', 'Fiat Fullback', 'Opel Movano', 'Opel Vivaro', 'Opel Combo']);
+_add('psa', ['Peugeot Boxer', 'Peugeot Partner', 'Peugeot Expert', 'Peugeot Bipper', 'Citroën Jumper', 'Citroën Berlingo', 'Citroën Jumpy', 'Citroën Nemo']);
+_add('renault', ['Renault Master', 'Renault Trafic', 'Renault Kangoo', 'Renault Express', 'Dacia Dokker']);
+_add('vag', ['Volkswagen Crafter', 'Volkswagen Transporter', 'Volkswagen Caddy', 'Volkswagen Amarok']);
+_add('nissan', ['Nissan Navara', 'Nissan NV200', 'Nissan NV300', 'Nissan Cabstar']);
+_add('toyota', ['Toyota Hilux', 'Toyota Hiace', 'Toyota Land Cruiser Pick-up', 'Toyota Proace']);
+_add('jp', ['Isuzu D-Max', 'Mitsubishi L200', 'Mazda BT-50']);
+_add('kr', ['Hyundai H350', 'Hyundai H-1', 'Hyundai Porter', 'Kia K2500', 'Kia Bongo', 'SsangYong Musso', 'SsangYong Actyon Sports']);
+_add('cn', ['Maxus V80', 'Maxus T60', 'Foton Tunland', 'JAC T6', 'JAC T8', 'Great Wall Wingle', 'Great Wall Poer', 'Dongfeng Rich', 'Changan Hunter', 'JMC Vigus']);
+_add('us', ['Chevrolet Silverado', 'Chevrolet Colorado', 'GMC Sierra', 'Ram 1500', 'Dodge Ram']);
+_add('t_iveco', ['Iveco Daily', 'Iveco Stralis', 'Iveco S-Way', 'Iveco Trakker', 'Iveco Eurocargo']);
+_add('t_volvo', ['Volvo FH', 'Volvo FM', 'Volvo FMX', 'Renault T', 'Renault Premium', 'Renault Magnum', 'Renault D', 'Mack Anthem', 'Mack Granite', 'UD Quon', 'UD Condor']);
+_add('t_scania', ['Scania R', 'Scania S', 'Scania G', 'Scania P']);
+_add('t_man', ['MAN TGX', 'MAN TGS', 'MAN TGM', 'MAN TGL']);
+_add('t_daf', ['DAF XF', 'DAF XG', 'DAF CF', 'DAF LF', 'Kenworth T680', 'Kenworth W900', 'Peterbilt 579', 'Peterbilt 389']);
+_add('t_merc', ['Mercedes-Benz Antos', 'Mercedes-Benz Econic', 'Mercedes-Benz Zetros', 'Mercedes-Benz Vario', 'Mercedes-Benz LK', 'Mercedes-Benz SK', 'Mercedes-Benz NG']);
+_add('t_us', ['Freightliner Cascadia', 'Freightliner Columbia', 'International LT', 'International ProStar', 'Western Star 4900']);
+_add('t_jp', ['Hino 500', 'Hino 700', 'Isuzu Forward', 'Isuzu NPR', 'Isuzu NQR', 'Fuso Canter', 'Fuso Fighter', 'Fuso Super Great']);
 const ECU_MAP = {};
 for (const g in ECU_OF) ECU_OF[g].forEach(b => { ECU_MAP[b] = g; });
-const ecuFor = (type, brand) => ECU_SETS[ECU_MAP[brand]] || ECU_SETS[type === 'cars' ? 'gen_car' : type === 'trucks' ? 'gen_truck' : 'gen_mach'];
+const ecuFor = (type, brand) => ECU_SETS[ECU_MAP[brand]] || ECU_SETS[type === 'trucks' ? 'gen_truck' : type === 'mach' ? 'gen_mach' : 'gen_car'];
 const opt = (v, tx) => { const o = document.createElement('option'); o.value = v; o.textContent = tx; return o; };
 const selP = new Set(), selE = new Set(); let lastKey = '';
 function chip(set, val, single) {
@@ -306,8 +491,22 @@ function apply() {
   document.querySelectorAll('[data-ph]').forEach(e => e.placeholder = t(e.dataset.ph));
   document.querySelectorAll('[data-l]').forEach(b => b.setAttribute('aria-pressed', b.dataset.l === L));
 }
-document.querySelectorAll('[data-l]').forEach(b => b.onclick = () => { L = b.dataset.l; try { localStorage.setItem('lang', L); } catch (e) {} apply(); });
+document.querySelectorAll('[data-l]').forEach(b => b.onclick = () => { L = b.dataset.l; try { localStorage.setItem('site_lang', L); } catch (e) {} apply(); });
 apply();
+(() => {
+  const sections = [...document.querySelectorAll('#site main > section')];
+  let pending = false;
+  function updateScene() {
+    pending = false;
+    const point = window.innerHeight * .5;
+    const section = sections.find(el => { const r = el.getBoundingClientRect(); return r.top <= point && r.bottom > point; });
+    if (section) document.body.dataset.scrollScene = section.classList.contains('hero') ? 'hero' : section.id;
+  }
+  function schedule() { if (!pending) { pending = true; requestAnimationFrame(updateScene); } }
+  window.addEventListener('scroll', schedule, { passive: true });
+  window.addEventListener('resize', schedule);
+  updateScene();
+})();
 
 
 function msg(el, text, cls) { el.replaceChildren(); const d = document.createElement('div'); d.className = 'msg ' + (cls || ''); d.textContent = text; el.append(d); }
@@ -336,13 +535,14 @@ $('orderForm').addEventListener('submit', async e => {
 (function () {
   const btn = $('admBtn'), box = $('admLogin'), pw = $('admPw'), err = $('admErr');
   let isAdm = false; const lab = btn.querySelector('span');
-  function show(adm, n) {
+  function show(adm, n, path) {
+    if (adm && path) btn.href = path;
     isAdm = adm; lab.dataset.t = adm ? 'adm_b' : 'adm_t'; lab.textContent = t(lab.dataset.t);
     $('admCount').textContent = n || ''; $('admCount').hidden = !(adm && n); btn.hidden = false;
   }
   function me() {
     fetch('/api/admin/me').then(r => r.json()).then(j => {
-      if (j.admin) show(true, j.newCount); else if (S.adminBox === 'always') show(false, 0);
+      if (j.admin) { try { localStorage.setItem('adm_dev', '1'); } catch (x) {} show(true, j.newCount, j.path); } else if (S.adminBox === 'always' || localStorage.getItem('adm_dev')) show(false, 0);
     }).catch(() => {});
   }
   me();
@@ -361,33 +561,22 @@ $('orderForm').addEventListener('submit', async e => {
     try {
       const r = await fetch('/api/admin/login', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ password: pw.value }) });
       if (!r.ok) throw 0;
-      pw.value = ''; box.hidden = true; location.href = btn.getAttribute('href');
+      pw.value = ''; box.hidden = true; fetch('/api/admin/me').then(r => r.json()).then(j => { location.href = j.path || btn.getAttribute('href'); });
     } catch (x) { err.textContent = 'كلمة السر غير صحيحة'; }
   });
 })();
-function loadPP(cfg) {
-  return new Promise((res, rej) => {
-    if (window.paypal) return res();
-    const sc = document.createElement('script');
-    sc.src = 'https://www.paypal.com/sdk/js?client-id=' + encodeURIComponent(cfg.paypalClientId) + '&currency=' + encodeURIComponent(cfg.currency) + '&intent=capture';
-    sc.onload = res; sc.onerror = rej; document.head.append(sc);
-  });
-}
+// Stripe only: the customer pays by card on Stripe's own page, then comes back here
 async function payBox(j, out) {
   let cfg; try { cfg = await (await fetch('/api/config')).json(); } catch (e) { return; }
-  if (!cfg.paypalClientId) return;
-  const box = document.createElement('div'); box.style.marginTop = '12px';
-  const n = document.createElement('p'); n.textContent = t('pay_note'); box.append(n);
-  const holder = document.createElement('div'); holder.style.maxWidth = '320px'; box.append(holder); out.append(box);
-  const post = (u, b) => fetch(u, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(b) });
-  try {
-    await loadPP(cfg);
-    paypal.Buttons({
-      createOrder: async () => { const r = await post('/api/pay/create', { code: j.code }); const d = await r.json(); if (!r.ok) throw new Error('x'); return d.id; },
-      onApprove: async data => { const r = await post('/api/pay/capture', { code: j.code, orderID: data.orderID }); if (!r.ok) throw new Error('x'); $('trackForm').requestSubmit(); },
-      onError: () => { n.textContent = t('pay_err'); }
-    }).render(holder);
-  } catch (e) { n.textContent = t('pay_err'); }
+  if (!cfg.stripe) return;
+  const b = document.createElement('button'), e = document.createElement('div');
+  b.type = 'button'; b.className = 'btn'; b.textContent = t('pay_card'); e.setAttribute('role', 'status');
+  b.onclick = async () => { b.disabled = true; e.replaceChildren();
+    try {
+      const r = await fetch('/api/pay/stripe', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ code: j.code }) });
+      const d = await r.json(); if (!r.ok || !d.url) throw 0; location.href = d.url;
+    } catch (x) { b.disabled = false; msg(e, t('pay_err'), 'err'); } };
+  out.append(b, e);
 }
 const ST = { new: 0, working: 1, done: 2 };
 $('trackForm').addEventListener('submit', async e => {
@@ -408,6 +597,16 @@ $('trackForm').addEventListener('submit', async e => {
     if (locked) await payBox(j, out);
   } catch (err) { msg(out, err.isApp ? err.message : t('err_gen'), 'err'); }
 });
-</script>
+// back from Stripe: /?order=AW-XXXXXX&pay=ok|cancel#track
+(async () => {
+  const q = new URLSearchParams(location.search), code = q.get('order'); if (!code) return;
+  $('trackCode').value = code;
+  if (q.get('pay') === 'ok') {
+    try { await fetch('/api/pay/stripe/confirm', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ code }) }); } catch (e) {}
+  }
+  history.replaceState(null, '', location.pathname + '#track');
+  $('trackForm').requestSubmit(); $('track').scrollIntoView({ behavior: 'instant' });
+})();
+})();</script>
 </body>
 </html>
