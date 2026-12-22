@@ -1,6 +1,8 @@
 const express = require('express'), multer = require('multer'), fs = require('fs'),
   path = require('path'), crypto = require('crypto');
 
+try { process.loadEnvFile(path.join(__dirname, '.env')); } catch {} // .env اختياري (Node 20.12+)
+
 const PORT = process.env.PORT || 3000;
 const DATA = process.env.DATA_DIR || path.join(__dirname, 'data');
 const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD;
@@ -10,7 +12,8 @@ if (!ADMIN_PASSWORD || ADMIN_PASSWORD.length < 8) {
 }
 const PP_ID = process.env.PAYPAL_CLIENT_ID, PP_SECRET = process.env.PAYPAL_SECRET;
 const PP_BASE = process.env.PAYPAL_ENV === 'live' ? 'https://api-m.paypal.com' : 'https://api-m.sandbox.paypal.com';
-const CUR = (process.env.PAYPAL_CURRENCY || 'USD').toUpperCase();
+const ST_KEY = process.env.STRIPE_SECRET_KEY, ST_WH = process.env.STRIPE_WEBHOOK_SECRET;
+const CUR = (process.env.CURRENCY || process.env.PAYPAL_CURRENCY || 'USD').toUpperCase();
 const SECRET = process.env.SECRET || ADMIN_PASSWORD;
 const SITE_URL = (process.env.SITE_URL || 'http://localhost:' + PORT).replace(/\/$/, '');
 
@@ -31,6 +34,25 @@ app.use((req, res, next) => {
     'Referrer-Policy': 'same-origin', 'Strict-Transport-Security': 'max-age=31536000'
   });
   next();
+});
+// ---- Stripe webhook (needs the raw body, so it must stay above express.json) ----
+function stripeSigned(raw, header) {
+  const parts = String(header || '').split(',').map(p => p.split('='));
+  const ts = (parts.find(p => p[0] === 't') || [])[1];
+  if (!ts || !(Math.abs(Date.now() / 1000 - Number(ts)) <= 300)) return false;
+  const want = crypto.createHmac('sha256', ST_WH).update(ts + '.').update(raw).digest();
+  return parts.some(([k, v]) => {
+    if (k !== 'v1') return false;
+    const got = Buffer.from(v || '', 'hex');
+    return got.length === want.length && crypto.timingSafeEqual(got, want);
+  });
+}
+app.post('/api/stripe/webhook', express.raw({ type: '*/*', limit: '1mb' }), (req, res) => {
+  if (!ST_WH || !Buffer.isBuffer(req.body) || !stripeSigned(req.body, req.headers['stripe-signature']))
+    return res.status(400).send('bad signature');
+  let ev; try { ev = JSON.parse(req.body); } catch { return res.status(400).send('bad json'); }
+  if (['checkout.session.completed', 'checkout.session.async_payment_succeeded'].includes(ev.type)) stripePaid(ev.data.object);
+  res.json({ received: true });
 });
 app.use(express.json());
 
@@ -122,7 +144,7 @@ app.get('/api/track/:code/download', (req, res) => {
 });
 
 // ---- PayPal ----
-app.get('/api/config', (req, res) => res.json({ paypalClientId: PP_ID && PP_SECRET ? PP_ID : null, currency: CUR }));
+app.get('/api/config', (req, res) => res.json({ paypalClientId: PP_ID && PP_SECRET ? PP_ID : null, stripe: !!ST_KEY, currency: CUR }));
 async function ppToken() {
   const r = await fetch(PP_BASE + '/v1/oauth2/token', { method: 'POST',
     headers: { Authorization: 'Basic ' + Buffer.from(PP_ID + ':' + PP_SECRET).toString('base64'), 'Content-Type': 'application/x-www-form-urlencoded' },
@@ -163,6 +185,81 @@ app.post('/api/pay/capture', async (req, res) => {
   } catch (e) { console.error('paypal capture', e.message); res.status(502).json({ error: 'paypal' }); }
 });
 
+// ---- Stripe Checkout ----
+const cents = (price) => Math.round(price * 100);
+async function stripeApi(method, url, params, idem) {
+  const body = params && new URLSearchParams(params).toString();
+  const headers = { Authorization: 'Bearer ' + ST_KEY, 'Stripe-Version': '2026-12-16.endive' }; // pinned: Stripe changes parameters between versions
+  if (body) headers['Content-Type'] = 'application/x-www-form-urlencoded';
+  if (idem) headers['Idempotency-Key'] = crypto.createHash('sha256').update(idem + body).digest('hex');
+  const r = await fetch('https://api.stripe.com/v1/' + url, { method, headers, body, signal: AbortSignal.timeout(15000) });
+  const j = await r.json();
+  if (!r.ok) throw Object.assign(new Error((j.error && j.error.message) || 'stripe ' + r.status), { status: r.status });
+  return j;
+}
+// Marks the order paid only if Stripe says so and the amount matches. Safe to call twice.
+function stripePaid(s) {
+  if (s.payment_status !== 'paid') return false;
+  const orders = load(), o = orders.find(x => x.code === s.client_reference_id);
+  if (!o) { console.error('stripe: paid session without order', s.id); return false; }
+  if (o.paid) { if (o.stripeSession !== s.id || !o.stripePaymentId) console.error('stripe: order paid twice?', o.code, s.id); return true; }
+  if (s.amount_total !== cents(o.price || 0) || s.currency !== CUR.toLowerCase()) {
+    console.error('stripe: amount mismatch, check manually', o.code, s.id); return false;
+  }
+  o.paid = true; o.paidAt = new Date().toISOString(); o.stripeSession = s.id; o.stripePaymentId = s.payment_intent;
+  save(orders); return true;
+}
+const stripeSession = (id) => stripeApi('GET', 'checkout/sessions/' + encodeURIComponent(id))
+  .catch(e => { if (e.status === 404) return null; throw e; });
+
+app.post('/api/pay/stripe', async (req, res) => {
+  if (!limit('pay:' + req.ip, 20, 10 * 60 * 1000)) return res.status(429).json({ error: 'many' });
+  const o = findCode(req.body.code);
+  if (!ST_KEY || !o || !(o.price > 0) || o.paid) return res.status(400).json({ error: 'bad' });
+  const back = SITE_URL + '/?order=' + o.code + '&pay=';
+  try {
+    // Reuse the open session so that a customer with two tabs cannot pay twice.
+    const old = o.stripeSession ? await stripeSession(o.stripeSession) : null;
+    if (old && stripePaid(old)) return res.json({ url: back + 'ok#track' });
+    if (old && old.status === 'open' && old.amount_total === cents(o.price) && old.currency === CUR.toLowerCase())
+      return res.json({ url: old.url });
+    const s = await stripeApi('POST', 'checkout/sessions', {
+      mode: 'payment', 'allowed_payment_method_types[0]': 'card', client_reference_id: o.code,
+      'line_items[0][quantity]': 1,
+      'line_items[0][price_data][currency]': CUR.toLowerCase(),
+      'line_items[0][price_data][unit_amount]': cents(o.price),
+      'line_items[0][price_data][product_data][name]': 'ECU file ' + o.code,
+      'payment_intent_data[metadata][order]': o.code,
+      success_url: back + 'ok#track', cancel_url: back + 'cancel#track'
+    }, (o.stripeSession || '') + o.id);
+    const orders = load(), cur = orders.find(x => x.id === o.id); // reload: the file may have changed while waiting
+    if (!cur || cur.paid || cur.price !== o.price) {
+      await stripeApi('POST', 'checkout/sessions/' + s.id + '/expire');
+      return res.status(409).json({ error: 'changed' });
+    }
+    cur.stripeSession = s.id; save(orders);
+    res.json({ url: s.url });
+  } catch (e) { console.error('stripe create', e.message); res.status(502).json({ error: 'stripe' }); }
+});
+// Called when the customer comes back, in case the webhook is late or not set up.
+app.post('/api/pay/stripe/confirm', async (req, res) => {
+  if (!limit('pay:' + req.ip, 20, 10 * 60 * 1000)) return res.status(429).json({ error: 'many' });
+  const o = findCode(req.body.code);
+  if (!ST_KEY || !o || !o.stripeSession) return res.status(400).json({ error: 'bad' });
+  if (o.paid) return res.json({ paid: true });
+  try {
+    const s = await stripeSession(o.stripeSession);
+    res.json({ paid: !!s && stripePaid(s) });
+  } catch (e) { console.error('stripe confirm', e.message); res.status(502).json({ error: 'stripe' }); }
+});
+// Before a price change or a delete: close the open payment page. False = it was already paid.
+async function stripeClose(o) {
+  if (!ST_KEY || !o.stripeSession || o.paid) return true;
+  const s = await stripeSession(o.stripeSession);
+  if (s && s.status === 'open') await stripeApi('POST', 'checkout/sessions/' + s.id + '/expire');
+  return !(s && stripePaid(s));
+}
+
 // ---- admin ----
 app.get('/api/admin/orders', needAdmin, (req, res) =>
   res.json(load().reverse().map(({ file, fixedFile, ...o }) => ({ ...o, hasOriginal: !!file, hasFixed: !!fixedFile }))));
@@ -195,7 +292,12 @@ app.post('/api/admin/orders/:id/fixed', needAdmin, upload.single('file'), (req, 
   if (req.body.note) o.note = clean(req.body.note, 500);
   save(orders); res.json({ ok: true });
 });
-app.patch('/api/admin/orders/:id', needAdmin, (req, res) => {
+app.patch('/api/admin/orders/:id', needAdmin, async (req, res) => {
+  const before = load().find(x => x.id === req.params.id);
+  if (before && req.body.price !== undefined && Number(req.body.price) !== before.price) {
+    try { if (!await stripeClose(before)) return res.status(400).json({ error: 'الزبون دفع للتو، حدّث الصفحة' }); }
+    catch (e) { console.error('stripe close', e.message); return res.status(502).json({ error: 'تعذّر الاتصال بـ Stripe، حاول مرة أخرى' }); }
+  }
   const orders = load(), o = orders.find(x => x.id === req.params.id);
   if (!o) return res.status(404).json({ error: 'غير موجود' });
   if (['new', 'working', 'done'].includes(req.body.status)) o.status = req.body.status;
@@ -207,7 +309,10 @@ app.patch('/api/admin/orders/:id', needAdmin, (req, res) => {
   if (typeof req.body.note === 'string') o.note = clean(req.body.note, 500);
   save(orders); res.json({ ok: true });
 });
-app.delete('/api/admin/orders/:id', needAdmin, (req, res) => {
+app.delete('/api/admin/orders/:id', needAdmin, async (req, res) => {
+  const before = load().find(x => x.id === req.params.id);
+  try { if (before && !await stripeClose(before)) return res.status(400).json({ error: 'الزبون دفع للتو، حدّث الصفحة' }); }
+  catch (e) { console.error('stripe close', e.message); return res.status(502).json({ error: 'تعذّر الاتصال بـ Stripe، حاول مرة أخرى' }); }
   const orders = load(), i = orders.findIndex(x => x.id === req.params.id);
   if (i < 0) return res.status(404).json({ error: 'غير موجود' });
   rm(orders[i].file); rm(orders[i].fixedFile);
