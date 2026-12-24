@@ -16,6 +16,14 @@ const ST_KEY = process.env.STRIPE_SECRET_KEY, ST_WH = process.env.STRIPE_WEBHOOK
 const CUR = (process.env.CURRENCY || process.env.PAYPAL_CURRENCY || 'USD').toUpperCase();
 const SECRET = process.env.SECRET || ADMIN_PASSWORD;
 const SITE_URL = (process.env.SITE_URL || process.env.RENDER_EXTERNAL_URL || 'http://localhost:' + PORT).replace(/\/$/, '');
+// Phone notification through ntfy.sh (free app). Set NTFY_TOPIC to a long secret name; empty = off.
+const NTFY = process.env.NTFY_TOPIC;
+function notify(title, msg) {
+  if (!NTFY) return;
+  fetch('https://ntfy.sh/' + encodeURIComponent(NTFY), { method: 'POST',
+    headers: { Title: title, Tags: 'car', Click: SITE_URL + '/admin' }, body: msg, signal: AbortSignal.timeout(10000) })
+    .catch(e => console.error('notify', e.message));
+}
 
 fs.mkdirSync(path.join(DATA, 'uploads'), { recursive: true });
 const DB = path.join(DATA, 'orders.json');
@@ -125,6 +133,7 @@ app.post('/api/orders', (req, res, next) => {
     fixedFile: null, fixedName: null
   };
   orders.push(o); save(orders);
+  notify('New order ' + o.code, o.car + '\n' + o.name + ' - ' + o.phone + (problem ? '\n' + problem.slice(0, 200) : ''));
   res.json({ code: o.code });
 });
 
@@ -180,7 +189,7 @@ app.post('/api/pay/capture', async (req, res) => {
     const ok = r.ok && j.status === 'COMPLETED' && cap && cap.status === 'COMPLETED' && pu.reference_id === o.code &&
       cap.amount.currency_code === CUR && Number(cap.amount.value) === o.price;
     if (!ok) return res.status(402).json({ error: 'not paid' });
-    o.paid = true; o.paidAt = new Date().toISOString(); o.paypalId = cap.id; save(orders);
+    o.paid = true; o.paidAt = new Date().toISOString(); o.paypalId = cap.id; save(orders); notify('Paid ' + o.code, o.price + ' ' + CUR + ' - PayPal');
     res.json({ ok: true });
   } catch (e) { console.error('paypal capture', e.message); res.status(502).json({ error: 'paypal' }); }
 });
@@ -207,7 +216,7 @@ function stripePaid(s) {
     console.error('stripe: amount mismatch, check manually', o.code, s.id); return false;
   }
   o.paid = true; o.paidAt = new Date().toISOString(); o.stripeSession = s.id; o.stripePaymentId = s.payment_intent;
-  save(orders); return true;
+  save(orders); notify('Paid ' + o.code, o.price + ' ' + CUR + ' - Stripe'); return true;
 }
 const stripeSession = (id) => stripeApi('GET', 'checkout/sessions/' + encodeURIComponent(id))
   .catch(e => { if (e.status === 404) return null; throw e; });
