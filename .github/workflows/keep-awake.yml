@@ -1,0 +1,3 @@
+name: keep-awake
+on: {schedule: [{cron: "*/10 * * * *"}], workflow_dispatch: {}}
+jobs: {ping: {runs-on: ubuntu-latest, steps: [{run: "curl -sS -m 90 -o /dev/null -w '%{http_code}' https://bilal-ecu-flash-4.onrender.com/ || true"}]}}
