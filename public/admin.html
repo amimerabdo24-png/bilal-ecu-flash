@@ -66,11 +66,10 @@ async function list() {
 }
 // Ready-made WhatsApp message for the customer (English, like the site).
 function waMsg(o) {
-  const link = location.origin + '/?order=' + encodeURIComponent(o.code) + '#track';
   if (o.hasFixed) return 'Hello ' + o.name + ',\nYour file is ready ✅\nOrder: ' + o.code +
     (o.price > 0 && !o.paid ? '\nPrice: ' + o.price + ' ' + (CUR || 'USD') : '') +
-    '\nDownload it here: ' + link + '\n\nBillel ECU Flash';
-  return 'Hello ' + o.name + ',\nWe received your order ' + o.code + ' (' + o.car + ').\nWe are working on it, we will message you when it is ready.\nTrack it here: ' + link + '\n\nBillel ECU Flash';
+    '\n\nBillel ECU Flash';
+  return 'Hello ' + o.name + ',\nWe received your order ' + o.code + ' (' + o.car + ').\nWe are working on it, we will message you when it is ready.\n\nBillel ECU Flash';
 }
 function card(o) {
   const sel = el('select', {}, ...Object.entries(LB).map(([v, t]) => el('option', { value: v, selected: v === o.status }, t)));
