@@ -61,6 +61,13 @@ async function list() {
   const top = el('div', { className: 'top' }, el('h1', {}, 'الطلبات (' + orders.length + ')'),
     el('div', {}, el('button', { onclick: newForm }, '+ طلب جديد'), ' ', el('button', { className: 'g', onclick: list }, 'تحديث'), ' ', el('button', { className: 'g', onclick: async () => { await api('/api/admin/logout', { method: 'POST' }); loginView(); } }, 'خروج')));
   app.replaceChildren(top);
+  try {
+    const s = await api('/api/admin/stats');
+    const box = (n, t) => el('div', { style: 'flex:1;min-width:90px;text-align:center;background:#f3f5f1;border-radius:8px;padding:10px' },
+      el('div', { style: 'font-size:28px;font-weight:900;color:#0E5A6B' }, String(n)), el('div', { style: 'font-size:14px;color:#53616b' }, t));
+    app.append(el('div', { className: 'card' }, el('b', {}, '👀 زوار الموقع'),
+      el('div', { style: 'display:flex;gap:10px;flex-wrap:wrap;margin-top:10px' }, box(s.today, 'اليوم'), box(s.week, 'آخر 7 أيام'), box(s.total, 'المجموع'))));
+  } catch (e) {}
   if (!orders.length) app.append(el('div', { className: 'card' }, 'لا توجد طلبات بعد.'));
   orders.forEach(o => app.append(card(o)));
 }
