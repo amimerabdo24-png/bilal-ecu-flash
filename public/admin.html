@@ -64,6 +64,14 @@ async function list() {
   if (!orders.length) app.append(el('div', { className: 'card' }, 'لا توجد طلبات بعد.'));
   orders.forEach(o => app.append(card(o)));
 }
+// Ready-made WhatsApp message for the customer (English, like the site).
+function waMsg(o) {
+  const link = location.origin + '/?order=' + encodeURIComponent(o.code) + '#track';
+  if (o.hasFixed) return 'Hello ' + o.name + ',\nYour file is ready ✅\nOrder: ' + o.code +
+    (o.price > 0 && !o.paid ? '\nPrice: ' + o.price + ' ' + (CUR || 'USD') : '') +
+    '\nDownload it here: ' + link + '\n\nBillel ECU Flash';
+  return 'Hello ' + o.name + ',\nWe received your order ' + o.code + ' (' + o.car + ').\nWe are working on it, we will message you when it is ready.\nTrack it here: ' + link + '\n\nBillel ECU Flash';
+}
 function card(o) {
   const sel = el('select', {}, ...Object.entries(LB).map(([v, t]) => el('option', { value: v, selected: v === o.status }, t)));
   sel.onchange = async () => { await api('/api/admin/orders/' + o.id, { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ status: sel.value }) }); list(); };
@@ -93,7 +101,7 @@ function card(o) {
     el('div', { className: 'row' },
       o.hasOriginal ? el('a', { className: 'b g', href: '/api/admin/orders/' + o.id + '/original' }, 'تحميل ملف الزبون (' + o.fileName + ')') : '',
       o.hasFixed ? el('a', { className: 'b g', href: '/api/admin/orders/' + o.id + '/fixed' }, 'الملف المصلَّح الحالي') : '',
-      el('a', { className: 'b g', target: '_blank', rel: 'noopener', href: 'https://wa.me/' + waNum(o.phone) + '?text=' + encodeURIComponent('بخصوص طلبك ' + o.code) }, 'واتساب'),
+      el('a', { className: 'b', style: 'background:#25D366;color:#fff;border-color:#25D366', target: '_blank', rel: 'noopener', href: 'https://wa.me/' + waNum(o.phone) + '?text=' + encodeURIComponent(waMsg(o)) }, o.hasFixed ? 'واتساب: الملف جاهز ✅' : 'واتساب: وصلنا طلبك'),
       sel, del),
     el('div', { className: 'row' }, file, note, send, saveNote, msg),
     el('div', { className: 'row' }, price, savePrice, payTag));
