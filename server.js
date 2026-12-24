@@ -333,6 +333,34 @@ app.get('/robots.txt', (q, r) => r.type('text/plain').send(`User-agent: *\nDisal
 app.get('/sitemap.xml', (q, r) => r.type('application/xml').send(
   `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>${SITE_URL}/</loc></url></urlset>`));
 app.get('/admin', (q, r) => r.sendFile(path.join(__dirname, 'public', 'admin.html')));
+
+// ---- visitor counter (home page only; one count per person per day; skips bots and the admin) ----
+const STATS = path.join(DATA, 'stats.json');
+let stats; try { stats = JSON.parse(fs.readFileSync(STATS, 'utf8')); } catch { stats = { total: 0, days: {} }; }
+const BOT = /bot|crawl|spider|slurp|curl|wget|python|node-fetch|axios|go-http|java\/|headless|lighthouse|monitor|preview|facebookexternalhit|whatsapp|telegram/i;
+const dayKey = (t = Date.now()) => new Date(t + 3600e3).toISOString().slice(0, 10); // Algeria time (UTC+1)
+app.get('/', (req, res, next) => {
+  try {
+    const ua = req.get('user-agent') || '';
+    if (ua && !BOT.test(ua) && !isAdmin(req)) {
+      const d = dayKey(), who = crypto.createHmac('sha256', SECRET || 'x').update(req.ip + '|' + ua).digest('hex').slice(0, 12);
+      const list = stats.days[d] || (stats.days[d] = []);
+      if (!list.includes(who)) {
+        list.push(who); stats.total++;
+        const keep = Object.keys(stats.days).sort().slice(-60); // keep 60 days
+        stats.days = Object.fromEntries(keep.map(k => [k, stats.days[k]]));
+        fs.writeFile(STATS, JSON.stringify(stats), () => {});
+      }
+    }
+  } catch (e) { console.error('stats', e.message); }
+  next();
+});
+app.get('/api/admin/stats', needAdmin, (req, res) => {
+  const n = (k) => (stats.days[k] || []).length;
+  const last7 = Array.from({ length: 7 }, (_, i) => dayKey(Date.now() - i * 864e5));
+  res.json({ today: n(last7[0]), week: last7.reduce((s, k) => s + n(k), 0), total: stats.total,
+    days: last7.map(k => ({ date: k, count: n(k) })) });
+});
 app.use(express.static(path.join(__dirname, 'public')));
 
 app.use((err, req, res, next) => {
