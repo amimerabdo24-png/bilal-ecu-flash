@@ -135,18 +135,19 @@ app.post('/api/orders', (req, res, next) => {
 }, upload.single('file'), h(async (req, res) => {
   const name = clean(req.body.name, 80), phone = clean(req.body.phone, 20).replace(/[^\d+]/g, ''),
     car = clean(req.body.car, 120), problem = clean(req.body.problem, 1000);
-  if (!name || phone.replace(/\D/g, '').length < 8 || !car || !req.file) {
+  const later = req.body.fileLater === '1'; // phone could not open its files: the customer sends the file on WhatsApp
+  if (!name || phone.replace(/\D/g, '').length < 8 || !car || (!req.file && !later)) {
     rmTmp(req.file);
     return res.status(400).json({ error: 'أكمل الاسم والهاتف والسيارة وأرفق الملف' });
   }
   const o = {
     id: crypto.randomUUID(), code: newCode(), name, phone, car, problem,
     status: 'new', note: '', createdAt: new Date().toISOString(),
-    file: req.file.filename, fileName: fileLabel(req.file, 'file.bin'),
+    file: req.file ? req.file.filename : null, fileName: req.file ? fileLabel(req.file, 'file.bin') : '',
     fixedFile: null, fixedName: null
   };
-  await keepFile(req.file, () => store.add(o));
-  notify('New order ' + o.code, o.car + '\n' + o.name + ' - ' + o.phone + (problem ? '\n' + problem.slice(0, 200) : ''));
+  if (req.file) await keepFile(req.file, () => store.add(o)); else await store.add(o);
+  notify('New order ' + o.code + (o.file ? '' : ' (file on WhatsApp)'), o.car + '\n' + o.name + ' - ' + o.phone + (problem ? '\n' + problem.slice(0, 200) : ''));
   res.json({ code: o.code });
 }));
 
