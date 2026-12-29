@@ -120,7 +120,7 @@ function card(o) {
     el('div', { className: 'meta' }, new Date(o.createdAt).toLocaleString('ar-DZ') + ' | ' + o.phone),
     o.problem ? el('div', {}, 'المشكلة: ' + o.problem) : '',
     el('div', { className: 'row' },
-      o.hasOriginal ? el('a', { className: 'b g', href: '/api/admin/orders/' + o.id + '/original' }, 'تحميل ملف الزبون (' + o.fileName + ')') : '',
+      o.hasOriginal ? el('a', { className: 'b g', href: '/api/admin/orders/' + o.id + '/original' }, 'تحميل ملف الزبون (' + o.fileName + ')') : el('span', { className: 'tag' }, 'بلا ملف: يصلك في واتساب'),
       o.hasFixed ? el('a', { className: 'b g', href: '/api/admin/orders/' + o.id + '/fixed' }, 'الملف المصلَّح الحالي') : '',
       el('a', { className: 'b', style: 'background:#25D366;color:#fff;border-color:#25D366', target: '_blank', rel: 'noopener', href: 'https://wa.me/' + waNum(o.phone) + '?text=' + encodeURIComponent(waMsg(o)) }, o.hasFixed ? 'واتساب: الملف جاهز ✅' : 'واتساب: وصلنا طلبك'),
       sel, del),
