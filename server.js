@@ -87,6 +87,10 @@ const isAdmin = (req) => {
   return !!m && m[1].length === token.length &&
     crypto.timingSafeEqual(Buffer.from(m[1]), Buffer.from(token));
 };
+// Marks the owner's browser so its visits are never counted. Stays after logout; gives no access to anything.
+// Lax (not Strict) so it is also sent when the owner opens the site from a link in WhatsApp, Facebook, etc.
+const markOwner = (req, res) => res.append('Set-Cookie', `own=1; HttpOnly; SameSite=Lax; Path=/; Max-Age=34560000${req.secure ? '; Secure' : ''}`);
+const isOwner = (req) => isAdmin(req) || /(?:^|; )own=1(?:;|$)/.test(req.headers.cookie || '');
 const needAdmin = (req, res, next) => isAdmin(req) ? next() : res.status(401).json({ error: 'غير مصرّح' });
 
 app.post('/api/admin/login', (req, res) => {
@@ -96,6 +100,7 @@ app.post('/api/admin/login', (req, res) => {
   const ok = a.length === b.length && crypto.timingSafeEqual(a, b);
   if (!ok) return res.status(401).json({ error: 'كلمة السر غير صحيحة' });
   res.append('Set-Cookie', `adm=${token}; HttpOnly; SameSite=Strict; Path=/; Max-Age=31536000${req.secure ? '; Secure' : ''}`);
+  markOwner(req, res);
   res.json({ ok: true });
 });
 app.post('/api/admin/logout', (req, res) => {
@@ -106,6 +111,7 @@ app.post('/api/admin/logout', (req, res) => {
 app.get('/api/admin/me', (req, res) => {
   res.set('Cache-Control', 'no-store');
   if (!isAdmin(req)) return res.json({ admin: false });
+  markOwner(req, res); // also covers devices that were already logged in
   res.json({ admin: true, newCount: load().filter(o => o.status === 'new').length });
 });
 
@@ -342,7 +348,7 @@ const dayKey = (t = Date.now()) => new Date(t + 3600e3).toISOString().slice(0, 1
 app.get('/', (req, res, next) => {
   try {
     const ua = req.get('user-agent') || '';
-    if (ua && !BOT.test(ua) && !isAdmin(req)) {
+    if (ua && !BOT.test(ua) && !isOwner(req)) {
       const d = dayKey(), who = crypto.createHmac('sha256', SECRET || 'x').update(req.ip + '|' + ua).digest('hex').slice(0, 12);
       const list = stats.days[d] || (stats.days[d] = []);
       list.push(who); stats.total++; // every visit counts, even the same person again
@@ -358,6 +364,34 @@ app.get('/api/admin/stats', needAdmin, (req, res) => {
   const last7 = Array.from({ length: 7 }, (_, i) => dayKey(Date.now() - i * 864e5));
   res.json({ today: n(last7[0]), week: last7.reduce((s, k) => s + n(k), 0), total: stats.total,
     days: last7.map(k => ({ date: k, count: n(k) })) });
+});
+
+// ---- visitors who chose to leave their email (the address is typed by the visitor, not verified) ----
+const VIS = path.join(DATA, 'visitors.json');
+const loadVis = () => { try { return JSON.parse(fs.readFileSync(VIS, 'utf8')); } catch { return []; } };
+const saveVis = (v) => { fs.writeFileSync(VIS + '.tmp', JSON.stringify(v)); fs.renameSync(VIS + '.tmp', VIS); };
+app.post('/api/visitor', (req, res) => {
+  if (!limit('visitor:' + req.ip, 20, 60 * 60 * 1000)) return res.status(429).json({ error: 'محاولات كثيرة' });
+  const email = clean(req.body.email, 255).toLowerCase(), name = clean(req.body.name, 80);
+  if (email.length > 254 || !/^[^\s@<>"]+@[^\s@<>"]+\.[^\s@<>"]{2,}$/.test(email)) return res.status(400).json({ error: 'الإيميل غير صحيح' });
+  const all = loadVis(), now = new Date().toISOString();
+  let v = all.find(x => x.email === email);
+  if (!v) {
+    if (all.length >= 5000) return res.status(503).json({ error: 'القائمة ممتلئة' });
+    v = { id: crypto.randomUUID(), email, name: '', first: now, visits: 0 }; all.push(v);
+  }
+  if (name) v.name = name;
+  v.last = now; v.visits++;
+  saveVis(all); res.json({ ok: true });
+});
+app.get('/api/admin/visitors', needAdmin, (req, res) => {
+  res.set('Cache-Control', 'no-store');
+  res.json(loadVis().sort((a, b) => b.last.localeCompare(a.last)));
+});
+app.delete('/api/admin/visitors/:id', needAdmin, (req, res) => {
+  const all = loadVis(), i = all.findIndex(x => x.id === req.params.id);
+  if (i < 0) return res.status(404).json({ error: 'غير موجود' });
+  all.splice(i, 1); saveVis(all); res.json({ ok: true });
 });
 app.use(express.static(path.join(__dirname, 'public')));
 
