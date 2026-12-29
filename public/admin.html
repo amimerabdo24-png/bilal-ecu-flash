@@ -43,7 +43,7 @@ input,select{font:500 16px Tajawal,sans-serif;padding:8px;border:1px solid #9aa5
 const app = document.getElementById('app');
 let CUR = '';
 // Chrome on Android adds camera/video/sound recorder to the chooser when no type is given; this type opens the file list directly and still allows every file.
-const ANYFILE = /Android/.test(navigator.userAgent) && /Chrome\//.test(navigator.userAgent) ? 'application/octet-stream' : '';
+const ANYFILE = /Android/.test(navigator.userAgent) && /Chrome\//.test(navigator.userAgent) && !/SamsungBrowser|MiuiBrowser|HuaweiBrowser|OPR\/|EdgA\/|; wv\)|FBA[NV]|Instagram|TikTok|musical_ly/.test(navigator.userAgent) ? 'application/octet-stream' : '';
 const el = (t, p = {}, ...k) => { const e = document.createElement(t); Object.assign(e, p); e.append(...k); return e; };
 async function api(url, opt = {}) {
   const r = await fetch(url, { credentials: 'same-origin', ...opt });

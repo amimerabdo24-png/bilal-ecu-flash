@@ -37,6 +37,7 @@
 #site .chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 14px}
 #site .chip{display:inline-flex;align-items:center;gap:6px;border:1px solid #9aa59c;background:#fff;border-radius:20px;padding:6px 14px;font-weight:500;cursor:pointer;margin:0}
 #site .chip input{display:inline-block;width:auto;margin:0}
+@media(max-width:600px){#site .hdr{flex-wrap:wrap;gap:8px 12px}#site .lang button{font-size:16px;padding:10px 7px}}
 #site .filewa{display:none;margin:-6px 0 16px;padding:6px 0;font-weight:700;color:var(--petrol);text-decoration:underline}
 @media(pointer:coarse){#site .filewa{display:block}#site input[type=file]::file-selector-button{font:700 16px Tajawal,sans-serif;padding:10px 14px;margin-inline-end:10px;border:0;border-radius:6px;background:var(--petrol);color:#fff}}
 #site .chip:has(input:checked){background:var(--petrol);color:#fff;border-color:var(--petrol)}
@@ -193,7 +194,7 @@ body[data-scroll-scene] .scroll-scene{filter:brightness(1.12)}body[data-scroll-s
 </div>
 <div id="site">
 
-<header><div class="wrap"><a class="brand" href="#home" id="brand"><svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M14 40h10l6-8h22v-8h12v8h6l6 8h8v28h-8l-6 8H36l-6-8h-8v-8h-8V48h8z"/><path d="M70 40v-8M46 48v20"/></svg><span class="bn">Billel ECU Flash LLC</span></a><div class="hdr"><div class="lang"><button data-l="ar" aria-label="العربية">ع</button><button data-l="fr" aria-label="Français">FR</button><button data-l="en" aria-label="English">EN</button></div><a class="btn alt" id="wa1" href="#" data-t="wa">WhatsApp</a></div></div></header>
+<header><div class="wrap"><a class="brand" href="#home" id="brand"><svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M14 40h10l6-8h22v-8h12v8h6l6 8h8v28h-8l-6 8H36l-6-8h-8v-8h-8V48h8z"/><path d="M70 40v-8M46 48v20"/></svg><span class="bn">Billel ECU Flash LLC</span></a><div class="hdr"><div class="lang"><button data-l="ar" lang="ar">العربية</button><button data-l="fr" lang="fr">Français</button><button data-l="en" lang="en">English</button></div><a class="btn alt" id="wa1" href="#" data-t="wa">WhatsApp</a></div></div></header>
 
 <nav class="main-nav" aria-label="Main navigation"><div class="nav-wrap"><a href="#supported" data-t="nav_supported">المركبات المدعومة</a><a href="#functions" data-t="nav_functions">الخدمات</a><a href="#contact" data-t="nav_contact">تواصل معنا</a><a href="#how" data-t="nav_how">طريقة الطلب</a></div></nav>
 <main>
@@ -526,7 +527,7 @@ const appErr = m => Object.assign(new Error(m), { isApp: 1 });
 const errMsg = s => t(s === 400 ? 'err_fields' : s === 429 ? 'err_rate' : s === 404 ? 'err_nf' : s === 413 ? 'err_size' : 'err_gen');
 
 // Chrome on Android adds camera/video/sound recorder to the chooser when no type is given; this type opens the file list directly and still allows every file.
-if (/Android/.test(navigator.userAgent) && /Chrome\//.test(navigator.userAgent)) $('orderForm').elements.file.accept = 'application/octet-stream';
+if (/Android/.test(navigator.userAgent) && /Chrome\//.test(navigator.userAgent) && !/SamsungBrowser|MiuiBrowser|HuaweiBrowser|OPR\/|EdgA\/|; wv\)|FBA[NV]|Instagram|TikTok|musical_ly/.test(navigator.userAgent)) $('orderForm').elements.file.accept = 'application/octet-stream';
 $('orderForm').addEventListener('submit', async e => {
   e.preventDefault();
   const btn = $('sendBtn'), out = $('orderMsg'); btn.disabled = true; msg(out, t('up'));
