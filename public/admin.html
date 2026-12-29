@@ -42,6 +42,8 @@ input,select{font:500 16px Tajawal,sans-serif;padding:8px;border:1px solid #9aa5
 <script>
 const app = document.getElementById('app');
 let CUR = '';
+// Chrome on Android adds camera/video/sound recorder to the chooser when no type is given; this type opens the file list directly and still allows every file.
+const ANYFILE = /Android/.test(navigator.userAgent) && /Chrome\//.test(navigator.userAgent) ? 'application/octet-stream' : '';
 const el = (t, p = {}, ...k) => { const e = document.createElement(t); Object.assign(e, p); e.append(...k); return e; };
 async function api(url, opt = {}) {
   const r = await fetch(url, { credentials: 'same-origin', ...opt });
@@ -97,7 +99,7 @@ function card(o) {
   const sel = el('select', {}, ...Object.entries(LB).map(([v, t]) => el('option', { value: v, selected: v === o.status }, t)));
   sel.onchange = async () => { await api('/api/admin/orders/' + o.id, { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ status: sel.value }) }); list(); };
   const note = el('input', { placeholder: 'ملاحظة للزبون (اختياري)', value: o.note || '', size: 28 });
-  const file = el('input', { type: 'file' });
+  const file = el('input', { type: 'file', accept: ANYFILE });
   const msg = el('span', { className: 'err' });
   const send = el('button', {}, 'رفع الملف المصلَّح');
   send.onclick = async () => {
@@ -134,7 +136,7 @@ function newForm() {
   const msg = el('span', { className: 'err' });
   f.append(el('b', {}, 'إدخال طلب جديد (مثلاً زبون أرسل لك على واتساب)'),
     el('div', { className: 'row' }, inp('name', 'اسم الزبون', { required: true }), inp('phone', 'الهاتف', { dir: 'ltr' }), inp('car', 'السيارة', { required: true })),
-    el('div', { className: 'row' }, inp('problem', 'المشكلة (اختياري)', { size: 40 }), el('input', { type: 'file', name: 'file' })),
+    el('div', { className: 'row' }, inp('problem', 'المشكلة (اختياري)', { size: 40 }), el('input', { type: 'file', accept: ANYFILE, name: 'file' })),
     el('div', { className: 'row' }, el('button', { type: 'submit' }, 'حفظ الطلب'), msg));
   f.onsubmit = async e => { e.preventDefault(); try { await api('/api/admin/orders', { method: 'POST', body: new FormData(f) }); list(); } catch (x) { msg.textContent = x.message; } };
   app.children[0].after(f);

@@ -37,6 +37,8 @@
 #site .chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 14px}
 #site .chip{display:inline-flex;align-items:center;gap:6px;border:1px solid #9aa59c;background:#fff;border-radius:20px;padding:6px 14px;font-weight:500;cursor:pointer;margin:0}
 #site .chip input{display:inline-block;width:auto;margin:0}
+#site .filewa{display:none;margin:-6px 0 16px;padding:6px 0;font-weight:700;color:var(--petrol);text-decoration:underline}
+@media(pointer:coarse){#site .filewa{display:block}#site input[type=file]::file-selector-button{font:700 16px Tajawal,sans-serif;padding:10px 14px;margin-inline-end:10px;border:0;border-radius:6px;background:var(--petrol);color:#fff}}
 #site .chip:has(input:checked){background:var(--petrol);color:#fff;border-color:var(--petrol)}
 #site .cols.two{grid-template-columns:1fr 1fr}
 #site .sg{margin:26px 0 10px;font-size:18px;font-weight:900}
@@ -258,6 +260,7 @@ body[data-scroll-scene] .scroll-scene{filter:brightness(1.12)}body[data-scroll-s
     </div>
     <label><span data-t="f_prob">Note</span><textarea name="problem" maxlength="1000"></textarea></label>
     <label><span data-t="f_file">File (up to 50 MB)</span><input name="file" type="file" required></label>
+    <a id="fileWa" class="filewa" data-t="f_alt" target="_blank" rel="noopener">Can't choose the file on your phone? Send it on WhatsApp</a>
     <button class="btn" type="submit" id="sendBtn" data-t="send">Send order</button>
     <div id="orderMsg" role="status"></div>
   </form>
@@ -368,6 +371,7 @@ const V = {
 };
 for (const l in V) Object.assign(T[l], V[l]);
 Object.assign(T.ar, { ecu_ph: 'لم تجد نوع الـ ECU في القائمة؟ اكتبه هنا' }); Object.assign(T.en, { ecu_ph: "Can't find your ECU type? Type it here" }); Object.assign(T.fr, { ecu_ph: "Type d'ECU introuvable ? Saisissez-le ici" });
+Object.assign(T.ar, { f_alt: 'لم تستطع اختيار الملف من هاتفك؟ أرسله عبر واتساب', f_altm: 'مرحباً، أريد إرسال ملف ECU' }); Object.assign(T.en, { f_alt: "Can't choose the file on your phone? Send it on WhatsApp", f_altm: 'Hello, I want to send my ECU file' }); Object.assign(T.fr, { f_alt: "Impossible de choisir le fichier sur votre téléphone ? Envoyez-le par WhatsApp", f_altm: "Bonjour, je veux envoyer mon fichier ECU" });
 const ECU_SETS = {
   bmw: ['Bosch EDC16C31', 'Bosch EDC17C06', 'Bosch EDC17C41', 'Bosch EDC17C50', 'Bosch EDC17CP02', 'Bosch EDC17CP09', 'Bosch EDC17CP45', 'Bosch MSD80', 'Bosch MSD81', 'Bosch MSV80', 'Bosch MEVD17.2', 'Bosch MEVD17.2.3', 'Bosch MEVD17.2.8', 'Bosch MEVD17.2.9', 'Bosch MEVD17.2.G', 'Bosch MEVD17.2.H', 'Bosch MEV17.4.6', 'Bosch MG1CS003'],
   mini: ['Bosch EDC17C10', 'Bosch EDC17C41', 'Bosch EDC17C50', 'Bosch MEV17.4.2', 'Bosch MEVD17.2.3', 'Bosch MEVD17.2.9', 'Bosch MG1CS003'],
@@ -494,6 +498,7 @@ function apply() {
   document.documentElement.lang = L; document.documentElement.dir = L === 'ar' ? 'rtl' : 'ltr';
   document.title = t('title');
   document.querySelectorAll('[data-t]').forEach(e => e.textContent = t(e.dataset.t));
+  $('fileWa').href = wa + '?text=' + encodeURIComponent(t('f_altm'));
   renderVeh();
   document.querySelectorAll('[data-ph]').forEach(e => e.placeholder = t(e.dataset.ph));
   document.querySelectorAll('[data-l]').forEach(b => b.setAttribute('aria-pressed', b.dataset.l === L));
@@ -520,6 +525,8 @@ function msg(el, text, cls) { el.replaceChildren(); const d = document.createEle
 const appErr = m => Object.assign(new Error(m), { isApp: 1 });
 const errMsg = s => t(s === 400 ? 'err_fields' : s === 429 ? 'err_rate' : s === 404 ? 'err_nf' : s === 413 ? 'err_size' : 'err_gen');
 
+// Chrome on Android adds camera/video/sound recorder to the chooser when no type is given; this type opens the file list directly and still allows every file.
+if (/Android/.test(navigator.userAgent) && /Chrome\//.test(navigator.userAgent)) $('orderForm').elements.file.accept = 'application/octet-stream';
 $('orderForm').addEventListener('submit', async e => {
   e.preventDefault();
   const btn = $('sendBtn'), out = $('orderMsg'); btn.disabled = true; msg(out, t('up'));
