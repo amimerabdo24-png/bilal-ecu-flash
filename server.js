@@ -374,6 +374,8 @@ app.get('/api/admin/stats', needAdmin, h(async (req, res) => {
   res.json({ today: n(last7[0]), week: last7.reduce((s, k) => s + n(k), 0), total: stats.total,
     days: last7.map(k => ({ date: k, count: n(k) })) });
 }));
+const FILE_LIMIT = 5e9; // Neon free plan: 5 GB of files
+app.get('/api/admin/usage', needAdmin, h(async (req, res) => res.json({ used: await store.usage(), limit: FILE_LIMIT })));
 app.use(express.static(path.join(__dirname, 'public')));
 
 app.use((err, req, res, next) => {

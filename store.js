@@ -33,6 +33,7 @@ function localStore(dir) {
       return { size: fs.statSync(file(name)).size, body: fs.createReadStream(file(name)) };
     },
     async delFile(name) { fs.rmSync(file(name), { force: true }); },
+    async usage() { return fs.readdirSync(up).reduce((n, f) => n + fs.statSync(file(f)).size, 0); },
     async visit(day) {
       const s = read(ST, { total: 0, days: {} });
       (s.days[day] || (s.days[day] = [])).push(1); s.total++; write(ST, s);
@@ -48,7 +49,7 @@ function neonStore(env) {
   const need = ['AWS_ENDPOINT_URL_S3', 'AWS_REGION', 'AWS_ACCESS_KEY_ID', 'AWS_SECRET_ACCESS_KEY', 'S3_BUCKET'].filter(k => !env[k]);
   if (need.length) throw new Error('DATABASE_URL is set but these are missing: ' + need.join(', '));
   const { Pool } = require('pg');
-  const { S3Client, PutObjectCommand, GetObjectCommand, DeleteObjectCommand } = require('@aws-sdk/client-s3');
+  const { S3Client, PutObjectCommand, GetObjectCommand, DeleteObjectCommand, ListObjectsV2Command } = require('@aws-sdk/client-s3');
   const pool = new Pool({
     connectionString: env.DATABASE_URL.trim().replace(/sslmode=require\b/, 'sslmode=verify-full'), // same check, without pg's warning
     max: 5, connectionTimeoutMillis: 15000, idleTimeoutMillis: 30000
@@ -90,6 +91,16 @@ function neonStore(env) {
       catch (e) { if (e.name === 'NoSuchKey') return null; throw e; }
     },
     async delFile(name) { await s3.send(new DeleteObjectCommand(obj(name))); },
+    // Bytes used by all stored files.
+    async usage() {
+      let n = 0, next;
+      do {
+        const r = await s3.send(new ListObjectsV2Command({ Bucket: env.S3_BUCKET.trim(), ContinuationToken: next }));
+        for (const f of r.Contents || []) n += f.Size;
+        next = r.IsTruncated ? r.NextContinuationToken : undefined;
+      } while (next);
+      return n;
+    },
     async visit(day) { await pool.query('INSERT INTO visits (day, n) VALUES ($1, 1) ON CONFLICT (day) DO UPDATE SET n = visits.n + 1', [day]); },
     async visits() {
       const days = Object.fromEntries((await pool.query('SELECT day, n FROM visits')).rows.map(r => [r.day, r.n]));
