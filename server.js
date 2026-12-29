@@ -25,12 +25,19 @@ function notify(title, msg) {
     .catch(e => console.error('notify', e.message));
 }
 
-fs.mkdirSync(path.join(DATA, 'uploads'), { recursive: true });
-const DB = path.join(DATA, 'orders.json');
-const load = () => { try { return JSON.parse(fs.readFileSync(DB, 'utf8')); } catch { return []; } };
-const save = (o) => { fs.writeFileSync(DB + '.tmp', JSON.stringify(o)); fs.renameSync(DB + '.tmp', DB); };
-const filePath = (name) => path.join(DATA, 'uploads', path.basename(name));
-const rm = (name) => { if (name) fs.rm(filePath(name), { force: true }, () => {}); };
+const TMP = path.join(DATA, 'tmp'); // uploads wait here until they are stored
+fs.mkdirSync(TMP, { recursive: true });
+let store; try { store = require('./store')(DATA); } catch (e) { console.error(e.message); process.exit(1); }
+const rmTmp = (f) => { if (f) fs.rm(f.path, { force: true }, () => {}); };
+const rm = (name) => { if (name) store.delFile(name).catch(e => console.error('delete file', e.message)); };
+// Stores the uploaded file, then runs fn; if fn fails the stored file is removed again.
+async function keepFile(f, fn) {
+  try {
+    await store.putFile(f.filename, f.path);
+    try { return await fn(); } catch (e) { rm(f.filename); throw e; }
+  } finally { rmTmp(f); }
+}
+const h = (fn) => (req, res, next) => Promise.resolve(fn(req, res, next)).catch(next); // async errors go to the error handler
 
 const app = express();
 app.set('trust proxy', 1);
@@ -55,18 +62,18 @@ function stripeSigned(raw, header) {
     return got.length === want.length && crypto.timingSafeEqual(got, want);
   });
 }
-app.post('/api/stripe/webhook', express.raw({ type: '*/*', limit: '1mb' }), (req, res) => {
+app.post('/api/stripe/webhook', express.raw({ type: '*/*', limit: '1mb' }), h(async (req, res) => {
   if (!ST_WH || !Buffer.isBuffer(req.body) || !stripeSigned(req.body, req.headers['stripe-signature']))
     return res.status(400).send('bad signature');
   let ev; try { ev = JSON.parse(req.body); } catch { return res.status(400).send('bad json'); }
-  if (['checkout.session.completed', 'checkout.session.async_payment_succeeded'].includes(ev.type)) stripePaid(ev.data.object);
+  if (['checkout.session.completed', 'checkout.session.async_payment_succeeded'].includes(ev.type)) await stripePaid(ev.data.object);
   res.json({ received: true });
-});
+}));
 app.use(express.json());
 
 const upload = multer({
   storage: multer.diskStorage({
-    destination: path.join(DATA, 'uploads'),
+    destination: TMP,
     filename: (q, f, cb) => cb(null, crypto.randomBytes(16).toString('hex'))
   }),
   limits: { fileSize: 50 * 1024 * 1024, files: 1 }
@@ -108,55 +115,55 @@ app.post('/api/admin/logout', (req, res) => {
   res.json({ ok: true });
 });
 
-app.get('/api/admin/me', (req, res) => {
+app.get('/api/admin/me', h(async (req, res) => {
   res.set('Cache-Control', 'no-store');
   if (!isAdmin(req)) return res.json({ admin: false });
   markOwner(req, res); // also covers devices that were already logged in
-  res.json({ admin: true, newCount: load().filter(o => o.status === 'new').length });
-});
+  res.json({ admin: true, newCount: (await store.list()).filter(o => o.status === 'new').length });
+}));
 
 // ---- customer: create order ----
 const ALPHA = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 const newCode = () => 'AW-' + Array.from(crypto.randomBytes(6), b => ALPHA[b % ALPHA.length]).join('');
-const clean = (s, n) => String(s || '').trim().slice(0, n);
+const clean = (s, n) => String(s || '').replace(/\0/g, '').trim().slice(0, n);
+const fileLabel = (f, def) => clean(path.basename(f.originalname || ''), 120) || def;
 
 app.post('/api/orders', (req, res, next) => {
   if (!limit('order:' + req.ip, 6, 60 * 60 * 1000))
     return res.status(429).json({ error: 'طلبات كثيرة، حاول لاحقاً' });
   next();
-}, upload.single('file'), (req, res) => {
+}, upload.single('file'), h(async (req, res) => {
   const name = clean(req.body.name, 80), phone = clean(req.body.phone, 20).replace(/[^\d+]/g, ''),
     car = clean(req.body.car, 120), problem = clean(req.body.problem, 1000);
   if (!name || phone.replace(/\D/g, '').length < 8 || !car || !req.file) {
-    if (req.file) rm(req.file.filename);
+    rmTmp(req.file);
     return res.status(400).json({ error: 'أكمل الاسم والهاتف والسيارة وأرفق الملف' });
   }
-  const orders = load();
   const o = {
     id: crypto.randomUUID(), code: newCode(), name, phone, car, problem,
     status: 'new', note: '', createdAt: new Date().toISOString(),
-    file: req.file.filename, fileName: path.basename(req.file.originalname || 'file.bin').slice(0, 120),
+    file: req.file.filename, fileName: fileLabel(req.file, 'file.bin'),
     fixedFile: null, fixedName: null
   };
-  orders.push(o); save(orders);
+  await keepFile(req.file, () => store.add(o));
   notify('New order ' + o.code, o.car + '\n' + o.name + ' - ' + o.phone + (problem ? '\n' + problem.slice(0, 200) : ''));
   res.json({ code: o.code });
-});
+}));
 
 // ---- customer: track + download fixed file ----
-const findCode = (code) => load().find(o => o.code === String(code || '').toUpperCase().trim());
-app.get('/api/track/:code', (req, res) => {
+const findCode = (code) => store.byCode(clean(code, 40).toUpperCase());
+app.get('/api/track/:code', h(async (req, res) => {
   if (!limit('track:' + req.ip, 30, 10 * 60 * 1000)) return res.status(429).json({ error: 'محاولات كثيرة' });
-  const o = findCode(req.params.code);
+  const o = await findCode(req.params.code);
   if (!o) return res.status(404).json({ error: 'لا يوجد طلب بهذا الرقم' });
   res.json({ code: o.code, car: o.car, status: o.status, note: o.note, createdAt: o.createdAt, fixedReady: !!o.fixedFile, fixedName: o.fixedFile ? o.fixedName : null, price: o.price || 0, paid: !!o.paid, currency: CUR });
-});
-app.get('/api/track/:code/download', (req, res) => {
-  const o = findCode(req.params.code);
+}));
+app.get('/api/track/:code/download', h(async (req, res) => {
+  const o = await findCode(req.params.code);
   if (!o || !o.fixedFile) return res.status(404).send('الملف غير جاهز');
   if (o.price > 0 && !o.paid) return res.status(402).send('يجب الدفع أولاً');
-  res.download(filePath(o.fixedFile), o.fixedName);
-});
+  if (!await store.sendFile(res, o.fixedFile, o.fixedName)) res.status(404).send('الملف غير جاهز');
+}));
 
 // ---- PayPal ----
 app.get('/api/config', (req, res) => res.json({ paypalClientId: PP_ID && PP_SECRET ? PP_ID : null, stripe: !!ST_KEY, currency: CUR }));
@@ -167,9 +174,9 @@ async function ppToken() {
   if (!r.ok) throw new Error('paypal auth');
   return (await r.json()).access_token;
 }
-app.post('/api/pay/create', async (req, res) => {
+app.post('/api/pay/create', h(async (req, res) => {
   if (!limit('pay:' + req.ip, 20, 10 * 60 * 1000)) return res.status(429).json({ error: 'many' });
-  const o = findCode(req.body.code);
+  const o = await findCode(req.body.code);
   if (!PP_ID || !PP_SECRET || !o || !(o.price > 0) || o.paid) return res.status(400).json({ error: 'bad' });
   try {
     const tk = await ppToken();
@@ -180,10 +187,10 @@ app.post('/api/pay/create', async (req, res) => {
     if (!r.ok || !j.id) throw new Error('create');
     res.json({ id: j.id });
   } catch (e) { console.error('paypal create', e.message); res.status(502).json({ error: 'paypal' }); }
-});
-app.post('/api/pay/capture', async (req, res) => {
+}));
+app.post('/api/pay/capture', h(async (req, res) => {
   if (!limit('pay:' + req.ip, 20, 10 * 60 * 1000)) return res.status(429).json({ error: 'many' });
-  const orders = load(), code = String(req.body.code || '').toUpperCase().trim(), o = orders.find(x => x.code === code);
+  const o = await findCode(req.body.code);
   if (!PP_ID || !PP_SECRET || !o || !(o.price > 0) || !req.body.orderID) return res.status(400).json({ error: 'bad' });
   if (o.paid) return res.json({ ok: true });
   try {
@@ -195,10 +202,10 @@ app.post('/api/pay/capture', async (req, res) => {
     const ok = r.ok && j.status === 'COMPLETED' && cap && cap.status === 'COMPLETED' && pu.reference_id === o.code &&
       cap.amount.currency_code === CUR && Number(cap.amount.value) === o.price;
     if (!ok) return res.status(402).json({ error: 'not paid' });
-    o.paid = true; o.paidAt = new Date().toISOString(); o.paypalId = cap.id; save(orders); notify('Paid ' + o.code, o.price + ' ' + CUR + ' - PayPal');
+    await store.edit(o.id, x => { x.paid = true; x.paidAt = new Date().toISOString(); x.paypalId = cap.id; }); notify('Paid ' + o.code, o.price + ' ' + CUR + ' - PayPal');
     res.json({ ok: true });
   } catch (e) { console.error('paypal capture', e.message); res.status(502).json({ error: 'paypal' }); }
-});
+}));
 
 // ---- Stripe Checkout ----
 const cents = (price) => Math.round(price * 100);
@@ -213,29 +220,34 @@ async function stripeApi(method, url, params, idem) {
   return j;
 }
 // Marks the order paid only if Stripe says so and the amount matches. Safe to call twice.
-function stripePaid(s) {
+async function stripePaid(s) {
   if (s.payment_status !== 'paid') return false;
-  const orders = load(), o = orders.find(x => x.code === s.client_reference_id);
-  if (!o) { console.error('stripe: paid session without order', s.id); return false; }
-  if (o.paid) { if (o.stripeSession !== s.id || !o.stripePaymentId) console.error('stripe: order paid twice?', o.code, s.id); return true; }
-  if (s.amount_total !== cents(o.price || 0) || s.currency !== CUR.toLowerCase()) {
-    console.error('stripe: amount mismatch, check manually', o.code, s.id); return false;
-  }
-  o.paid = true; o.paidAt = new Date().toISOString(); o.stripeSession = s.id; o.stripePaymentId = s.payment_intent;
-  save(orders); notify('Paid ' + o.code, o.price + ' ' + CUR + ' - Stripe'); return true;
+  const found = await findCode(s.client_reference_id);
+  if (!found) { console.error('stripe: paid session without order', s.id); return false; }
+  let ok = false, first = false;
+  const o = await store.edit(found.id, o => {
+    if (o.paid) { if (o.stripeSession !== s.id || !o.stripePaymentId) console.error('stripe: order paid twice?', o.code, s.id); ok = true; return false; }
+    if (s.amount_total !== cents(o.price || 0) || s.currency !== CUR.toLowerCase()) {
+      console.error('stripe: amount mismatch, check manually', o.code, s.id); return false;
+    }
+    o.paid = true; o.paidAt = new Date().toISOString(); o.stripeSession = s.id; o.stripePaymentId = s.payment_intent;
+    ok = first = true;
+  });
+  if (first) notify('Paid ' + o.code, o.price + ' ' + CUR + ' - Stripe');
+  return ok;
 }
 const stripeSession = (id) => stripeApi('GET', 'checkout/sessions/' + encodeURIComponent(id))
   .catch(e => { if (e.status === 404) return null; throw e; });
 
-app.post('/api/pay/stripe', async (req, res) => {
+app.post('/api/pay/stripe', h(async (req, res) => {
   if (!limit('pay:' + req.ip, 20, 10 * 60 * 1000)) return res.status(429).json({ error: 'many' });
-  const o = findCode(req.body.code);
+  const o = await findCode(req.body.code);
   if (!ST_KEY || !o || !(o.price > 0) || o.paid) return res.status(400).json({ error: 'bad' });
   const back = SITE_URL + '/?order=' + o.code + '&pay=';
   try {
     // Reuse the open session so that a customer with two tabs cannot pay twice.
     const old = o.stripeSession ? await stripeSession(o.stripeSession) : null;
-    if (old && stripePaid(old)) return res.json({ url: back + 'ok#track' });
+    if (old && await stripePaid(old)) return res.json({ url: back + 'ok#track' });
     if (old && old.status === 'open' && old.amount_total === cents(o.price) && old.currency === CUR.toLowerCase())
       return res.json({ url: old.url });
     const s = await stripeApi('POST', 'checkout/sessions', {
@@ -247,92 +259,100 @@ app.post('/api/pay/stripe', async (req, res) => {
       'payment_intent_data[metadata][order]': o.code,
       success_url: back + 'ok#track', cancel_url: back + 'cancel#track'
     }, (o.stripeSession || '') + o.id);
-    const orders = load(), cur = orders.find(x => x.id === o.id); // reload: the file may have changed while waiting
-    if (!cur || cur.paid || cur.price !== o.price) {
+    let same = false; // the order may have changed while waiting
+    await store.edit(o.id, cur => { if (cur.paid || cur.price !== o.price) return false; same = true; cur.stripeSession = s.id; });
+    if (!same) {
       await stripeApi('POST', 'checkout/sessions/' + s.id + '/expire');
       return res.status(409).json({ error: 'changed' });
     }
-    cur.stripeSession = s.id; save(orders);
     res.json({ url: s.url });
   } catch (e) { console.error('stripe create', e.message); res.status(502).json({ error: 'stripe' }); }
-});
+}));
 // Called when the customer comes back, in case the webhook is late or not set up.
-app.post('/api/pay/stripe/confirm', async (req, res) => {
+app.post('/api/pay/stripe/confirm', h(async (req, res) => {
   if (!limit('pay:' + req.ip, 20, 10 * 60 * 1000)) return res.status(429).json({ error: 'many' });
-  const o = findCode(req.body.code);
+  const o = await findCode(req.body.code);
   if (!ST_KEY || !o || !o.stripeSession) return res.status(400).json({ error: 'bad' });
   if (o.paid) return res.json({ paid: true });
   try {
     const s = await stripeSession(o.stripeSession);
-    res.json({ paid: !!s && stripePaid(s) });
+    res.json({ paid: !!s && await stripePaid(s) });
   } catch (e) { console.error('stripe confirm', e.message); res.status(502).json({ error: 'stripe' }); }
-});
+}));
 // Before a price change or a delete: close the open payment page. False = it was already paid.
 async function stripeClose(o) {
   if (!ST_KEY || !o.stripeSession || o.paid) return true;
   const s = await stripeSession(o.stripeSession);
   if (s && s.status === 'open') await stripeApi('POST', 'checkout/sessions/' + s.id + '/expire');
-  return !(s && stripePaid(s));
+  return !(s && await stripePaid(s));
 }
 
 // ---- admin ----
-app.get('/api/admin/orders', needAdmin, (req, res) =>
-  res.json(load().reverse().map(({ file, fixedFile, ...o }) => ({ ...o, hasOriginal: !!file, hasFixed: !!fixedFile }))));
-app.post('/api/admin/orders', needAdmin, upload.single('file'), (req, res) => {
+app.get('/api/admin/orders', needAdmin, h(async (req, res) =>
+  res.json((await store.list()).reverse().map(({ file, fixedFile, ...o }) => ({ ...o, hasOriginal: !!file, hasFixed: !!fixedFile })))));
+app.post('/api/admin/orders', needAdmin, upload.single('file'), h(async (req, res) => {
   const name = clean(req.body.name, 80), phone = clean(req.body.phone, 20).replace(/[^\d+]/g, ''), car = clean(req.body.car, 120);
-  if (!name || !car) { if (req.file) rm(req.file.filename); return res.status(400).json({ error: 'الاسم والسيارة مطلوبان' }); }
-  const orders = load();
+  if (!name || !car) { rmTmp(req.file); return res.status(400).json({ error: 'الاسم والسيارة مطلوبان' }); }
   const o = { id: crypto.randomUUID(), code: newCode(), name, phone, car, problem: clean(req.body.problem, 1000), status: 'new', note: '',
     createdAt: new Date().toISOString(), file: req.file ? req.file.filename : null,
-    fileName: req.file ? path.basename(req.file.originalname || 'file.bin').slice(0, 120) : '', fixedFile: null, fixedName: null };
-  orders.push(o); save(orders); res.json({ code: o.code });
-});
-app.get('/api/admin/orders/:id/original', needAdmin, (req, res) => {
-  const o = load().find(x => x.id === req.params.id);
+    fileName: req.file ? fileLabel(req.file, 'file.bin') : '', fixedFile: null, fixedName: null };
+  if (req.file) await keepFile(req.file, () => store.add(o)); else await store.add(o);
+  res.json({ code: o.code });
+}));
+app.get('/api/admin/orders/:id/original', needAdmin, h(async (req, res) => {
+  const o = await store.byId(req.params.id);
   if (!o || !o.file) return res.status(404).send('غير موجود');
-  res.download(filePath(o.file), o.fileName);
-});
-app.get('/api/admin/orders/:id/fixed', needAdmin, (req, res) => {
-  const o = load().find(x => x.id === req.params.id);
+  if (!await store.sendFile(res, o.file, o.fileName)) res.status(404).send('غير موجود');
+}));
+app.get('/api/admin/orders/:id/fixed', needAdmin, h(async (req, res) => {
+  const o = await store.byId(req.params.id);
   if (!o || !o.fixedFile) return res.status(404).send('غير موجود');
-  res.download(filePath(o.fixedFile), o.fixedName);
-});
-app.post('/api/admin/orders/:id/fixed', needAdmin, upload.single('file'), (req, res) => {
-  const orders = load(), o = orders.find(x => x.id === req.params.id);
-  if (!o || !req.file) { if (req.file) rm(req.file.filename); return res.status(400).json({ error: 'بيانات ناقصة' }); }
-  rm(o.fixedFile);
-  o.fixedFile = req.file.filename;
-  o.fixedName = path.basename(req.file.originalname || 'fixed.bin').slice(0, 120);
-  o.status = 'done';
-  if (req.body.note) o.note = clean(req.body.note, 500);
-  save(orders); res.json({ ok: true });
-});
-app.patch('/api/admin/orders/:id', needAdmin, async (req, res) => {
-  const before = load().find(x => x.id === req.params.id);
+  if (!await store.sendFile(res, o.fixedFile, o.fixedName)) res.status(404).send('غير موجود');
+}));
+app.post('/api/admin/orders/:id/fixed', needAdmin, upload.single('file'), h(async (req, res) => {
+  if (!req.file || !await store.byId(req.params.id)) { rmTmp(req.file); return res.status(400).json({ error: 'بيانات ناقصة' }); }
+  let old;
+  await keepFile(req.file, async () => {
+    const o = await store.edit(req.params.id, o => {
+      old = o.fixedFile;
+      o.fixedFile = req.file.filename;
+      o.fixedName = fileLabel(req.file, 'fixed.bin');
+      o.status = 'done';
+      if (req.body.note) o.note = clean(req.body.note, 500);
+    });
+    if (!o) throw new Error('order deleted during upload');
+  });
+  rm(old); res.json({ ok: true });
+}));
+app.patch('/api/admin/orders/:id', needAdmin, h(async (req, res) => {
+  const before = await store.byId(req.params.id);
   if (before && req.body.price !== undefined && Number(req.body.price) !== before.price) {
     try { if (!await stripeClose(before)) return res.status(400).json({ error: 'الزبون دفع للتو، حدّث الصفحة' }); }
     catch (e) { console.error('stripe close', e.message); return res.status(502).json({ error: 'تعذّر الاتصال بـ Stripe، حاول مرة أخرى' }); }
   }
-  const orders = load(), o = orders.find(x => x.id === req.params.id);
+  let bad = false;
+  const o = await store.edit(req.params.id, o => {
+    if (req.body.price !== undefined) {
+      const p = Math.round(Number(req.body.price) * 100) / 100;
+      if (o.paid || !(p >= 0 && p <= 100000)) { bad = true; return false; }
+      o.price = p;
+    }
+    if (['new', 'working', 'done'].includes(req.body.status)) o.status = req.body.status;
+    if (typeof req.body.note === 'string') o.note = clean(req.body.note, 500);
+  });
   if (!o) return res.status(404).json({ error: 'غير موجود' });
-  if (['new', 'working', 'done'].includes(req.body.status)) o.status = req.body.status;
-  if (req.body.price !== undefined) {
-    const p = Math.round(Number(req.body.price) * 100) / 100;
-    if (o.paid || !(p >= 0 && p <= 100000)) return res.status(400).json({ error: 'السعر غير صالح أو الطلب مدفوع' });
-    o.price = p;
-  }
-  if (typeof req.body.note === 'string') o.note = clean(req.body.note, 500);
-  save(orders); res.json({ ok: true });
-});
-app.delete('/api/admin/orders/:id', needAdmin, async (req, res) => {
-  const before = load().find(x => x.id === req.params.id);
+  if (bad) return res.status(400).json({ error: 'السعر غير صالح أو الطلب مدفوع' });
+  res.json({ ok: true });
+}));
+app.delete('/api/admin/orders/:id', needAdmin, h(async (req, res) => {
+  const before = await store.byId(req.params.id);
   try { if (before && !await stripeClose(before)) return res.status(400).json({ error: 'الزبون دفع للتو، حدّث الصفحة' }); }
   catch (e) { console.error('stripe close', e.message); return res.status(502).json({ error: 'تعذّر الاتصال بـ Stripe، حاول مرة أخرى' }); }
-  const orders = load(), i = orders.findIndex(x => x.id === req.params.id);
-  if (i < 0) return res.status(404).json({ error: 'غير موجود' });
-  rm(orders[i].file); rm(orders[i].fixedFile);
-  orders.splice(i, 1); save(orders); res.json({ ok: true });
-});
+  const o = await store.remove(req.params.id);
+  if (!o) return res.status(404).json({ error: 'غير موجود' });
+  rm(o.file); rm(o.fixedFile);
+  res.json({ ok: true });
+}));
 
 // ---- SEO + static ----
 app.get('/robots.txt', (q, r) => r.type('text/plain').send(`User-agent: *\nDisallow: /admin\nDisallow: /api/\nSitemap: ${SITE_URL}/sitemap.xml\n`));
@@ -341,34 +361,33 @@ app.get('/sitemap.xml', (q, r) => r.type('application/xml').send(
 app.get('/admin', (q, r) => r.sendFile(path.join(__dirname, 'public', 'admin.html')));
 
 // ---- visitor counter (home page only; every visit counts; skips bots and the admin) ----
-const STATS = path.join(DATA, 'stats.json');
-let stats; try { stats = JSON.parse(fs.readFileSync(STATS, 'utf8')); } catch { stats = { total: 0, days: {} }; }
 const BOT = /bot|crawl|spider|slurp|curl|wget|python|node-fetch|axios|go-http|java\/|headless|lighthouse|monitor|preview|facebookexternalhit|whatsapp|telegram/i;
 const dayKey = (t = Date.now()) => new Date(t + 3600e3).toISOString().slice(0, 10); // Algeria time (UTC+1)
 app.get('/', (req, res, next) => {
-  try {
-    const ua = req.get('user-agent') || '';
-    if (ua && !BOT.test(ua) && !isOwner(req)) {
-      const d = dayKey(), who = crypto.createHmac('sha256', SECRET || 'x').update(req.ip + '|' + ua).digest('hex').slice(0, 12);
-      const list = stats.days[d] || (stats.days[d] = []);
-      list.push(who); stats.total++; // every visit counts, even the same person again
-      const keep = Object.keys(stats.days).sort().slice(-60); // keep 60 days
-      stats.days = Object.fromEntries(keep.map(k => [k, stats.days[k]]));
-      fs.writeFile(STATS, JSON.stringify(stats), () => {});
-    }
-  } catch (e) { console.error('stats', e.message); }
+  const ua = req.get('user-agent') || '';
+  if (ua && !BOT.test(ua) && !isOwner(req)) store.visit(dayKey()).catch(e => console.error('stats', e.message)); // the page does not wait
   next();
 });
-app.get('/api/admin/stats', needAdmin, (req, res) => {
-  const n = (k) => (stats.days[k] || []).length;
+app.get('/api/admin/stats', needAdmin, h(async (req, res) => {
+  const stats = await store.visits(), n = (k) => stats.days[k] || 0;
   const last7 = Array.from({ length: 7 }, (_, i) => dayKey(Date.now() - i * 864e5));
   res.json({ today: n(last7[0]), week: last7.reduce((s, k) => s + n(k), 0), total: stats.total,
     days: last7.map(k => ({ date: k, count: n(k) })) });
-});
+}));
 app.use(express.static(path.join(__dirname, 'public')));
 
 app.use((err, req, res, next) => {
   if (err.code === 'LIMIT_FILE_SIZE') return res.status(413).json({ error: 'الملف أكبر من 50 ميغابايت' });
-  console.error(err); res.status(500).json({ error: 'خطأ في الخادم' });
+  console.error(err); if (res.headersSent) return next(err);
+  res.status(500).json({ error: 'خطأ في الخادم' });
 });
-app.listen(PORT, () => console.log('Running on port ' + PORT));
+(async () => {
+  for (let i = 1; ; i++) {
+    try { await store.init(); break; } catch (e) {
+      console.error('storage not ready (try ' + i + ')', e.message);
+      if (i === 5) process.exit(1);
+      await new Promise(r => setTimeout(r, 3000));
+    }
+  }
+  app.listen(PORT, () => console.log('Running on port ' + PORT + ' - storage: ' + store.kind));
+})();
