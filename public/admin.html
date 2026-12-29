@@ -68,8 +68,23 @@ async function list() {
     app.append(el('div', { className: 'card' }, el('b', {}, '👀 زوار الموقع'),
       el('div', { style: 'display:flex;gap:10px;flex-wrap:wrap;margin-top:10px' }, box(s.today, 'اليوم'), box(s.week, 'آخر 7 أيام'), box(s.total, 'المجموع'))));
   } catch (e) {}
+  const space = el('div', { className: 'card' }, el('b', {}, '💾 مساحة ملفات الزبائن'), el('div', { className: 'meta' }, '...'));
+  app.append(space); showUsage(space); // fills in later, the orders do not wait
   if (!orders.length) app.append(el('div', { className: 'card' }, 'لا توجد طلبات بعد.'));
   orders.forEach(o => app.append(card(o)));
+}
+async function showUsage(box) {
+  const note = box.lastChild;
+  try {
+    const u = await api('/api/admin/usage'), pct = u.used / u.limit * 100, full = pct >= 80;
+    const size = b => b >= 1e9 ? (b / 1e9).toFixed(2) + ' GB' : (b / 1e6).toFixed(1) + ' MB';
+    const ltr = t => el('bdi', { dir: 'ltr' }, t);
+    note.replaceWith(
+      el('div', { style: 'height:14px;border-radius:8px;background:#e3e7df;overflow:hidden;margin-top:10px' },
+        el('div', { style: 'height:100%;width:' + Math.min(100, pct) + '%;min-width:' + (u.used ? '4px' : '0') + ';background:' + (full ? '#a4261b' : pct >= 60 ? '#F0A202' : '#0E5A6B') })),
+      el('div', { className: 'meta' }, 'مستعمل ', ltr(size(u.used)), ' من ', ltr(size(u.limit)), ' (', ltr((pct > 0 && pct < 1 ? '<1' : Math.floor(pct)) + '%'), ')'));
+    if (full) box.append(el('div', { className: 'err' }, '⚠️ المساحة قريبة تكمل: نزّل الملفات القديمة وامسح طلباتها.'));
+  } catch (e) { note.textContent = 'تعذّر حساب المساحة الآن.'; }
 }
 // Ready-made WhatsApp message for the customer (English, like the site).
 function waMsg(o) {
