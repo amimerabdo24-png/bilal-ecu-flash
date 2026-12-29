@@ -317,7 +317,6 @@ body[data-scroll-scene] .scroll-scene{filter:brightness(1.12)}body[data-scroll-s
 <footer><div class="wrap"><span><span id="foot"></span><a id="phoneLink" dir="ltr" style="margin-inline-start:18px;font-weight:700"></a></span></div><p class="seo-line" dir="ltr" lang="en">Billel ECU Flash · ECU file service · ECU tuning files · DPF off file · EGR off file · DPF EGR file service · AdBlue off file · Stage 1 tuning · ECU file repair</p><div class="admbar"><a id="admBtn" class="admbtn" href="/admin" hidden><span data-t="adm_b">Orders</span><b id="admCount" hidden></b></a></div></footer>
 
 <div id="admLogin" class="admbox" hidden><form id="admForm"><b>دخول المدير</b><input id="admPw" type="password" placeholder="كلمة السر" autocomplete="current-password" required><div class="row"><button class="btn" type="submit">دخول</button><button class="btn alt" type="button" id="admCancel">إلغاء</button></div><div id="admErr" class="err" role="alert"></div></form></div>
-<div id="visBox" class="admbox" style="direction:inherit" role="dialog" aria-modal="true" aria-labelledby="visH" tabindex="-1" hidden><form id="visForm" novalidate><b id="visH" data-t="vis_h"></b><p data-t="vis_p" style="margin:6px 0 12px;font-size:15px"></p><input id="visName" type="text" maxlength="80" autocomplete="name" data-ph="vis_name"><input id="visEmail" type="email" maxlength="254" autocomplete="email" dir="ltr" data-ph="vis_email" style="margin-top:8px" required><div class="row"><button class="btn" type="submit" data-t="vis_ok"></button><button class="btn alt" type="button" id="visSkip" data-t="vis_skip"></button></div><div id="visErr" class="err" role="alert"></div></form></div>
 </div>
 <script src="./config.js"></script>
 <script>(function(){
@@ -605,37 +604,6 @@ $('trackForm').addEventListener('submit', async e => {
     if (locked) await payBox(j, out);
   } catch (err) { msg(out, err.isApp ? err.message : t('err_gen'), 'err'); }
 });
-// Optional "leave your email" box: shown once; skipped for the admin's device and for customers coming back from payment
-Object.assign(T.ar, { vis_h: 'مرحبًا بك 👋', vis_p: 'اترك إيميلك لنتواصل معك ونتعرّف على زياراتك القادمة. هذا اختياري.', vis_name: 'الاسم (اختياري)', vis_email: 'name@example.com', vis_ok: 'إرسال', vis_skip: 'تخطٍّ', vis_bad: 'اكتب إيميلًا صحيحًا', vis_err: 'تعذّر الإرسال، حاول مرة أخرى' });
-Object.assign(T.en, { vis_h: 'Welcome 👋', vis_p: 'Leave your email so we can contact you and recognise your next visits. This is optional.', vis_name: 'Name (optional)', vis_email: 'name@example.com', vis_ok: 'Send', vis_skip: 'Skip', vis_bad: 'Enter a valid email', vis_err: 'Could not send, please try again' });
-Object.assign(T.fr, { vis_h: 'Bienvenue 👋', vis_p: 'Laissez votre e-mail pour que nous puissions vous contacter et reconnaître vos prochaines visites. C’est facultatif.', vis_name: 'Nom (facultatif)', vis_email: 'name@example.com', vis_ok: 'Envoyer', vis_skip: 'Passer', vis_bad: 'Saisissez un e-mail valide', vis_err: 'Envoi impossible, réessayez' });
-(() => {
-  const box = $('visBox'), err = $('visErr');
-  const get = k => { try { return localStorage.getItem(k); } catch (e) { return null; } };
-  const set = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
-  const send = d => fetch('/api/visitor', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(d) });
-  apply();
-  if (get('adm_dev') || new URLSearchParams(location.search).get('order')) return;
-  const known = get('vis_email');
-  if (known) { send({ email: known }).catch(() => {}); return; }
-  if (get('vis_skip')) return;
-  const close = () => { box.hidden = true; };
-  const skip = () => { set('vis_skip', '1'); close(); };
-  $('visSkip').onclick = skip;
-  box.addEventListener('keydown', e => { if (e.key === 'Escape') skip(); });
-  $('visForm').addEventListener('submit', async e => {
-    e.preventDefault(); err.textContent = '';
-    const email = $('visEmail').value.trim(), btn = e.target.querySelector('[type=submit]');
-    if (!email || !$('visEmail').checkValidity()) { err.textContent = t('vis_bad'); return; }
-    btn.disabled = true;
-    try {
-      const r = await send({ email, name: $('visName').value.trim() });
-      if (r.ok) { set('vis_email', email); close(); } else err.textContent = t(r.status === 400 ? 'vis_bad' : 'vis_err');
-    } catch (x) { err.textContent = t('vis_err'); }
-    btn.disabled = false;
-  });
-  setTimeout(() => { if (!$('admLogin').hidden) return; box.hidden = false; box.focus(); }, 1500);
-})();
 // back from Stripe: /?order=AW-XXXXXX&pay=ok|cancel#track
 (async () => {
   const q = new URLSearchParams(location.search), code = q.get('order'); if (!code) return;
