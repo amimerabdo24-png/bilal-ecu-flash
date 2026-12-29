@@ -68,6 +68,19 @@ async function list() {
     app.append(el('div', { className: 'card' }, el('b', {}, '👀 زوار الموقع'),
       el('div', { style: 'display:flex;gap:10px;flex-wrap:wrap;margin-top:10px' }, box(s.today, 'اليوم'), box(s.week, 'آخر 7 أيام'), box(s.total, 'المجموع'))));
   } catch (e) {}
+  try {
+    const vs = await api('/api/admin/visitors');
+    const row = v => {
+      const del = el('button', { className: 'r', style: 'padding:4px 10px;font-size:13px' }, 'حذف');
+      const r = el('div', { className: 'h', style: 'align-items:center;border-top:1px solid var(--line);padding:8px 0' },
+        el('div', {}, el('a', { href: 'mailto:' + encodeURIComponent(v.email), dir: 'ltr', style: 'font-weight:700;color:var(--petrol);overflow-wrap:anywhere' }, v.email), v.name ? ' — ' + v.name : '',
+          el('div', { className: 'meta' }, 'آخر زيارة: ' + new Date(v.last).toLocaleString('ar-DZ') + ' | عدد الزيارات: ' + v.visits)), del);
+      del.onclick = async () => { if (confirm('حذف ' + v.email + ' من القائمة؟')) { try { await api('/api/admin/visitors/' + v.id, { method: 'DELETE' }); list(); } catch (e) { alert(e.message); } } };
+      return r;
+    };
+    app.append(el('div', { className: 'card' }, el('b', {}, '📧 زوار تركوا إيميلهم (' + vs.length + ')'),
+      el('div', { style: 'max-height:320px;overflow:auto;margin-top:8px' }, ...(vs.length ? vs.map(row) : [el('div', { className: 'meta' }, 'لا أحد بعد.')]))));
+  } catch (e) {}
   if (!orders.length) app.append(el('div', { className: 'card' }, 'لا توجد طلبات بعد.'));
   orders.forEach(o => app.append(card(o)));
 }
