@@ -264,7 +264,7 @@ body[data-scroll-scene] .scroll-scene{filter:brightness(1.12)}body[data-scroll-s
     </div>
     <label><span data-t="f_prob">Note</span><textarea name="problem" maxlength="1000"></textarea></label>
     <label><span data-t="f_file">File (up to 50 MB)</span><input name="file" type="file" required></label>
-    <div id="fileHelp" class="filehelp" role="status" hidden><p data-t="fh_text">If the files do not open, this browser may be blocking them. Open the site in Chrome or Safari.</p><a id="openChrome" class="btn" data-t="fh_chrome" hidden>Open in Chrome</a> <button type="button" id="copyLink" class="btn alt" data-t="fh_copy">Copy the link</button></div>
+    <div id="fileHelp" class="filehelp" role="status" hidden><p data-t="fh_text">If the files do not open, this browser may be blocking them. Open the site in Chrome or Safari.</p><button type="button" id="pickAlt" class="btn" data-t="fh_alt" hidden>Choose the file another way</button> <a id="openChrome" class="btn" data-t="fh_chrome" hidden>Open in Chrome</a> <button type="button" id="copyLink" class="btn alt" data-t="fh_copy">Copy the link</button></div>
     <a id="fileWa" class="filewa" data-t="f_alt" target="_blank" rel="noopener">Can't choose the file on your phone? Send it on WhatsApp</a>
     <button class="btn" type="submit" id="sendBtn" data-t="send">Send order</button>
     <div id="orderMsg" role="status"></div>
@@ -377,9 +377,9 @@ const V = {
 for (const l in V) Object.assign(T[l], V[l]);
 Object.assign(T.ar, { ecu_ph: 'لم تجد نوع الـ ECU في القائمة؟ اكتبه هنا' }); Object.assign(T.en, { ecu_ph: "Can't find your ECU type? Type it here" }); Object.assign(T.fr, { ecu_ph: "Type d'ECU introuvable ? Saisissez-le ici" });
 Object.assign(T.ar, { f_alt: 'لم تستطع اختيار الملف من هاتفك؟ أرسله عبر واتساب', f_altm: 'مرحباً، أريد إرسال ملف ECU' }); Object.assign(T.en, { f_alt: "Can't choose the file on your phone? Send it on WhatsApp", f_altm: 'Hello, I want to send my ECU file' }); Object.assign(T.fr, { f_alt: "Impossible de choisir le fichier sur votre téléphone ? Envoyez-le par WhatsApp", f_altm: "Bonjour, je veux envoyer mon fichier ECU" });
-Object.assign(T.ar, { fh_text: 'إذا لم تُفتح الملفات، فقد يكون هذا المتصفح يمنعها. افتح الموقع في Chrome أو Safari.', fh_chrome: 'افتح في Chrome', fh_copy: 'انسخ الرابط', fh_copied: 'تم النسخ ✓' });
-Object.assign(T.en, { fh_text: 'If the files do not open, this browser may be blocking them. Open the site in Chrome or Safari.', fh_chrome: 'Open in Chrome', fh_copy: 'Copy the link', fh_copied: 'Copied ✓' });
-Object.assign(T.fr, { fh_text: "Si les fichiers ne s'ouvrent pas, ce navigateur les bloque peut-être. Ouvrez le site dans Chrome ou Safari.", fh_chrome: 'Ouvrir dans Chrome', fh_copy: 'Copier le lien', fh_copied: 'Copié ✓' });
+Object.assign(T.ar, { fh_alt: "اختر الملف بطريقة أخرى", fh_text2: "إذا لم تُفتح الملفات، جرّب الزر أدناه، أو أغلق Chrome تماماً ثم افتح الموقع من جديد.", fh_text: 'إذا لم تُفتح الملفات، فقد يكون هذا المتصفح يمنعها. افتح الموقع في Chrome أو Safari.', fh_chrome: 'افتح في Chrome', fh_copy: 'انسخ الرابط', fh_copied: 'تم النسخ ✓' });
+Object.assign(T.en, { fh_alt: "Choose the file another way", fh_text2: "If the files do not open, try the button below, or close Chrome completely and open the site again.", fh_text: 'If the files do not open, this browser may be blocking them. Open the site in Chrome or Safari.', fh_chrome: 'Open in Chrome', fh_copy: 'Copy the link', fh_copied: 'Copied ✓' });
+Object.assign(T.fr, { fh_alt: "Choisir le fichier autrement", fh_text2: "Si les fichiers ne s'ouvrent pas, essayez le bouton ci-dessous, ou fermez complètement Chrome puis rouvrez le site.", fh_text: "Si les fichiers ne s'ouvrent pas, ce navigateur les bloque peut-être. Ouvrez le site dans Chrome ou Safari.", fh_chrome: 'Ouvrir dans Chrome', fh_copy: 'Copier le lien', fh_copied: 'Copié ✓' });
 const ECU_SETS = {
   bmw: ['Bosch EDC16C31', 'Bosch EDC17C06', 'Bosch EDC17C41', 'Bosch EDC17C50', 'Bosch EDC17CP02', 'Bosch EDC17CP09', 'Bosch EDC17CP45', 'Bosch MSD80', 'Bosch MSD81', 'Bosch MSV80', 'Bosch MEVD17.2', 'Bosch MEVD17.2.3', 'Bosch MEVD17.2.8', 'Bosch MEVD17.2.9', 'Bosch MEVD17.2.G', 'Bosch MEVD17.2.H', 'Bosch MEV17.4.6', 'Bosch MG1CS003'],
   mini: ['Bosch EDC17C10', 'Bosch EDC17C41', 'Bosch EDC17C50', 'Bosch MEV17.4.2', 'Bosch MEVD17.2.3', 'Bosch MEVD17.2.9', 'Bosch MG1CS003'],
@@ -537,15 +537,28 @@ const errMsg = s => t(s === 400 ? 'err_fields' : s === 429 ? 'err_rate' : s === 
 (function () {
   const ua = navigator.userAgent, android = /Android/.test(ua), box = $('fileHelp'), input = $('orderForm').elements.file;
   const inApp = /; wv\)|FBA[NV]|FB_IAB|Instagram|TikTok|musical_ly|BytedanceWebview|Snapchat/i.test(ua);
-  if (android) { $('openChrome').href = 'intent://' + location.host + '/#Intent;scheme=https;package=com.android.chrome;end'; $('openChrome').hidden = false; }
-  if (inApp) box.hidden = false;
+  const chrome = android && !inApp && /Chrome\//.test(ua) && !/SamsungBrowser|MiuiBrowser|HuaweiBrowser|OPR\/|EdgA\//.test(ua);
+  if (chrome) { const p = box.querySelector('p'); p.dataset.t = 'fh_text2'; p.textContent = t('fh_text2'); }
+  if (android && !chrome) { $('openChrome').href = 'intent://' + location.host + '/#Intent;scheme=https;package=com.android.chrome;end'; $('openChrome').hidden = false; }
+  if (inApp) { box.hidden = false; $('fileWa').removeAttribute('target'); } // in-app browsers often ignore links that open a new tab
   if (!matchMedia('(pointer:coarse)').matches) return;
-  let timer;
+  let timer, tapped = 0;
   const opened = () => clearTimeout(timer);
-  input.addEventListener('click', () => { opened(); timer = setTimeout(() => { if (!input.files.length) box.hidden = false; }, 2500); });
+  input.addEventListener('click', () => { opened(); tapped = Date.now(); timer = setTimeout(() => { if (!input.files.length) box.hidden = false; }, 2500); });
   window.addEventListener('blur', opened); window.addEventListener('pagehide', opened);
   document.addEventListener('visibilitychange', opened);
-  input.addEventListener('cancel', opened);
+  // Chrome reports "cancel" at once when it refuses to open the picker; a person needs longer than that.
+  input.addEventListener('cancel', () => { opened(); if (Date.now() - tapped < 700) box.hidden = false; });
+  // Second way in: Chrome opens the Files app directly, without the camera permission or the app chooser.
+  if (window.showOpenFilePicker) {
+    $('pickAlt').hidden = false;
+    $('pickAlt').addEventListener('click', async () => {
+      try {
+        const [h] = await window.showOpenFilePicker(), d = new DataTransfer();
+        d.items.add(await h.getFile()); input.files = d.files; input.dispatchEvent(new Event('change', { bubbles: true }));
+      } catch (e) { /* closed without choosing */ }
+    });
+  }
   input.addEventListener('change', () => { opened(); if (input.files.length) box.hidden = true; });
   $('copyLink').addEventListener('click', async () => {
     const link = location.origin + '/';
