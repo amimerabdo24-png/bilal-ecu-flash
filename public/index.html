@@ -1,7 +1,8 @@
 <!doctype html>
-<html lang="en" dir="ltr">
+<html lang="en" dir="ltr" translate="no" class="notranslate">
 <head>
 <meta charset="utf-8">
+<meta name="google" content="notranslate">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2316212A'/%3E%3Ctext x='32' y='43' font-size='28' font-weight='700' text-anchor='middle' fill='%23F0A202' font-family='Arial'%3EAD%3C/text%3E%3C/svg%3E">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Billel ECU Flash LLC | ECU Tuning Files & ECU File Repair</title>
@@ -547,15 +548,26 @@ let IN_APP = false, LATER = false;
   const check = () => { if (document.hidden || !document.hasFocus()) timer = setTimeout(check, 1000); else if (!input.files.length) box.hidden = false; };
   input.addEventListener('click', () => { clearTimeout(timer); timer = setTimeout(check, 2500); });
   input.addEventListener('cancel', () => { clearTimeout(timer); if (!input.files.length) box.hidden = false; });
-  // Second way in: Chrome opens the Files app directly, without the camera permission or the app chooser.
+  // Chrome on Android: open the Files app directly, without the camera permission or the app chooser.
+  // If that fails at once, fall back to the normal file button within the same tap.
   if (window.showOpenFilePicker) {
-    $('pickAlt').hidden = false;
-    $('pickAlt').addEventListener('click', async () => {
+    const pick = async () => {
+      const start = Date.now();
       try {
         const [h] = await window.showOpenFilePicker(), d = new DataTransfer();
         d.items.add(await h.getFile()); input.files = d.files; input.dispatchEvent(new Event('change', { bubbles: true }));
-      } catch (e) { /* closed without choosing */ }
+        return true;
+      } catch (e) { return Date.now() - start > 700; } // slower than that: the customer closed it
+    };
+    let native = false;
+    if (chrome) input.addEventListener('click', async e => {
+      if (native) return;
+      e.preventDefault();
+      if (await pick()) return;
+      native = true; input.click(); native = false;
     });
+    $('pickAlt').hidden = false;
+    $('pickAlt').addEventListener('click', () => { if (!chrome) return pick(); native = true; input.click(); native = false; });
   }
   input.addEventListener('change', () => { clearTimeout(timer); if (input.files.length) box.hidden = true; });
   $('copyLink').addEventListener('click', async () => {
