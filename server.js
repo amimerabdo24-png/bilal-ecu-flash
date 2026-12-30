@@ -403,12 +403,12 @@ app.use((err, req, res, next) => {
   console.error(err); if (res.headersSent) return next(err);
   res.status(500).json({ error: 'خطأ في الخادم' });
 });
-// ---- stay awake: Render's free plan stops the site after 15 minutes without a request, so it asks for its own page every 5 minutes. ----
+// ---- stay awake: Render's free plan stops the site after 15 minutes without a request, so it asks for its own page every 3 minutes. ----
 // Day and night: about 744 of the 750 free hours a month. If the site does stop, keep-awake.yml or a visitor wakes it.
 if (process.env.RENDER_EXTERNAL_URL) setInterval(() => {
   fetch(process.env.RENDER_EXTERNAL_URL.replace(/\/$/, '') + '/robots.txt', { signal: AbortSignal.timeout(20000) })
     .then(r => r.text()).catch(e => console.error('stay awake', e.message));
-}, 5 * 60 * 1000);
+}, 3 * 60 * 1000);
 (async () => {
   for (let i = 1; ; i++) {
     try { await store.init(); break; } catch (e) {
