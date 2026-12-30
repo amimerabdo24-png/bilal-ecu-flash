@@ -4,7 +4,7 @@
 const fs = require('fs'), path = require('path'), { pipeline } = require('stream/promises');
 
 function localStore(dir) {
-  const up = path.join(dir, 'uploads'), DB = path.join(dir, 'orders.json'), ST = path.join(dir, 'stats.json');
+  const up = path.join(dir, 'uploads'), DB = path.join(dir, 'orders.json'), ST = path.join(dir, 'stats.json'), VL = path.join(dir, 'visit-log.json');
   fs.mkdirSync(up, { recursive: true });
   const read = (f, def) => { try { return JSON.parse(fs.readFileSync(f, 'utf8')); } catch { return def; } };
   const write = (f, v) => { fs.writeFileSync(f + '.tmp', JSON.stringify(v)); fs.renameSync(f + '.tmp', f); };
@@ -41,7 +41,14 @@ function localStore(dir) {
     async visits() {
       const s = read(ST, { total: 0, days: {} });
       return { total: s.total, days: Object.fromEntries(Object.entries(s.days).map(([d, l]) => [d, l.length])) };
-    }
+    },
+    async seen(id, v) {
+      const all = read(VL, []), old = all.find(x => x.id === id);
+      if (old) Object.assign(old, v); else all.push({ id, at: new Date().toISOString(), ...v });
+      write(VL, all.filter(x => Date.now() - new Date(x.at) < 30 * 864e5));
+      return !old;
+    },
+    async seenList(n) { return read(VL, []).slice(-n).reverse().map(({ id, ...v }) => v); }
   };
 }
 
@@ -66,6 +73,7 @@ function neonStore(env) {
     async init() {
       await pool.query(`CREATE TABLE IF NOT EXISTS orders (id text PRIMARY KEY, code text UNIQUE NOT NULL, created_at timestamptz NOT NULL, data jsonb NOT NULL)`);
       await pool.query(`CREATE TABLE IF NOT EXISTS visits (day text PRIMARY KEY, n integer NOT NULL)`);
+      await pool.query(`CREATE TABLE IF NOT EXISTS visit_log (id text PRIMARY KEY, at timestamptz NOT NULL DEFAULT now(), data jsonb NOT NULL)`);
     },
     async list() { return (await pool.query('SELECT data FROM orders ORDER BY created_at')).rows.map(r => r.data); },
     byCode: (code) => one('SELECT data FROM orders WHERE code = $1', [code]),
@@ -105,7 +113,14 @@ function neonStore(env) {
     async visits() {
       const days = Object.fromEntries((await pool.query('SELECT day, n FROM visits')).rows.map(r => [r.day, r.n]));
       return { total: Object.values(days).reduce((a, b) => a + b, 0), days };
-    }
+    },
+    // One row per page opening, updated while the visitor stays. Kept 30 days.
+    async seen(id, v) {
+      const r = await pool.query('INSERT INTO visit_log (id, data) VALUES ($1, $2) ON CONFLICT (id) DO UPDATE SET data = EXCLUDED.data RETURNING (xmax = 0) AS fresh', [id, JSON.stringify(v)]);
+      if (r.rows[0].fresh) await pool.query("DELETE FROM visit_log WHERE at < now() - interval '30 days'");
+      return r.rows[0].fresh;
+    },
+    async seenList(n) { return (await pool.query('SELECT at, data FROM visit_log ORDER BY at DESC LIMIT $1', [n])).rows.map(r => ({ at: r.at, ...r.data })); }
   };
 }
 

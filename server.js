@@ -361,20 +361,39 @@ app.get('/sitemap.xml', (q, r) => r.type('application/xml').send(
   `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>${SITE_URL}/</loc></url></urlset>`));
 app.get('/admin', (q, r) => r.sendFile(path.join(__dirname, 'public', 'admin.html')));
 
-// ---- visitor counter (home page only; every visit counts; skips bots and the admin) ----
-const BOT = /bot|crawl|spider|slurp|curl|wget|python|node-fetch|axios|go-http|java\/|headless|lighthouse|monitor|preview|facebookexternalhit|whatsapp|telegram/i;
+// ---- visitor counter: a visit counts once, and only after a person touches, scrolls or types (see /api/seen) ----
+const BOT = /bot|crawl|spider|slurp|curl|wget|python|node-fetch|axios|go-http|java\/|headless|lighthouse|monitor|preview|facebookexternalhit|whatsapp|telegram|gpt|openai|claude|anthropic|perplexity|gemini|puppeteer|playwright|selenium|phantom/i;
 const dayKey = (t = Date.now()) => new Date(t + 3600e3).toISOString().slice(0, 10); // Algeria time (UTC+1)
-app.get('/', (req, res, next) => {
-  const ua = req.get('user-agent') || '';
-  if (ua && !BOT.test(ua) && !isOwner(req)) store.visit(dayKey()).catch(e => console.error('stats', e.message)); // the page does not wait
-  next();
-});
 app.get('/api/admin/stats', needAdmin, h(async (req, res) => {
   const stats = await store.visits(), n = (k) => stats.days[k] || 0;
   const last7 = Array.from({ length: 7 }, (_, i) => dayKey(Date.now() - i * 864e5));
   res.json({ today: n(last7[0]), week: last7.reduce((s, k) => s + n(k), 0), total: stats.total,
     days: last7.map(k => ({ date: k, count: n(k) })) });
 }));
+// ---- visit list: device, app, source and what the visitor did. No name, no IP address, nothing kept on the visitor's device. ----
+const srcOf = (ua, ref) => {
+  if (/FBAN|FBAV|FB_IAB/i.test(ua)) return 'facebook';
+  if (/Instagram/i.test(ua)) return 'instagram';
+  if (/tiktok|musical_ly|bytedance|trill/i.test(ua)) return 'tiktok';
+  let host = ''; try { host = new URL(ref).hostname; } catch {}
+  const own = new URL(SITE_URL).hostname;
+  if (!host || host === own) return 'direct';
+  const m = host.match(/facebook|instagram|tiktok|google|whatsapp|youtube|bing/);
+  return m ? m[0] : clean(host, 60);
+};
+app.post('/api/seen', h(async (req, res) => {
+  const ua = req.get('user-agent') || '', b = req.body || {};
+  res.status(204).end(); // the page does not wait
+  if (b.moved !== true) return;
+  if (!ua || BOT.test(ua) || isOwner(req) || !/^[a-f0-9]{24}$/.test(b.id) || !limit('seen:' + req.ip, 100, 10 * 60 * 1000)) return;
+  try { if (await store.seen(b.id, {
+    device: /iPhone|iPad|iPod/.test(ua) ? 'iphone' : /Android/.test(ua) ? 'android' : 'pc',
+    browser: /SamsungBrowser/.test(ua) ? 'Samsung' : /Edg/.test(ua) ? 'Edge' : /OPR|Opera/.test(ua) ? 'Opera' : /Firefox|FxiOS/.test(ua) ? 'Firefox' : /Chrome|CriOS/.test(ua) ? 'Chrome' : /Safari/.test(ua) ? 'Safari' : '',
+    from: srcOf(ua, b.ref), tz: /^[A-Za-z_]+(\/[\w+-]+){0,2}$/.test(b.tz) ? clean(b.tz, 40) : '',
+    secs: Math.min(7200, Math.max(0, Math.round(Number(b.secs)) || 0)), form: b.form === true, wa: b.wa === true
+  })) await store.visit(dayKey()); } catch (e) { console.error('visit list', e.message); }
+}));
+app.get('/api/admin/visits', needAdmin, h(async (req, res) => res.set('Cache-Control', 'no-store').json(await store.seenList(30))));
 const FILE_LIMIT = 5e9; // Neon free plan: 5 GB of files
 app.get('/api/admin/usage', needAdmin, h(async (req, res) => res.json({ used: await store.usage(), limit: FILE_LIMIT })));
 app.use(express.static(path.join(__dirname, 'public')));
