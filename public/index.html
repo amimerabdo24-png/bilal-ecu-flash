@@ -667,6 +667,26 @@ $('trackForm').addEventListener('submit', async e => {
     if (locked) await payBox(j, out);
   } catch (err) { msg(out, err.isApp ? err.message : t('err_gen'), 'err'); }
 });
+// Visit list for the owner: time on the page and what was used. No name, no cookie.
+(() => {
+  if (navigator.webdriver) return; // automated browser
+  const ref = document.referrer, v = { moved: false, form: false, wa: false };
+  let id = '', secs = 0, since = document.hidden ? 0 : Date.now();
+  try { id = Array.from(crypto.getRandomValues(new Uint8Array(12)), b => b.toString(16).padStart(2, '0')).join(''); } catch (e) { return; }
+  let tz = ''; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
+  const send = () => {
+    if (!v.moved) return;
+    const s = secs + (since ? (Date.now() - since) / 1000 : 0);
+    try { fetch('/api/seen', { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id, ref, tz, secs: s, ...v }) }).catch(() => {}); } catch (e) {}
+  };
+  ['pointerdown', 'touchstart', 'wheel', 'keydown'].forEach(n => addEventListener(n, e => { if (e.isTrusted && !v.moved) { v.moved = true; send(); } }, { passive: true, capture: true }));
+  $('orderForm').addEventListener('input', () => { v.form = true; });
+  document.addEventListener('click', e => { if (e.target.closest && e.target.closest('a[href*="wa.me"]')) { v.wa = true; send(); } }, true);
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) { send(); if (since) secs += (Date.now() - since) / 1000; since = 0; } else since = Date.now();
+  });
+  [20, 60].forEach(n => setTimeout(() => { if (!document.hidden) send(); }, n * 1000));
+})();
 // back from Stripe: /?order=AW-XXXXXX&pay=ok|cancel#track
 (async () => {
   const q = new URLSearchParams(location.search), code = q.get('order'); if (!code) return;
