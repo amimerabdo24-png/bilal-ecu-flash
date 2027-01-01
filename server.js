@@ -396,7 +396,10 @@ app.post('/api/seen', h(async (req, res) => {
 app.get('/api/admin/visits', needAdmin, h(async (req, res) => res.set('Cache-Control', 'no-store').json(await store.seenList(30))));
 const FILE_LIMIT = 5e9; // Neon free plan: 5 GB of files
 app.get('/api/admin/usage', needAdmin, h(async (req, res) => res.json({ used: await store.usage(), limit: FILE_LIMIT })));
-app.use(express.static(path.join(__dirname, 'public')));
+app.use(express.static(path.join(__dirname, 'public'), {
+  // images rarely change: let browsers keep them 7 days so repeat visits load fast
+  setHeaders: (res, p) => { if (/\.(jpe?g|png|webp|svg|ico)$/i.test(p)) res.set('Cache-Control', 'public, max-age=604800'); }
+}));
 
 app.use((err, req, res, next) => {
   if (err.code === 'LIMIT_FILE_SIZE') return res.status(413).json({ error: 'الملف أكبر من 50 ميغابايت' });
